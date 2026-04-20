@@ -1,0 +1,190 @@
+/* TimelineFeatures.css */
+.global-timeline-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.global-timeline-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.global-timeline-global-line-axis {
+  position: absolute;
+  top: 0;
+  /* Left is controlled dynamically in JSX based on badgeSize and thickness */
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.global-timeline-global-line-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Height is controlled by Framer Motion in JSX to stop at last dot */
+  background: linear-gradient(180deg, rgba(13, 27, 85, 0.12) 0%, rgba(13, 27, 85, 0.04) 100%);
+  border-radius: 4px;
+}
+
+.global-timeline-global-line-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Background is controlled dynamically in JSX */
+  box-shadow: 0 0 15px rgba(19, 56, 190, 0.2);
+  border-radius: 4px;
+}
+
+.global-timeline-line-glow-head {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 5;
+  filter: blur(1px);
+}
+
+.global-timeline-item {
+  display: flex;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.global-timeline-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 64px;
+}
+
+.global-timeline-badge {
+  position: relative; /* ENABLE STACKING CONTEXT */
+  width: 44px;
+  height: 44px;
+  background: #ffffff; /* SOLID BACKGROUND TO MASK THE LINE */
+  color: rgb(19, 56, 190);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  z-index: 10; /* WELL ABOVE GLOBAL LINE */
+  border: 1.5px solid rgba(19, 56, 190, 0.15);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 4px 12px rgba(19, 56, 190, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.global-timeline-badge.active {
+  border-color: rgba(19, 56, 190, 0.4);
+}
+
+.global-timeline-badge.global-direct-hover {
+  background: rgb(19, 56, 190);
+  color: #fff;
+  border-color: rgb(19, 56, 190);
+  box-shadow: 0 0 20px rgba(19, 56, 190, 0.3);
+}
+
+.global-timeline-card {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+}
+
+.global-timeline-card.global-hovered {
+  border-color: rgba(19, 56, 190, 0.35);
+  box-shadow: 0 20px 50px -15px rgba(19, 56, 190, 0.15);
+  background: linear-gradient(145deg, #ffffff 0%, #fcfdfe 100%);
+}
+
+.global-timeline-icon-wrap {
+  width: 48px;
+  height: 48px;
+  background: rgba(19, 56, 190, 0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(19, 56, 190);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  flex-shrink: 0;
+}
+
+.global-timeline-card.global-hovered .global-timeline-icon-wrap {
+  background: rgb(19, 56, 190);
+  color: #ffffff;
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 5px 20px rgba(19, 56, 190, 0.3);
+}
+
+.global-timeline-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.global-timeline-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* ─── RESPONSIVE REFINEMENTS ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .global-timeline-container { padding: 4rem 2rem; }
+}
+
+@media (max-width: 768px) {
+  .global-timeline-card { padding: 24px; }
+  .global-timeline-axis { width: 50px; }
+  .global-timeline-global-line-axis { left: 24px; }
+  .global-timeline-badge { width: 38px; height: 38px; font-size: 12px; }
+  .global-timeline-item { gap: 20px; }
+}
+
+@media (max-width: 640px) {
+  .global-timeline-container { padding: 2.5rem 1rem; }
+  .global-timeline-item { gap: 12px; }
+  .global-timeline-axis { width: 44px; }
+  .global-timeline-global-line-axis { left: 21px; }
+  .global-timeline-badge { width: 32px; height: 32px; font-size: 11px; }
+  .global-timeline-card { 
+    padding: 20px; 
+    gap: 16px; 
+    flex-direction: row; 
+    border-radius: 16px;
+  }
+  .global-timeline-icon-wrap { width: 40px; height: 40px; }
+  .global-timeline-title { font-size: 1rem; }
+  .global-timeline-desc { font-size: 0.85rem; }
+}
+
+@media (max-width: 480px) {
+  .global-timeline-card { flex-direction: column; }
+}

@@ -1,0 +1,151 @@
+
+.modular-service-section {
+  background-color: #fff;
+  padding: 6rem 1.5rem;
+}
+
+.modular-service-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.modular-service-content {
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.modular-service-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #111;
+}
+
+.modular-service-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.modular-service-card-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+}
+
+.modular-service-span-3 {
+  grid-column: span 3;
+}
+
+.modular-service-span-2 {
+  grid-column: span 2;
+}
+
+.modular-service-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modular-service-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modular-service-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.45rem;
+}
+
+.modular-service-card-desc {
+  opacity: 0.85;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.modular-service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+@media (min-width: 1400px) {
+  .modular-service-container {
+    max-width: 1300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .modular-service-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .modular-service-title {
+    font-size: 32px;
+  }
+
+  .modular-service-card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modular-service-span-2,
+  .modular-service-span-3 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .modular-service-section {
+    padding: 3rem 1rem;
+  }
+
+  .modular-service-title {
+    font-size: 26px;
+  }
+
+  .modular-service-subtitle {
+    font-size: 15px;
+  }
+
+  .modular-service-card-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .modular-service-span-2,
+  .modular-service-span-3 {
+    grid-column: span 1;
+  }
+
+  .modular-service-card {
+    padding: 1.75rem;
+  }
+
+  .modular-service-card-title {
+    font-size: 1.25rem;
+  }
+
+  .modular-service-card-link {
+    font-size: 16px;
+  }
+}

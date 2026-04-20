@@ -1,0 +1,249 @@
+/* ═══════════════════════════════════════════════════════════════
+   FloatingCardsHero.css
+   Responsive, modern hero section with exploding floating cards
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── ROOT CONTAINER ────────────────────────────────────────────────── */
+.global-fc-hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 5%;
+  /* background: radial-gradient(circle at center, rgba(19, 56, 190, 0.04) 0%, rgba(255, 255, 255, 1) 100%); */
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ─── FLOATING CARDS WRAPPER ────────────────────────────────────────── */
+.global-fc-hero-floating-elements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through empty spaces to text below */
+  z-index: 1;
+}
+
+/* Base class for individual floating containers */
+.global-fc-card-anchor {
+  position: absolute;
+  pointer-events: auto; /* Re-enable clicks on the cards themselves */
+}
+
+/* Map specific items to 6 nodes for large screens spanning perfectly vertically */
+.global-fc-pos-tl { top: 15%; left: 8%; }
+.global-fc-pos-ml { top: 45%; left: 4%; }
+.global-fc-pos-bl { top: 75%; left: 8%; }
+.global-fc-pos-tr { top: 15%; right: 8%; }
+.global-fc-pos-mr { top: 45%; right: 4%; }
+.global-fc-pos-br { top: 75%; right: 8%; }
+
+/* Allow slight tuning for desktop */
+@media (min-width: 1440px) {
+  .global-fc-pos-tl { left: 14%; }
+  .global-fc-pos-ml { left: 12%; }
+  .global-fc-pos-bl { left: 14%; }
+  .global-fc-pos-tr { right: 14%; }
+  .global-fc-pos-mr { right: 12%; }
+  .global-fc-pos-br { right: 14%; }
+}
+
+/* ─── PREMIUM FEATURE CARD STYLES ───────────────────────────────────── */
+.global-fc-feature-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  padding: 16px 20px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  min-width: 200px;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: default;
+}
+
+.global-fc-feature-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(19, 56, 190, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  border-color: rgba(19, 56, 190, 0.2);
+}
+
+.global-fc-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(19, 56, 190, 0.1);
+}
+
+.global-fc-card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.global-fc-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+}
+
+.global-fc-card-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── CENTER CONTENT ────────────────────────────────────────────────── */
+.global-fc-hero-content {
+  position: relative;
+  z-index: 2; /* Sits above the floating elements layer */
+  max-width: 680px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-fc-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(19, 56, 190, 0.08);
+  border: 1px solid rgba(19, 56, 190, 0.2);
+  border-radius: 30px;
+  padding: 6px 20px;
+  margin-bottom: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1338be;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(19, 56, 190, 0.05);
+}
+
+.global-fc-hero-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #0f172a;
+  margin-bottom: 24px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -1px;
+}
+
+.global-fc-hero-title-highlight {
+  display: inline-block;
+  background: linear-gradient(135deg, #1338be 0%, #2a2a72 100%);
+  color: #fff;
+  padding: 0 12px 6px 12px;
+  border-radius: 12px;
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 20px -5px rgba(19, 56, 190, 0.3);
+}
+
+.global-fc-hero-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #475569;
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+
+.global-fc-hero-bottom-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* ─── RESPONSIVE BEHAVIOR ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .global-fc-feature-card {
+    min-width: 180px;
+    padding: 12px 16px;
+  }
+  .global-fc-card-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .global-fc-card-title { font-size: 13px; }
+  .global-fc-card-desc { font-size: 10px; }
+  
+  .global-fc-pos-tl { top: 8%; left: 2%; }
+  .global-fc-pos-ml { top: 42%; left: 0%; }
+  .global-fc-pos-bl { top: 76%; left: 2%; }
+  .global-fc-pos-tr { top: 8%; right: 2%; }
+  .global-fc-pos-mr { top: 42%; right: 0%; }
+  .global-fc-pos-br { top: 76%; right: 2%; }
+}
+
+@media (max-width: 768px) {
+  .global-fc-hero-section {
+    padding: 60px 5% 60px;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .global-fc-hero-title {
+    font-size: 36px;
+  }
+
+  .global-fc-hero-desc {
+    font-size: 15px;
+  }
+
+  /* On mobile, completely transform orbital cards into an inline responsive grid below text */
+  .global-fc-hero-floating-elements {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 50px;
+    pointer-events: auto; /* enable interactions in static mobile grid */
+  }
+
+  .global-fc-card-anchor {
+    position: relative; /* override absolute positioning */
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+  }
+
+  .global-fc-feature-card {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Stack cards vertically on very small screens */
+  .global-fc-hero-floating-elements {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

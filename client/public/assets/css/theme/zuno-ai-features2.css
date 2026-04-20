@@ -1,0 +1,274 @@
+ /* ZunoAiFeature2.css */
+
+.zuno-ai-feature2 {
+  padding: 50px 20px;
+  background: #ffffff;
+}
+
+.zuno-ai-feature2__header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.zuno-ai-feature2__title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.zuno-ai-feature2__title-highlight {
+  display: inline-flex;
+  padding: 2px 8px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  /* color: #e2e8f0; */
+  color: #fff;
+  border-radius: 6px;
+  transform: rotate(-1deg);
+}
+
+.zuno-ai-feature2__desc {
+  margin-top: 16px;
+  font-size: 18px;
+  color: #0f172a;
+  line-height: 1.65;
+}
+
+/* ── Tabs ── */
+.zuno-ai-feature2__tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+  overflow-x: auto;
+}
+
+.zuno-ai-feature2__tabs {
+  display: flex;
+  background: rgba(37, 99, 235, 0.05);
+  padding: 6px;
+  border-radius: 9999px;
+  gap: 4px;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.zuno-ai-feature2__tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.zuno-ai-feature2__tab-text {
+  position: relative;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.zuno-ai-feature2__tab--active .zuno-ai-feature2__tab-text {
+  color: #ffffff;
+}
+
+.zuno-ai-feature2__tab-active-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-radius: 9999px;
+  z-index: 1;
+}
+
+/* ── Content grid ── */
+.zuno-ai-feature2__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.zuno-ai-feature2__content--reverse {
+  direction: rtl;
+}
+
+.zuno-ai-feature2__content--reverse > * {
+  direction: ltr;
+}
+
+
+/* ── Image ── */
+.zuno-ai-feature2__image img {
+  width: 100%;
+  height: 500px;
+  max-width: 560px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+  margin: 0 auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* ── Details ── */
+.zuno-ai-feature2__details-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.zuno-ai-feature2__details-desc {
+  margin: 16px 0 30px;
+  color: #0f172a;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.zuno-features-privacy-title1{
+  font-size: 35px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  margin-top: 20px;
+  color: #111;
+}
+
+ 
+
+/* ── Feature cards ── */
+.zuno-ai-feature2__features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.zuno-ai-feature2__feature-card {
+  background: #ffffff;
+  padding: 16px 18px;
+  border-radius: 14px;
+  box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px,
+    rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+
+.zuno-ai-feature2__feature-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1338be;
+}
+
+.zuno-ai-feature2__feature-desc {
+  font-size: 14px;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1199px) {
+  .zuno-ai-feature2__image img {
+    height: 440px;
+    max-width: 520px;
+    
+  }
+  .zuno-features-privacy-title {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 991px) {
+  .zuno-ai-feature2 {
+    padding: 50px 16px;
+  }
+
+  .zuno-ai-feature2__title {
+    font-size: 36px;
+  }
+
+  .zuno-ai-feature2__desc {
+    font-size: 16px;
+  }
+
+  .zuno-ai-feature2__content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .zuno-ai-feature2__image img {
+    height: 380px;
+    max-width: 480px;
+  }
+
+  .zuno-ai-feature2__details-title {
+    font-size: 26px;
+  }
+
+  .zuno-ai-feature2__features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .zuno-ai-feature2 {
+    padding: 50px 14px;
+  }
+
+  .zuno-ai-feature2__title {
+    font-size: 30px;
+  }
+
+  .zuno-ai-feature2__tabs-wrapper {
+    justify-content: flex-start;
+    padding-bottom: 10px;
+  }
+
+  .zuno-ai-feature2__tab {
+    padding: 8px 18px;
+  }
+
+  .zuno-ai-feature2__tab-text {
+    font-size: 14px;
+  }
+
+  .zuno-ai-feature2__image img {
+    height: 300px;
+    max-width: 100%;
+  }
+
+  .zuno-ai-feature2__details-title {
+    font-size: 22px;
+  }
+
+  .zuno-ai-feature2__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .zuno-ai-feature2__title {
+    font-size: 26px;
+  }
+  .zuno-features-privacy-title1{
+    font-size: 28px;
+  }
+
+  .zuno-ai-feature2__desc {
+    font-size: 15px;
+  }
+
+  .zuno-ai-feature2__image img {
+    height: 240px;
+    border-radius: 16px;
+  }
+
+  .zuno-ai-feature2__feature-card {
+    padding: 14px;
+  }
+
+  .zuno-ai-feature2__feature-title {
+    font-size: 14px;
+  }
+
+  .zuno-ai-feature2__feature-desc {
+    font-size: 13px;
+  }
+}

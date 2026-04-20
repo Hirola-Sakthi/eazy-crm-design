@@ -1,0 +1,262 @@
+ /* =============================================
+   SalesFeatures1 — CSS
+   Colors: bg-white, black text, blue #1338fe → #2a2a72
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+  --sf1-bg:           #ffffff;
+  --sf1-text:         #000000;
+  --sf1-text-muted:   #333333;
+  --sf1-blue-start:   #1338fe;
+  --sf1-blue-end:     #2a2a72;
+  --sf1-blue-mid:     #1a28c8;
+  --sf1-gradient:     linear-gradient(135deg, #1338fe 0%, #2a2a72 100%);
+  --sf1-gradient-h:   linear-gradient(135deg, #2a2a72 0%, #1338fe 100%);
+  --sf1-border:       #e0e0e0;
+  --sf1-card-bg:      #f5f6ff;
+  --sf1-radius:       12px;
+  --sf1-radius-sm:    8px;
+  --sf1-transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--sf1-bg);
+  color: var(--sf1-text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   SECTION WRAPPER
+   ============================================ */
+.sf1-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  background: var(--sf1-bg);
+}
+
+/* ============================================
+   HEADLINE
+   ============================================ */
+.sf1-section__title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--sf1-text);
+  letter-spacing: -0.03em;
+  margin-bottom: 56px;
+  line-height: 1.1;
+}
+
+.sf1-section__badge {
+  font-size: 0.72rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sf1-bg);
+  background: var(--sf1-gradient);
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+
+/*  
+   BLOCKS STACK
+     */
+.sf1-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 150px;
+}
+
+/*  
+   SINGLE BLOCK  
+     */
+.sf1-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* reversed  */
+.sf1-block--reversed .sf1-image-wrap {
+  order: 2;
+}
+.sf1-block--reversed .sf1-accordion {
+  order: 1;
+}
+
+@media (max-width: 900px) {
+  .sf1-block {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .sf1-block--reversed .sf1-image-wrap,
+  .sf1-block--reversed .sf1-accordion {
+    order: unset;
+  }
+  .sf1-section { padding: 56px 24px; }
+}
+
+/* ============================================
+   LEFT — IMAGE
+   ============================================ */
+.sf1-image-wrap {
+  width: 100%;
+  border-radius: var(--sf1-radius);
+  overflow: hidden;
+  background: var(--sf1-card-bg);
+  aspect-ratio: 4 / 3;
+  align-self: end;
+  margin-top: 40px;
+}
+
+.sf1-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/*  
+   RIGHT  
+     */
+.sf1-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--sf1-border);
+}
+
+.sf1-accordion-item {
+  border-bottom: 1px solid var(--sf1-border);
+  overflow: hidden;
+}
+
+.sf1-accordion-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  gap: 16px;
+  user-select: none;
+  transition: background var(--sf1-transition);
+}
+.sf1-accordion-item__header:hover .sf1-accordion-item__title {
+  background: var(--sf1-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Left wrapper — icon + title inline */
+.sf1-accordion-item__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Feature icon chip */
+.sf1-accordion-item__feature-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1.5px solid var(--sf1-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sf1-text-muted);
+  transition: background var(--sf1-transition), border-color var(--sf1-transition), color var(--sf1-transition);
+}
+
+.sf1-accordion-item--open .sf1-accordion-item__feature-icon {
+  background: var(--sf1-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+
+.sf1-accordion-item__title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sf1-text);
+  letter-spacing: -0.01em;
+  transition: color var(--sf1-transition);
+}
+
+.sf1-accordion-item__icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sf1-border);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--sf1-transition), border-color var(--sf1-transition), transform var(--sf1-transition);
+  color: var(--sf1-text);
+}
+
+.sf1-accordion-item--open .sf1-accordion-item__icon {
+  background: var(--sf1-gradient);
+  border-color: transparent;
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+.sf1-accordion-item__icon svg { width: 14px; height: 14px; }
+
+.sf1-accordion-item__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+  padding: 0;
+}
+
+.sf1-accordion-item--open .sf1-accordion-item__body {
+  max-height: 400px;
+  padding-bottom: 24px;
+}
+
+.sf1-accordion-item__body p {
+  font-size: 0.93rem;
+  color: var(--sf1-text-muted);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.sf1-accordion-item__body p:last-child { margin-bottom: 0; }
+
+.sf1-accordion-item__body a {
+  color: var(--sf1-blue-start);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sf1-accordion-item__bar {
+  height: 2px;
+  background: var(--sf1-gradient);
+  border-radius: 99px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 4px;
+}
+.sf1-accordion-item--open .sf1-accordion-item__bar { transform: scaleX(1); }

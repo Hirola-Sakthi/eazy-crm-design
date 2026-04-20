@@ -1,0 +1,210 @@
+ .zuno-integration-banner-section {
+  background-color: #fff;
+  margin-top: 50px;
+  background: radial-gradient(
+    ellipse 550px 450px at center 55%,
+    #fbe8e7 50%,
+    rgba(255, 199, 64, 0) 100%
+  );
+}
+.zuno-integration-banner-content {
+  margin: auto;
+  padding: 70px 0px;
+  text-align: center;
+}
+
+.zuno-integration-banner-content-container {
+  margin: auto;
+  padding: 36px 0;
+  color: #000;
+  text-align: center;
+}
+
+.zuno-integration-banner-title {
+  font-weight: 800;
+  font-size: 50px;
+  line-height: 58px;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.zuno-integration-banner-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 12px auto 18px;
+  max-width: 680px;
+  color: #000000;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.zuno-integration-banner-subtitle {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 32px;
+}
+
+.zuno-integration-banner-button-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.zuno-integration-banner-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.zuno-integration-banner-btn-secondary {
+  background: transparent;
+  color: #111;
+  padding: 12px 26px;
+  border-radius: 6px;
+  border: 1px solid #2a2a72;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.zuno-integration-banner-dashboard {
+  text-align: center;
+  position: relative;
+}
+
+.zuno-integration-banner-animation {
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  width: calc(50% - 411px);
+  height: 411px;
+  overflow: hidden;
+}
+
+.zuno-integration-banner-animation.left {
+  left: 0;
+}
+
+.zuno-integration-banner-animation.right {
+  right: 0;
+}
+
+.zuno-integration-banner-scroll-img {
+  width: 2040px;
+  height: 411px;
+  background-size: 1020px 411px;
+  background-repeat: repeat-x;
+}
+
+/* background-image removed — now supplied via style prop from JSX */
+.zuno-integration-banner-left-img {
+  animation: moveLeft 25s linear infinite;
+}
+
+.zuno-integration-banner-right-img {
+  animation: moveRight 25s linear infinite;
+}
+
+@keyframes moveLeft {
+  from { transform: translateX(-1020px); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes moveRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-1020px); }
+}
+
+.zuno-integration-banner-dashboard-image {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+}
+
+.zuno-integration-banner-dashboard-image img {
+  max-width: 90%;
+  height: auto;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .zuno-integration-banner-title {
+    font-size: 36px;
+  }
+
+  .zuno-integration-banner-dashboard {
+    height: 300px;
+  }
+
+  .zuno-integration-banner-scroll-img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 991px) {
+  .zuno-integration-banner-title {
+    font-size: 32px;
+  }
+
+  .zuno-integration-banner-button-wrap {
+    flex-wrap: wrap;
+  }
+
+  .zuno-integration-banner-animation {
+    display: none;
+  }
+
+  .zuno-integration-banner-dashboard-image img {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 767px) {
+  .zuno-integration-banner-content {
+    padding: 48px 14px;
+  }
+
+  .zuno-integration-banner-title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .zuno-integration-banner-desc {
+    font-size: 14px;
+  }
+
+  .zuno-integration-banner-btn-primary,
+  .zuno-integration-banner-btn-secondary {
+    width: 65%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .zuno-integration-banner-title {
+    font-size: 24px;
+  }
+
+  .zuno-integration-banner-subtitle {
+    font-size: 18px;
+  }
+
+  .zuno-integration-banner-dashboard-image {
+    max-width: 100%;
+  }
+
+  .zuno-integration-banner-dashboard-image img {
+    max-width: 100%;
+  }
+}

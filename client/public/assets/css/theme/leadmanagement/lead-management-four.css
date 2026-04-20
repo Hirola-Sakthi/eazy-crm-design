@@ -1,0 +1,150 @@
+.lead-management-four-section {
+  background-color: #fff;
+  padding: 6rem 1.5rem;
+}
+
+.lead-management-four-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.lead-management-four-content {
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.lead-management-four-title {
+  font-size: 43px;
+  font-weight: 700;
+  color: #111;
+}
+
+.lead-management-four-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.lead-management-four-card-container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+}
+
+.lead-management-four-span-3 {
+  grid-column: span 3;
+}
+
+.lead-management-four-span-2 {
+  grid-column: span 2;
+}
+
+.lead-management-four-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lead-management-four-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lead-management-four-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 20px;
+}
+
+.lead-management-four-card-desc {
+  opacity: 0.85;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.lead-management-four-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  color: #000;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+@media (min-width: 1400px) {
+  .lead-management-four-container {
+    max-width: 1300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .lead-management-four-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .lead-management-four-title {
+    font-size: 32px;
+  }
+
+  .lead-management-four-card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lead-management-four-span-2,
+  .lead-management-four-span-3 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .lead-management-four-section {
+    padding: 3rem 1rem;
+  }
+
+  .lead-management-four-title {
+    font-size: 26px;
+  }
+
+  .lead-management-four-subtitle {
+    font-size: 15px;
+  }
+
+  .lead-management-four-card-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .lead-management-four-span-2,
+  .lead-management-four-span-3 {
+    grid-column: span 1;
+  }
+
+  .lead-management-four-card {
+    padding: 1.75rem;
+  }
+
+  .lead-management-four-card-title {
+    font-size: 1.25rem;
+  }
+
+  .lead-management-four-card-link {
+    font-size: 16px;
+  }
+}

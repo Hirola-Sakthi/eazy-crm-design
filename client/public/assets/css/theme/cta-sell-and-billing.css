@@ -1,0 +1,373 @@
+ :root {
+  --grad:         linear-gradient(135deg, #2a2a72, #1338be);
+  --blue-1:       #1338be;
+  --blue-2:       #2a2a72;
+  --blue-lt:      #eef1ff;
+  --dur:          0.6s;
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui:      cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body:    'Lora', Georgia, serif;
+}
+
+.sell-billing-cta-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.sell-billing-cta-section {
+  font-family: var(--font-display);
+  background: var(--grad);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 3.5rem;
+  width: 82%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* ── Ripple rings ── */
+.sell-billing-cta-rings {
+  position: absolute;
+  right: -265px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+}
+
+.sell-billing-cta-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: block;
+}
+
+.sell-billing-cta-ring:nth-child(1) { width: 110px; height: 110px; background: rgba(255,255,255,0.18); }
+.sell-billing-cta-ring:nth-child(2) { width: 210px; height: 210px; background: rgba(255,255,255,0.11); }
+.sell-billing-cta-ring:nth-child(3) { width: 320px; height: 320px; background: rgba(255,255,255,0.07); }
+.sell-billing-cta-ring:nth-child(4) { width: 420px; height: 420px; background: rgba(255,255,255,0.04); }
+.sell-billing-cta-ring:nth-child(5) { width: 520px; height: 520px; background: rgba(255,255,255,0.02); }
+
+/* ── Inner ── */
+.sell-billing-cta-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.sell-billing-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.sell-billing-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+  width: 55%;
+  max-width: 600px;
+}
+
+.sell-billing-cta-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin: 0 0 2.25rem;
+  max-width: 380px;
+}
+
+.sell-billing-cta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── Shared button base ── */
+.sell-billing-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px 0 8px;
+  height: 50px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow 0.25s var(--ease-ui);
+}
+
+.sell-billing-cta-btn:hover  { transform: translateY(-2px); }
+.sell-billing-cta-btn:active { transform: translateY(0); }
+
+/* ── Primary ── */
+.sell-billing-cta-btn--primary {
+  background: #ffffff;
+  color: #1338be;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.sell-billing-cta-btn--primary:hover {
+  background: #eef1ff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Ghost ── */
+.sell-billing-cta-btn--ghost {
+  background: #0f1a4e;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+.sell-billing-cta-btn--ghost:hover {
+  background: #162060;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+/* ── Button icon ── */
+.sell-billing-cta-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.sell-billing-cta-btn--primary .sell-billing-cta-btn-icon {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #ffffff;
+}
+.sell-billing-cta-btn--ghost .sell-billing-cta-btn-icon {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE BREAKPOINTS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Large desktops (1280px+) ── */
+@media (min-width: 1280px) {
+  .sell-billing-cta-section {
+    width: 78%;
+    padding: 4.5rem 4rem;
+  }
+  .sell-billing-cta-title {
+    font-size: 2.4rem;
+    width: 52%;
+  }
+}
+
+/* ── Standard desktops / laptops (1024px–1279px) ── */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .sell-billing-cta-section {
+    width: 84%;
+    padding: 4rem 3.5rem;
+  }
+  .sell-billing-cta-title {
+    width: 55%;
+  }
+}
+
+/* ── Small laptops / large tablets landscape (768px–1023px) ── */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .sell-billing-cta-section {
+    width: 92%;
+    padding: 3.5rem 2.75rem;
+  }
+  .sell-billing-cta-title {
+    font-size: 1.9rem;
+    width: 65%;
+  }
+  .sell-billing-cta-subtitle {
+    max-width: 340px;
+  }
+  .sell-billing-cta-rings {
+    right: -220px;
+    width: 440px;
+    height: 440px;
+  }
+}
+
+/* ── Tablets portrait (600px–767px) ── */
+@media (max-width: 767px) and (min-width: 600px) {
+  .sell-billing-cta-wrapper {
+    padding: 2.25rem 1.25rem;
+  }
+  .sell-billing-cta-section {
+    width: 100%;
+    padding: 3rem 2.25rem;
+    border-radius: 20px;
+  }
+  .sell-billing-cta-title {
+    font-size: 1.7rem;
+    width: 80%;
+  }
+  .sell-billing-cta-subtitle {
+    font-size: 0.92rem;
+    max-width: 100%;
+  }
+  .sell-billing-cta-rings {
+    right: -180px;
+    width: 360px;
+    height: 360px;
+    opacity: 0.6;
+  }
+  .sell-billing-cta-actions {
+    gap: 10px;
+  }
+}
+
+/* ── Large mobiles (430px–599px) — iPhone Pro Max, Galaxy S Ultra ── */
+@media (max-width: 599px) and (min-width: 430px) {
+  .sell-billing-cta-wrapper {
+    padding: 2rem 1rem;
+  }
+  .sell-billing-cta-section {
+    width: 100%;
+    padding: 2.5rem 1.75rem;
+    border-radius: 18px;
+  }
+  .sell-billing-cta-title {
+    font-size: 1.55rem;
+    width: 100%;
+    letter-spacing: -0.02em;
+  }
+  .sell-billing-cta-subtitle {
+    font-size: 0.9rem;
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+  }
+  .sell-billing-cta-rings {
+    right: -150px;
+    width: 300px;
+    height: 300px;
+    opacity: 0.45;
+  }
+  .sell-billing-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+  .sell-billing-cta-btn {
+    width: 100%;
+    justify-content: flex-start;
+    height: 48px;
+  }
+}
+
+/* ── Medium mobiles (375px–429px) — iPhone 14/15, Pixel 7 ── */
+@media (max-width: 429px) and (min-width: 375px) {
+  .sell-billing-cta-wrapper {
+    padding: 1.75rem 0.875rem;
+  }
+  .sell-billing-cta-section {
+    width: 100%;
+    padding: 2.25rem 1.5rem;
+    border-radius: 16px;
+  }
+  .sell-billing-cta-title {
+    font-size: 1.4rem;
+    width: 100%;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.65rem;
+  }
+  .sell-billing-cta-subtitle {
+    font-size: 0.87rem;
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  .sell-billing-cta-rings {
+    right: -140px;
+    width: 280px;
+    height: 280px;
+    opacity: 0.4;
+  }
+  .sell-billing-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+  }
+  .sell-billing-cta-btn {
+    width: 100%;
+    justify-content: flex-start;
+    height: 46px;
+    font-size: 0.86rem;
+  }
+  .sell-billing-cta-btn-icon {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ── Small mobiles (< 375px) — iPhone SE, Galaxy A series ── */
+@media (max-width: 374px) {
+  .sell-billing-cta-wrapper {
+    padding: 1.5rem 0.75rem;
+  }
+  .sell-billing-cta-section {
+    width: 100%;
+    padding: 2rem 1.25rem;
+    border-radius: 14px;
+  }
+  .sell-billing-cta-title {
+    font-size: 1.25rem;
+    width: 100%;
+    letter-spacing: -0.018em;
+    margin-bottom: 0.6rem;
+  }
+  .sell-billing-cta-subtitle {
+    font-size: 0.84rem;
+    max-width: 100%;
+    margin-bottom: 1.35rem;
+  }
+  .sell-billing-cta-rings {
+    display: none;
+  }
+  .sell-billing-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .sell-billing-cta-btn {
+    width: 100%;
+    justify-content: flex-start;
+    height: 44px;
+    font-size: 0.83rem;
+    padding: 0 16px 0 6px;
+  }
+  .sell-billing-cta-btn-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.68rem;
+  }
+}

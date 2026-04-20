@@ -1,0 +1,465 @@
+ /* ═══════════════════════════════════════════════════════════════
+   Purchasecontent.css — Premium Design System
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── KEYFRAMES ─────────────────────────────────────────────────── */
+@keyframes email-campaign-seven-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes email-campaign-seven-float-particle {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(0.4) rotate(360deg); opacity: 0; }
+}
+@keyframes email-campaign-seven-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+@keyframes email-campaign-seven-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes email-campaign-seven-grid-pan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+@keyframes email-campaign-seven-scroll-wheel {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.4; }
+}
+@keyframes email-campaign-seven-glow-pulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════════════════ */
+.email-campaign-seven-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 120px;
+  overflow: hidden;
+ }
+
+/* Animated background grid */
+.email-campaign-seven-hero-grid {
+  position: absolute;
+  inset: -60px;
+  background-image:
+    linear-gradient(rgba(19,56,190,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19,56,190,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Glow orbs */
+.email-campaign-seven-hero-glow-1,
+.email-campaign-seven-hero-glow-2,
+.email-campaign-seven-hero-glow-3 {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: email-campaign-seven-glow-pulse 8s ease-in-out infinite;
+}
+.email-campaign-seven-hero-glow-1 {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(19,56,190,0.1), transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(40px);
+}
+.email-campaign-seven-hero-glow-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(42,42,114,0.1), transparent 70%);
+  top: 10%; right: 5%;
+  filter: blur(50px);
+  animation-delay: 3s;
+}
+.email-campaign-seven-hero-glow-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(99,102,241,0.08), transparent 70%);
+  bottom: 8%; left: 8%;
+  filter: blur(40px);
+  animation-delay: 6s;
+}
+
+/* Particles */
+.email-campaign-seven-hero-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.email-campaign-seven-particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(19,56,190,0.4);
+  animation: email-campaign-seven-float-particle linear infinite;
+}
+
+.email-campaign-seven-p-0  { left: 5%;  bottom: -10px; width: 3px;  height: 3px;  animation-duration: 14s; animation-delay: 0s; }
+.email-campaign-seven-p-1  { left: 12%; bottom: -10px; width: 5px;  height: 5px;  animation-duration: 18s; animation-delay: 1.2s; background: rgba(99,102,241,0.4); }
+.email-campaign-seven-p-2  { left: 20%; bottom: -10px; width: 2px;  height: 2px;  animation-duration: 12s; animation-delay: 2.5s; }
+.email-campaign-seven-p-3  { left: 30%; bottom: -10px; width: 6px;  height: 6px;  animation-duration: 22s; animation-delay: 0.5s; background: rgba(37,99,235,0.3); }
+.email-campaign-seven-p-4  { left: 40%; bottom: -10px; width: 3px;  height: 3px;  animation-duration: 16s; animation-delay: 3s; }
+.email-campaign-seven-p-5  { left: 50%; bottom: -10px; width: 4px;  height: 4px;  animation-duration: 20s; animation-delay: 1.8s; background: rgba(19,56,190,0.5); }
+.email-campaign-seven-p-6  { left: 60%; bottom: -10px; width: 5px;  height: 5px;  animation-duration: 15s; animation-delay: 4s; }
+.email-campaign-seven-p-7  { left: 70%; bottom: -10px; width: 2px;  height: 2px;  animation-duration: 19s; animation-delay: 0.8s; }
+.email-campaign-seven-p-8  { left: 80%; bottom: -10px; width: 6px;  height: 6px;  animation-duration: 13s; animation-delay: 2s; background: rgba(99,102,241,0.35); }
+.email-campaign-seven-p-9  { left: 90%; bottom: -10px; width: 3px;  height: 3px;  animation-duration: 24s; animation-delay: 5s; }
+.email-campaign-seven-p-10 { left: 8%;  bottom: -10px; width: 4px;  height: 4px;  animation-duration: 17s; animation-delay: 6s; }
+.email-campaign-seven-p-11 { left: 25%; bottom: -10px; width: 3px;  height: 3px;  animation-duration: 21s; animation-delay: 1s; background: rgba(37,99,235,0.4); }
+.email-campaign-seven-p-12 { left: 35%; bottom: -10px; width: 5px;  height: 5px;  animation-duration: 14s; animation-delay: 7s; }
+.email-campaign-seven-p-13 { left: 45%; bottom: -10px; width: 2px;  height: 2px;  animation-duration: 23s; animation-delay: 3.5s; }
+.email-campaign-seven-p-14 { left: 55%; bottom: -10px; width: 4px;  height: 4px;  animation-duration: 16s; animation-delay: 9s; background: rgba(19,56,190,0.45); }
+.email-campaign-seven-p-15 { left: 65%; bottom: -10px; width: 6px;  height: 6px;  animation-duration: 18s; animation-delay: 4.5s; }
+.email-campaign-seven-p-16 { left: 75%; bottom: -10px; width: 3px;  height: 3px;  animation-duration: 11s; animation-delay: 2.2s; }
+.email-campaign-seven-p-17 { left: 85%; bottom: -10px; width: 5px;  height: 5px;  animation-duration: 25s; animation-delay: 0.3s; background: rgba(99,102,241,0.3); }
+.email-campaign-seven-p-18 { left: 95%; bottom: -10px; width: 2px;  height: 2px;  animation-duration: 15s; animation-delay: 8s; }
+.email-campaign-seven-p-19 { left: 15%; bottom: -10px; width: 4px;  height: 4px;  animation-duration: 20s; animation-delay: 6.5s; }
+
+/* Hero content */
+.email-campaign-seven-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  will-change: transform, opacity;
+}
+
+.email-campaign-seven-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(19,56,190,0.08);
+  border: 1px solid rgba(19,56,190,0.18);
+  color: #1338be;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 28px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.email-campaign-seven-badge-dot {
+  width: 7px; height: 7px;
+  background: #1338be;
+  border-radius: 50%;
+  animation: email-campaign-seven-pulse-dot 2s ease-in-out infinite;
+}
+
+.email-campaign-seven-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(1.75rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 28px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -1.2px;
+}
+
+.email-campaign-seven-title-line { display: block; }
+
+.email-campaign-seven-gradient-text {
+  background: linear-gradient(135deg, #2a2a72 0%, #1338be 40%, #4f6ef7 80%, #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: email-campaign-seven-gradient-shift 5s ease infinite;
+}
+
+.email-campaign-seven-hero-subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: #444;
+  max-width: 680px;
+  margin: 0 auto 40px;
+  line-height: 1.78;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Stat pills */
+.email-campaign-seven-hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.email-campaign-seven-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid rgba(19,56,190,0.14);
+  border-radius: 50px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 16px rgba(19,56,190,0.07);
+}
+
+.email-campaign-seven-stat-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1338be;
+  font-family: 'Sora', sans-serif;
+}
+
+.email-campaign-seven-stat-lbl {
+  font-size: 12px;
+  color: #6b7280;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Scroll hint */
+.email-campaign-seven-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px; height: 42px;
+  border: 2px solid rgba(19,56,190,0.3);
+  border-radius: 13px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  z-index: 1;
+}
+
+.email-campaign-seven-scroll-wheel {
+  width: 4px; height: 10px;
+  background: #1338be;
+  border-radius: 2px;
+  animation: email-campaign-seven-scroll-wheel 1.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM SECTION
+   ═══════════════════════════════════════════════════════════════ */
+.email-campaign-seven-premium-section {
+  position: relative;
+  padding: 50px 24px 50px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.email-campaign-seven-premium-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(19,56,190,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.email-campaign-seven-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+ }
+
+/* Section header */
+.email-campaign-seven-section-header {
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+.email-campaign-seven-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(19,56,190,0.07);
+  border: 1px solid rgba(19,56,190,0.15);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1338be;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-family: 'Sora', sans-serif;
+  margin-bottom: 18px;
+}
+
+.email-campaign-seven-section-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.8px;
+  margin-bottom: 14px;
+  font-family: 'Sora', sans-serif;
+}
+
+.email-campaign-seven-section-header p {
+  font-size: 1rem;
+  color: #000000;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Rows */
+.email-campaign-seven-rows { display: flex; flex-direction: column; gap: 90px; }
+
+.email-campaign-seven-premium-row {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+.email-campaign-seven-reverse { flex-direction: row-reverse; }
+
+/* Image side */
+.email-campaign-seven-premium-image {
+  flex: 1;
+  position: relative;
+}
+
+.email-campaign-seven-image-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 380px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(19,56,190,0.1), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.email-campaign-seven-image-frame img {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.email-campaign-seven-image-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: email-campaign-seven-shimmer 4s ease-in-out infinite;
+}
+
+/* Content side */
+.email-campaign-seven-premium-content {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.email-campaign-seven-premium-content h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  color: #000;
+  text-shadow: 0 2px 10px rgba(19, 56, 190, 0.15);
+}
+
+.email-campaign-seven-premium-content p {
+  font-size: 0.97rem;
+  color: #000000;
+  line-height: 1.78;
+  margin-bottom: 24px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── FEATURE BULLETS ──────────────────────────────────────────── */
+.email-campaign-seven-feature-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+.email-campaign-seven-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: #000000;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.5;
+}
+
+.email-campaign-seven-bullet-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+}
+
+/* ─── LEARN BUTTON ─────────────────────────────────────────────── */
+.email-campaign-seven-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 6px 20px rgba(19,56,190,0.24);
+  transition: box-shadow 0.25s ease;
+}
+.email-campaign-seven-learn-btn:hover {
+  box-shadow: 0 10px 32px rgba(19,56,190,0.38);
+}
+
+.email-campaign-seven-btn-arrow {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.email-campaign-seven-learn-btn:hover .email-campaign-seven-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .email-campaign-seven-premium-row,
+  .email-campaign-seven-reverse {
+    flex-direction: column;
+    gap: 36px;
+  }
+  .email-campaign-seven-premium-content { text-align: left; }
+  .email-campaign-seven-image-frame { height: 300px; }
+  .email-campaign-seven-rows { gap: 60px; }
+}
+
+@media (max-width: 768px) {
+  .email-campaign-seven-hero { padding: 80px 18px 100px; }
+  .email-campaign-seven-hero-stats { gap: 10px; }
+  .email-campaign-seven-stat-pill { padding: 8px 16px; }
+  .email-campaign-seven-premium-section { padding: 50px 18px; }
+  .email-campaign-seven-feature-bullets { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .email-campaign-seven-hero-title { letter-spacing: -0.8px; }
+  .email-campaign-seven-hero-stats { flex-direction: column; align-items: center; }
+  .email-campaign-seven-section-header h2 { font-size: 1.6rem; }
+  .email-campaign-seven-image-frame { height: 240px; }
+  .email-campaign-seven-image-tag { display: none; }
+  .email-campaign-seven-feature-bullets { grid-template-columns: 1fr; }
+}

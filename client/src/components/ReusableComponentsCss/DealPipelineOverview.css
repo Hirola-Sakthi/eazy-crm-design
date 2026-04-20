@@ -1,0 +1,181 @@
+.deal-pipeline-overview-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.deal-pipeline-overview-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 80px 40px;
+  max-width: 1400px;
+}
+
+.deal-pipeline-overview-container--reverse {
+  direction: rtl;
+}
+
+.deal-pipeline-overview-container--reverse > * {
+  direction: ltr;
+}
+
+.deal-pipeline-overview-first-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 498px;
+}
+
+.deal-pipeline-overview-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #111;
+}
+
+.deal-pipeline-overview-desc {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.deal-pipeline-overview-bottom-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deal-pipeline-overview-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #333;
+}
+
+.deal-pipeline-overview-icon {
+  color: #1338fe;
+  width: 30px;
+  height: 30px;
+}
+
+.deal-pipeline-overview-second-column {
+  flex: 1;
+}
+
+.deal-pipeline-overview-banner-img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+@media (max-width: 991px) {
+  .deal-pipeline-overview-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .deal-pipeline-overview-first-column {
+    width: 100%;
+  }
+}
+@media (max-width: 1024px) {
+  .deal-pipeline-overview-container {
+    gap: 48px;
+    padding: 64px 32px;
+  }
+
+  .deal-pipeline-overview-first-column {
+    max-width: 440px;
+  }
+
+  .deal-pipeline-overview-title {
+    font-size: 38px;
+  }
+
+  .deal-pipeline-overview-desc {
+    font-size: 16px;
+  }
+
+  .deal-pipeline-overview-feature {
+    font-size: 15px;
+  }
+
+  .deal-pipeline-overview-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .deal-pipeline-overview-banner-img {
+    max-width: 460px;
+  }
+}
+@media (max-width: 992px) {
+  .deal-pipeline-overview-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .deal-pipeline-overview-container--reverse {
+    direction: ltr;
+  }
+}
+@media (max-width: 991px) {
+  .deal-pipeline-overview-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 24px;
+  }
+
+  .deal-pipeline-overview-first-column {
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+
+  .deal-pipeline-overview-feature {
+    justify-content: center;
+  }
+
+  .deal-pipeline-overview-title {
+    font-size: 36px;
+  }
+
+  .deal-pipeline-overview-desc {
+    font-size: 16px;
+  }
+}
+@media (max-width: 576px) {
+  .deal-pipeline-overview-container {
+    padding: 40px 16px;
+  }
+
+  .deal-pipeline-overview-title {
+    font-size: 28px;
+  }
+
+  .deal-pipeline-overview-desc {
+    font-size: 15px;
+  }
+
+  .deal-pipeline-overview-feature {
+    font-size: 14px;
+  }
+
+  .deal-pipeline-overview-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    justify-content: center;
+    font-size: 15px;
+  }
+
+  .deal-pipeline-overview-banner-img {
+    max-width: 100%;
+  }
+}

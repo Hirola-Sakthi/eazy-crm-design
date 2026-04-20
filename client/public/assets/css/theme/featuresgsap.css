@@ -1,0 +1,193 @@
+  
+
+/* ─── SECTION ───────────────────────────────────────────── */
+.wheel-section {
+  padding: 120px 6% 0;
+  background-color: #ffffff;
+  background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.wheel-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ─── LEFT STICKY PANEL ─────────────────────────────────── */
+.wheel-left {
+  position: sticky;
+  top: 120px;
+  /* stays stuck while the right column scrolls */
+  align-self: start;
+  padding-bottom: 80px;
+}
+
+.wheel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 100px;
+  padding: 7px 16px 7px 10px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.wheel-badge img  { width: 17px; height: 17px; }
+.wheel-badge span {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.wheel-left h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+.wheel-left h2 em {
+  font-style: italic;
+  color: #1d4ed8;
+}
+
+.wheel-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #6b7280;
+  line-height: 1.65;
+  margin-bottom: 36px;
+  max-width: 360px;
+}
+
+.wheel-avatars-row  { display: flex; align-items: center; }
+.wheel-avatars      { display: flex; align-items: center; }
+.wheel-avatars img  {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  margin-left: -12px;
+}
+.wheel-avatars img:first-child { margin-left: 0; }
+
+.wheel-avatar-text        { margin-left: 14px; }
+.wheel-avatar-text strong {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 600;
+  color: #111827; line-height: 1.35;
+}
+.wheel-avatar-text span {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; color: #9ca3af;
+}
+
+/* ─── RIGHT — STACKING CARDS ────────────────────────────── */
+/*
+  Each .wheel-card-wrap is a tall scroll container.
+  The .wheel-card inside is sticky — it locks to `top`
+  while the page scrolls, then the NEXT card slides over it.
+  z-index increases so each card appears on top of the last.
+  The "peeking" deck look comes from transformY offset on
+  cards that are stacked below the active one.
+*/
+.wheel-right {
+  position: relative;
+  /* bottom padding so the last card can fully scroll past */
+  padding-bottom: 120px;
+}
+
+/* Each scroll-distance wrapper */
+.wheel-card-wrap {
+  position: relative;
+  /* how much scroll distance each card gets */
+  height: 90vh;
+}
+
+/* The card itself — sticky inside its wrapper */
+.wheel-card {
+  position: sticky;
+  top: 120px;
+  background: #f3f4f6;
+  padding: 36px 36px 32px;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.04),
+    0 0 0 1px rgba(255,255,255,0.6) inset;
+  /* transform-origin at bottom so rotateX tilts from the bottom edge */
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* z-index cascade — each card stacks on top of the one before */
+.wheel-card-wrap:nth-child(1) .wheel-card { z-index: 1; }
+.wheel-card-wrap:nth-child(2) .wheel-card { z-index: 2; }
+.wheel-card-wrap:nth-child(3) .wheel-card { z-index: 3; }
+.wheel-card-wrap:nth-child(4) .wheel-card { z-index: 4; }
+.wheel-card-wrap:nth-child(5) .wheel-card { z-index: 5; }
+.wheel-card-wrap:nth-child(6) .wheel-card { z-index: 6; }
+.wheel-card-wrap:nth-child(7) .wheel-card { z-index: 7; }
+.wheel-card-wrap:nth-child(8) .wheel-card { z-index: 8; }
+
+/* ─── Card inner content ─────────────────────────────────── */
+.wheel-card-icon {
+  width: 48px; height: 48px;
+  background: #dbeafe;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+}
+.wheel-card-icon img,
+.wheel-card-icon svg { width: 22px; height: 22px; }
+
+.wheel-card h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px; font-weight: 700;
+  color: #0f172a; margin-bottom: 10px; line-height: 1.3;
+}
+
+.wheel-card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; color: #6b7280;
+  line-height: 1.65; margin-bottom: 28px;
+}
+
+.wheel-card-btn {
+  display: inline-flex; align-items: center;
+  padding: 10px 22px;
+  border-radius: 100px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: #374151; text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.wheel-card-btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .wheel-section { padding: 80px 6% 0; }
+  .wheel-wrapper { grid-template-columns: 1fr; gap: 48px; }
+  .wheel-left    { position: relative; top: 0; }
+  .wheel-left h2 { font-size: 36px; }
+  .wheel-card-wrap { height: auto; }
+  .wheel-card {
+    position: relative; top: 0;
+    margin-bottom: 20px;
+  }
+  .wheel-right { padding-bottom: 40px; }
+}

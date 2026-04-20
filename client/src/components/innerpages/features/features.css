@@ -1,0 +1,106 @@
+/* Premium redesign styles for Features component */
+:root{
+  --bg: #f8fafc;
+  --panel-bg: rgba(255,255,255,0.75);
+  --muted: #6b7280;
+  --title: #0b1220;
+  --accent: linear-gradient(90deg,#0ea5e9,#2563eb);
+  --accent-solid: #2563eb;
+  --card-bg: rgba(255,255,255,0.7);
+  --card-border: rgba(18,27,45,0.06);
+  --glass-shadow: 0 10px 30px rgba(2,6,23,0.06);
+  --glass-highlight: rgba(255,255,255,0.6);
+}
+
+.wheel-section{
+  padding: 110px 6% 64px;
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+.grid-layout{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Left sticky panel */
+.wheel-left{
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  padding: 12px 0 40px 0;
+  backdrop-filter: blur(6px) saturate(120%);
+}
+.wheel-badge{ display:inline-flex; gap:10px; align-items:center; padding:8px 14px; border-radius:999px; background:var(--panel-bg); border:1px solid var(--card-border); box-shadow: 0 4px 14px rgba(2,6,23,0.03); }
+.wheel-badge img{ width:18px; height:18px; }
+.wheel-badge span{ font-family:Inter, sans-serif; font-weight:600; color:#0f172a }
+
+.wheel-left h2{ font-family: 'Playfair Display', serif; font-size:40px; line-height:1.08; margin:16px 0; color:var(--title) }
+.wheel-left h2 em{ color:#0ea5e9; font-style:italic }
+.wheel-desc{ color:var(--muted); max-width:360px; font-size:15px; line-height:1.65 }
+
+.wheel-avatars-row{ display:flex; align-items:center; margin-top:22px }
+.wheel-avatars img{ width:48px; height:48px; border-radius:50%; border:3px solid white; margin-left:-14px; object-fit:cover }
+.wheel-avatars img:first-child{ margin-left:0 }
+.wheel-avatar-text{ margin-left:14px }
+.wheel-avatar-text strong{ display:block; font-family:Inter, sans-serif; font-weight:700 }
+.wheel-avatar-text span{ color:#94a3b8 }
+
+/* Right: premium card grid */
+.wheel-right-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px 18px;
+}
+
+.card-grid-item{
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(250,250,252,0.7));
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  padding: 22px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms ease, border-color 260ms ease;
+  display:flex; flex-direction:column; gap:10px;
+  overflow: hidden;
+}
+.card-grid-item::after{
+  content: '';
+  position:absolute; inset:0; pointer-events:none; border-radius:16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.01));
+}
+.card-grid-item:hover{ transform: translateY(-8px); box-shadow: 0 26px 70px rgba(2,6,23,0.12); border-color: rgba(37,99,235,0.12) }
+
+.wheel-card-icon{ width:60px; height:60px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; background: linear-gradient(180deg,#ecfeff,#e0f2fe); margin-bottom:8px; }
+.wheel-card-icon svg{ width:28px; height:28px; color:#0b1220 }
+
+.wheel-card-body{ display:flex; flex-direction:column; gap:8px }
+.wheel-card-title{ font-family: 'Playfair Display', serif; font-size:18px; margin:0; color:var(--title) }
+.wheel-card-desc{ font-family:Inter, sans-serif; color:var(--muted); font-size:14px; line-height:1.6; margin:0; overflow:hidden; transition: max-height 320ms ease, opacity 220ms ease; max-height: 120px; opacity:1 }
+.wheel-card-desc.collapsed{ max-height:0; opacity:0 }
+
+.wheel-card-btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; background: var(--accent); color: #fff; text-decoration:none; font-weight:600; border: none; box-shadow: 0 6px 18px rgba(37,99,235,0.12); transition: transform 180ms ease, box-shadow 180ms ease }
+.wheel-card-btn:hover{ transform: translateY(-3px); box-shadow: 0 18px 48px rgba(37,99,235,0.16) }
+
+/* collapsed button variant */
+.wheel-card-btn.collapsed{ max-height:0; opacity:0; overflow:hidden; pointer-events:none }
+
+/* subtle divider for each card */
+.card-divider{ height:1px; background: linear-gradient(90deg, transparent, rgba(15,23,42,0.04), transparent); margin:8px 0 }
+
+/* accessibility */
+.card-grid-item:focus-within{ outline: 3px solid rgba(37,99,235,0.08); outline-offset:4px }
+
+/* Responsive */
+@media (max-width: 1100px){
+  .grid-layout{ grid-template-columns: 1fr; gap:28px }
+  .wheel-left{ position:relative; top:0 }
+}
+@media (max-width: 480px){
+  .wheel-left h2{ font-size:28px }
+  .wheel-card-icon{ width:48px; height:48px }
+}

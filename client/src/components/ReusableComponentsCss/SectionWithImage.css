@@ -1,0 +1,131 @@
+
+.swi-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.swi-container {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 80px 200px;
+  max-width: 1400px;
+  width: 100%;
+}
+
+.swi-container-only {
+  display: flex;
+  padding: 80px 40px;
+  max-width: 1400px;
+  width: 100%;
+}
+
+.swi-align-left  { justify-content: flex-start; }
+.swi-align-right { justify-content: flex-end; }
+
+.swi-first-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 498px;
+  flex-shrink: 0;
+}
+
+.swi-text-only {
+  width: 100%;
+  max-width: 720px;
+}
+
+.swi-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.2;
+}
+
+.swi-desc {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.swi-bottom-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.swi-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.swi-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.swi-second-column {
+  flex: 1;
+}
+
+.swi-banner-img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .swi-container,
+  .swi-container-only {
+    gap: 48px;
+    padding: 64px 32px;
+  }
+  .swi-first-column {
+    max-width: 440px;
+    width: auto;
+  }
+  .swi-text-only {
+    width: 100%;
+    max-width: 100%;
+  }
+  .swi-title { font-size: 38px; }
+  .swi-feature { font-size: 15px; }
+  .swi-icon { width: 36px; height: 36px; }
+  .swi-banner-img { max-width: 460px; }
+}
+
+@media (max-width: 991px) {
+  .swi-container,
+  .swi-container-only {
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 24px;
+  }
+  .swi-first-column {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  .swi-feature { justify-content: flex-start !important; text-align: left; }
+  .swi-title { font-size: 36px; }
+}
+
+@media (max-width: 576px) {
+  .swi-container,
+  .swi-container-only { padding: 40px 16px; }
+  .swi-title { font-size: 28px; }
+  .swi-desc { font-size: 15px; }
+  .swi-feature { font-size: 14px; }
+  .swi-icon { width: 32px; height: 32px; }
+  .swi-banner-img { max-width: 100%; }
+}

@@ -1,0 +1,86 @@
+.fw-section {
+  padding: 120px 20px;
+  background: #f5f6f8;
+}
+
+.fw-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* CARD */
+.fw-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+
+  margin-bottom: 120px;
+}
+
+/* REVERSE */
+.fw-card.reverse {
+  flex-direction: row-reverse;
+}
+
+/* TEXT */
+.fw-content {
+  flex: 1;
+}
+
+.fw-content h2 {
+  font-size: 38px;
+  margin-bottom: 16px;
+}
+
+.fw-content p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.fw-content button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  background: #1338be;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* IMAGE */
+.fw-image {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.fw-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+  .fw-card {
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 80px;
+  }
+
+  .fw-card.reverse {
+    flex-direction: column;
+  }
+
+  .fw-content h2 {
+    font-size: 28px;
+  }
+
+  .fw-image img {
+    height: 260px;
+  }
+}

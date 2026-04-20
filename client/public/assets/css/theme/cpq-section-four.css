@@ -1,0 +1,121 @@
+.cpq-section-four {
+  padding: 50px 20px;
+  background: #ffff;
+
+}
+
+.cpq-section-four-container {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.cpq-section-four-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 50px;
+}
+
+.cpq-section-four-title {
+  font-size: 50px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cpq-section-four-desc {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.cpq-section-four-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.cpq-section-four-card {
+  position: relative;
+  height: 300px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  z-index: 1;
+}
+
+.cpq-section-four-card:hover {
+  transform: scale(1.06) translateY(-6px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.cpq-section-four-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1338fe, #2a2a72);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cpq-section-four-card:hover .cpq-section-four-card-overlay {
+  opacity: 0.95;
+}
+
+.cpq-section-four-card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #222;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.cpq-section-four-card:hover .cpq-section-four-card-content {
+  color: #fff;
+  transform: translateX(14px);
+}
+
+.cpq-section-four-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1338fe, #2a2a72);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: background 0.3s ease;
+}
+
+.cpq-section-four-card:hover .cpq-section-four-icon {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.cpq-section-four-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.cpq-section-four-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+@media (max-width: 1200px) {
+  .cpq-section-four-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cpq-section-four-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

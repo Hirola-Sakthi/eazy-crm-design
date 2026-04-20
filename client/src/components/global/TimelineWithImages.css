@@ -1,0 +1,229 @@
+/* TimelineWithImages.css */
+
+.global-timeline-img-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+.global-timeline-img-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 20px;
+}
+
+/* ─── GLOBAL AXIS SYSTEM (CENTER COL) ──────────────────────────────── */
+.global-timeline-img-axis-line {
+  position: absolute;
+  top: 0;
+  left: 50%; /* Center of the 3-column grid */
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.global-timeline-img-base-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(13, 27, 85, 0.12) 0%, rgba(13, 27, 85, 0.04) 100%);
+  border-radius: 4px;
+}
+
+.global-timeline-img-active-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 0 20px rgba(19, 56, 190, 0.25);
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.global-timeline-img-glow-head {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  z-index: 3;
+  filter: blur(1.5px);
+}
+
+/* ─── 3-COLUMN ITEM LAYOUT ─────────────────────────────────────────── */
+.global-timeline-img-item {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  gap: 40px;
+  position: relative;
+  z-index: 20;
+}
+
+/* 1. Left Side: Images */
+.global-timeline-img-side-left {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 40px;
+}
+
+.global-timeline-img-frame {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 16/10;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  background: #f1f5f9;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+  transition: all 0.6s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.global-timeline-img-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.global-timeline-img-frame.active {
+  box-shadow: 0 25px 50px -12px rgba(19, 56, 190, 0.15);
+  border-color: rgba(19, 56, 190, 0.2);
+}
+
+.global-timeline-img-frame.active .global-timeline-img-content {
+  transform: scale(1.1);
+}
+
+.global-timeline-img-overlay-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 2. Center Column: Badge */
+.global-timeline-img-axis-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+.global-timeline-img-badge {
+  position: relative;
+  background: #ffffff;
+  color: rgb(19, 56, 190);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  z-index: 30;
+  border: 1.5px solid rgba(19, 56, 190, 0.15);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.global-timeline-img-badge.global-direct-hover {
+  box-shadow: 0 0 25px rgba(19, 56, 190, 0.25);
+}
+
+/* 3. Right Side: Card */
+.global-timeline-img-side-right {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 40px;
+}
+
+.global-timeline-img-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.global-timeline-img-card.global-hovered {
+  border-color: rgba(19, 56, 190, 0.35);
+  box-shadow: 0 20px 50px -15px rgba(19, 56, 190, 0.15);
+  background: linear-gradient(145deg, #ffffff 0%, #fcfdfe 100%);
+}
+
+.global-timeline-img-icon-wrap {
+  width: 48px;
+  height: 48px;
+  background: rgba(19, 56, 190, 0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(19, 56, 190);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  flex-shrink: 0;
+}
+
+.global-timeline-img-card.global-hovered .global-timeline-img-icon-wrap {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 5px 20px rgba(19, 56, 190, 0.3);
+}
+
+.global-timeline-img-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.global-timeline-img-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .global-timeline-img-container { padding: 40px 24px; }
+  .global-timeline-img-item { gap: 20px; }
+}
+
+@media (max-width: 1024px) {
+  /* Transition to 2-column if needed, or just shrink. 
+     Keeping 3-column until 768px usually works if max-width is controlled. */
+}
+
+@media (max-width: 768px) {
+  .global-timeline-img-item {
+    grid-template-columns: 44px 1fr;
+    gap: 24px;
+  }
+  .global-timeline-img-axis-line {
+    left: 21px; /* Centered under 44px axis */
+    margin-left: 0;
+  }
+  .global-timeline-img-side-left {
+    display: none; /* Hide images on small tablet to save space */
+  }
+}
+
+@media (max-width: 640px) {
+  .global-timeline-img-card { padding: 24px; flex-direction: row; }
+}
+
+@media (max-width: 480px) {
+    .global-timeline-img-card { flex-direction: column; gap: 16px; }
+}

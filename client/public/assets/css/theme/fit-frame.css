@@ -1,0 +1,180 @@
+.fit-frame-section {
+  width: 100%;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.fit-frame-container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  gap: 64px;
+  align-items: center;
+}
+
+.fit-frame-first-column,
+.fit-frame-second-column {
+  flex: 1;
+}
+
+.fit-frame-content {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fit-frame-title {
+  font-size: 45px;
+  color: #111;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.fit-frame-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 520px;
+}
+
+.fit-frame-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fit-frame-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.fit-frame-second-column {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.fit-frame-card {
+  background: #dce4ff;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.fit-frame-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fit-frame-card-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.fit-frame-card-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.fit-frame-card-desc {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+  .fit-frame-container {
+    gap: 48px;
+  }
+
+  .fit-frame-title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .fit-frame-container {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .fit-frame-content {
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .fit-frame-desc {
+    max-width: 600px;
+  }
+
+  .fit-frame-buttons {
+    justify-content: center;
+  }
+
+  .fit-frame-second-column {
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .fit-frame-section {
+    padding: 60px 16px;
+  }
+
+  .fit-frame-title {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .fit-frame-desc {
+    font-size: 16px;
+  }
+
+  .fit-frame-second-column {
+    grid-template-columns: 1fr;
+  }
+
+  .fit-frame-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fit-frame-title {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .fit-frame-desc {
+    font-size: 15px;
+  }
+
+  .fit-frame-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .fit-frame-card-title {
+    font-size: 20px;
+  }
+
+  .fit-frame-card-desc {
+    font-size: 14px;
+  }
+}

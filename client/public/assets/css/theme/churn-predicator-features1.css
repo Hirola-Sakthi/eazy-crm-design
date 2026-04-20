@@ -1,0 +1,181 @@
+.timeline-section {
+  padding: 120px 20px;
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+.badge {
+  background: #eef3ff;
+  color: #1338be;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 12px;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding: 40px 0;
+}
+
+/* CENTER LINE */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.timeline-line-fill {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #1338be, #5b7cff);
+  border-radius: 10px;
+}
+
+/* DOTS */
+.timeline-dots {
+  position: relative;
+}
+
+.timeline-dot {
+  width: 18px;
+  height: 18px;
+  background: #d0d5ff;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s ease;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* POSITION DOTS */
+.timeline-dot:nth-child(1) { top: 0%; }
+.timeline-dot:nth-child(2) { top: 20%; }
+.timeline-dot:nth-child(3) { top: 40%; }
+.timeline-dot:nth-child(4) { top: 60%; }
+.timeline-dot:nth-child(5) { top: 80%; }
+.timeline-dot:nth-child(6) { top: 100%; }
+
+/* CARDS */
+.timeline-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  position: relative;
+}
+
+/* CARD BASE */
+.timeline-card {
+  width: 45%;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+/* LEFT / RIGHT ALIGN */
+.timeline-card:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.timeline-card:nth-child(even) {
+  align-self: flex-end;
+}
+
+/* CONNECTOR LINE */
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  width: 40px;
+  height: 2px;
+  background: #d0d5ff;
+}
+
+.timeline-card:nth-child(odd)::after {
+  right: -40px;
+}
+
+.timeline-card:nth-child(even)::after {
+  left: -40px;
+}
+
+/* TEXT */
+.timeline-card span {
+  color: #1338be;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.timeline-card h3 {
+  margin: 10px 0;
+  font-size: 18px;
+  color: #111;
+}
+
+.timeline-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+  }
+
+  .timeline-dot {
+    left: 20px;
+    transform: none;
+  }
+
+  .timeline-cards {
+    gap: 50px;
+  }
+
+  .timeline-card {
+    width: 100%;
+    padding-left: 60px;
+  }
+
+  .timeline-card::after {
+    left: -20px !important;
+    width: 20px;
+  }
+}

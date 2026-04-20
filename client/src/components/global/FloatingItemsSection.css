@@ -1,0 +1,120 @@
+/* FloatingItemsSection.css — Premium Floating Feature Grid Layout */
+.global-floating-feature-section {
+  width: 100%;
+  padding: 80px 20px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.global-floating-feature-container {
+  max-width: 1280px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.global-floating-feature-left,
+.global-floating-feature-right {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.global-floating-feature-center {
+  text-align: center;
+}
+
+.global-floating-feature-center h2 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  color: #0f172a;
+}
+
+.global-floating-feature-center .global-badge-highlight {
+  display: inline-block;
+  background: rgb(19, 56, 190); /* CRM Theme Primary */
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 8px;
+  transform: rotate(-1deg);
+  font-weight: 700;
+  margin-right: 8px;
+  box-shadow: 0 4px 12px rgba(19, 56, 190, 0.2);
+}
+
+.global-floating-feature-center p {
+  font-size: 17px;
+  color: #475569;
+  margin-bottom: 36px;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.global-floating-feature-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+}
+
+.global-floating-feature-item p {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.global-floating-icon-wrapper {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.global-floating-feature-item:hover .global-floating-icon-wrapper {
+  transform: scale(1.1);
+  box-shadow: 0 15px 35px rgba(19, 56, 190, 0.15);
+}
+
+/* Arc Positioning — 0 is top-most outer, 1 is center-mid inner, 2 is bottom-most outer */
+.global-pos-top-out     { top: 20px;   left: 20px; }
+.global-pos-center-in   { top: 190px;  left: 110px; } /* Pushed in for arc */
+.global-pos-bottom-out  { top: 360px;  left: 20px; }
+
+.global-pos-top-right   { top: 20px;   right: 20px; }
+.global-pos-center-left { top: 190px;  right: 110px; } /* Pushed in for arc */
+.global-pos-bottom-right { top: 360px;  right: 20px; }
+
+/* Adaptive Responsive Design */
+@media (max-width: 1024px) {
+  .global-floating-feature-container {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .global-floating-feature-left,
+  .global-floating-feature-right {
+    display: none !important;
+  }
+  .global-floating-feature-section {
+    padding: 60px 15px;
+  }
+}
+

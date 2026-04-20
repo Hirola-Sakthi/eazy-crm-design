@@ -1,0 +1,49 @@
+/* AnimatedShinyText.css */
+
+@keyframes shiny-text {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.global-animate-shiny-text {
+  display: inline-block;
+  animation: shiny-text 3s linear infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.5s ease;
+}
+
+.global-shiny-text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #475569 0%,
+    #475569 40%,
+    #1338be 45%,
+    #ffffff 50%,
+    #1338be 55%,
+    #475569 60%,
+    #475569 100%
+  );
+}
+
+.dark .global-shiny-text-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #94a3b8 0%,
+    #94a3b8 40%,
+    #2a72ff 45%,
+    #ffffff 50%,
+    #2a72ff 55%,
+    #94a3b8 60%,
+    #94a3b8 100%
+  );
+}
+

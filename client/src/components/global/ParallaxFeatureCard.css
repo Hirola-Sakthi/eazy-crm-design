@@ -1,0 +1,72 @@
+/* ParallaxFeatureCard.css */
+.global-parallax-card-context {
+  perspective: 1200px;
+}
+
+.global-parallax-card {
+  background: white;
+  border-radius: 20px;
+  padding: 48px 32px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  max-width: 400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.global-parallax-card:hover {
+  box-shadow: 0 40px 80px -20px rgba(19, 56, 190, 0.15);
+  border-color: rgba(19, 56, 190, 0.2);
+}
+
+.global-parallax-inner {
+  transform-style: preserve-3d;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-parallax-icon-box {
+  background: rgba(19, 56, 190, 0.08);
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: rgb(19, 56, 190);
+  transform: translateZ(40px); /* Highest depth */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.global-parallax-card:hover .global-parallax-icon-box {
+  background: rgb(19, 56, 190);
+  color: #fff;
+}
+
+.global-parallax-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+  transform: translateZ(30px); /* Mid depth */
+}
+
+.global-parallax-desc {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+  transform: translateZ(20px); /* Lower depth */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .global-parallax-card {
+    padding: 32px 24px;
+  }
+}

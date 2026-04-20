@@ -1,0 +1,275 @@
+ /* ================================================================
+   ZUNO FEATURES PRIVACY — COMPLETE CSS
+   ================================================================ */
+
+.zuno-features-privacy-section {
+  padding: 60px 40px;
+  background: #ffffff;
+ }
+
+.zuno-features-privacy-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ── Row layout ── */
+.zuno-features-privacy-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Reverse column order for alternating layout */
+.zuno-features-privacy-row--reverse {
+  flex-direction: row-reverse;
+}
+
+/* ── Left / text column ── */
+.zuno-features-privacy-first-column {
+  flex: 1;
+}
+
+/* ── Badge / small title ── */
+.zuno-features-privacy-small-title {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid #1338fe;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #1338fe;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+/* ── Heading ── */
+.zuno-features-privacy-title {
+  font-size: 45px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  margin-top: 20px;
+  color: #111;
+}
+
+/* ── Body copy ── */
+.zuno-features-privacy-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* ── CTA buttons row ── */
+.zuno-features-privacy-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+/* Primary CTA */
+.zuno-features-privacy-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* Outline / ghost CTA */
+.zuno-features-privacy-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* ── Right / image column ── */
+.zuno-features-privacy-second-column {
+  flex: 1;
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dot-grid background pattern */
+.zuno-features-privacy-dot-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at center,
+    rgb(19 56 254 / 16%) 0,
+    rgb(19 56 254 / 16%) 1px,
+    transparent 1px
+  );
+  background-size: 12px 12px;
+  background-position: center;
+}
+
+/* Image card */
+.zuno-features-privacy-image {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+/* ================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================ */
+
+/* ── ≥ 1400 px (XL) ── */
+@media (min-width: 1400px) {
+  .zuno-features-privacy-container {
+    max-width: 1320px;
+  }
+
+  .zuno-features-privacy-title {
+    font-size: 52px;
+  }
+
+  .zuno-features-privacy-subtitle {
+    font-size: 20px;
+  }
+}
+
+/* ── ≤ 1200 px ── */
+@media (max-width: 1200px) {
+  .zuno-features-privacy-section {
+    padding: 60px 30px;
+  }
+
+  .zuno-features-privacy-title {
+    font-size: 42px;
+  }
+}
+
+/* ── ≤ 992 px (tablet) ── */
+@media (max-width: 992px) {
+  .zuno-features-privacy-section {
+    padding: 50px 24px;
+  }
+
+  /* Stack columns vertically; disable reverse on mobile */
+  .zuno-features-privacy-row,
+  .zuno-features-privacy-row--reverse {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .zuno-features-privacy-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .zuno-features-privacy-title {
+    font-size: 34px;
+  }
+
+  .zuno-features-privacy-subtitle {
+    font-size: 17px;
+    max-width: 700px;
+  }
+
+  .zuno-features-privacy-minititle {
+    justify-content: center;
+  }
+
+  .zuno-features-privacy-second-column {
+    min-height: auto;
+  }
+}
+
+/* ── ≤ 768 px (mobile) ── */
+@media (max-width: 768px) {
+  .zuno-features-privacy-section {
+    padding: 40px 20px;
+  }
+
+  .zuno-features-privacy-small-title {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .zuno-features-privacy-title {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  .zuno-features-privacy-subtitle {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .zuno-features-privacy-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .zuno-features-privacy-btn-primary,
+  .zuno-features-privacy-btn-outline {
+    width: 35%;
+    justify-content: center;
+    margin: 0 auto;
+  }
+}
+
+/* ── ≤ 480 px (small mobile) ── */
+@media (max-width: 480px) {
+  .zuno-features-privacy-section {
+    padding: 32px 16px;
+  }
+
+  .zuno-features-privacy-title {
+    font-size: 30px;
+  }
+
+  .zuno-features-privacy-btn-primary {
+    width: 100%;
+    justify-content: center;
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+
+  .zuno-features-privacy-btn-outline {
+    width: 100%;
+    justify-content: center;
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+
+  .zuno-features-privacy-subtitle {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .zuno-features-privacy-image {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .zuno-features-privacy-dot-grid::before {
+    background-size: 10px 10px;
+  }
+}

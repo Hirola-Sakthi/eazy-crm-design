@@ -1,0 +1,294 @@
+.manage-money {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.manage-money-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  padding: 80px 40px;
+}
+
+.manage-money-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.manage-money-first-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.manage-money-top-content h2 {
+  font-size: 55px;
+  font-weight: 700;
+  color: #111;
+}
+
+.manage-money-top-content p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 480px;
+  margin-bottom: 20px;
+}
+
+.manage-money-bottom-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.manage-money-people-inline {
+  display: flex;
+  align-items: center;
+}
+
+.manage-money-people-inline img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -12px;
+}
+
+.manage-money-people-inline img:first-child {
+  margin-left: 0;
+}
+
+.manage-money-people-inline span {
+  margin-left: 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.manage-money-bottom-text {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 480px;
+}
+
+.manage-money-second-column {
+  width: 48%;
+  position: relative;
+}
+
+.manage-money-main-image {
+  position: relative;
+  background: linear-gradient(41deg, #16b1630d 0%, #16b1634d 100%);
+  border-radius: 24px;
+  height: 520px;
+}
+
+.manage-money-banner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.manage-money-card {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 18px;
+  min-width: 170px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.manage-money-card img {
+  width: 35px;
+}
+
+.manage-money-card span {
+  font-size: 13px;
+  color: #666;
+}
+
+.manage-money-card h4 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.manage-money-card-one {
+  top: 18%;
+  left: -60px;
+}
+
+.manage-money-card-two {
+  bottom: 18%;
+  right: -50px;
+  animation-delay: 2s;
+}
+
+
+.manage-money-app-store {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.manage-money-app-store img {
+  width: 160px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 992px) {
+  .manage-money-container {
+    flex-direction: column;
+  }
+
+  .manage-money-second-column {
+    width: 100%;
+  }
+
+  .manage-money-main-image {
+    height: 420px;
+  }
+
+  .manage-money-card-one {
+    left: 20px;
+  }
+
+  .manage-money-card-two {
+    right: 20px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .manage-money-wrapper {
+    padding: 70px 30px;
+  }
+
+  .manage-money-first-column {
+    gap: 80px;
+  }
+
+  .manage-money-top-content h2 {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 992px) {
+  .manage-money-container {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .manage-money-first-column {
+    gap: 48px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .manage-money-top-content p,
+  .manage-money-bottom-text {
+    max-width: 100%;
+  }
+
+  .manage-money-second-column {
+    width: 100%;
+  }
+
+  .manage-money-main-image {
+    height: 400px;
+  }
+
+  .manage-money-card-one {
+    top: 12%;
+    left: 20px;
+  }
+
+  .manage-money-card-two {
+    bottom: 12%;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .manage-money-wrapper {
+    padding: 60px 20px;
+  }
+
+  .manage-money-top-content h2 {
+    font-size: 38px;
+  }
+
+  .manage-money-top-content p,
+  .manage-money-bottom-text {
+    font-size: 16px;
+  }
+
+  .manage-money-main-image {
+    height: 340px;
+  }
+
+  .manage-money-card {
+    min-width: 150px;
+    padding: 12px 14px;
+  }
+
+  .manage-money-card h4 {
+    font-size: 18px;
+  }
+
+  .manage-money-app-store {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .manage-money-app-store img {
+    width: 140px;
+  }
+}
+
+@media (max-width: 576px) {
+  .manage-money-wrapper {
+    padding: 50px 16px;
+  }
+
+  .manage-money-top-content h2 {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .manage-money-top-content p,
+  .manage-money-bottom-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .manage-money-people-inline span {
+    font-size: 16px;
+  }
+
+  .manage-money-main-image {
+    height: 280px;
+  }
+
+  .manage-money-card {
+    display: none;
+  }
+}

@@ -1,0 +1,89 @@
+/* Tasks & Goals Hero Section */
+.tasks-goals-hero-section {
+  background-color: #fff;
+  padding: 140px 20px 40px;
+  position: relative;
+  overflow: visible;
+  text-align: center;
+  background-image: url("../../images/common/revenue-management-main-img.svg");
+  background-position: center 380px;
+  background-repeat: no-repeat;
+  background-size: 140%;
+  min-height: 700px;
+}
+
+@media (min-width: 992px) {
+  .tasks-goals-hero-section {
+    background-position: center 75px;
+    background-size: 100%;
+    min-height: 850px;
+  }
+}
+
+.tasks-goals-hero-title {
+  font-size: 60px;
+  color: #111;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+  max-width: 850px;
+  margin: 20px auto 20px auto;
+  font-weight: 500;
+}
+
+.tasks-goals-hero-subtitle {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  margin-top: 15px;
+  margin-bottom: 35px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tasks-goals-hero-button-wrap {
+  margin-top: 40px;
+}
+
+@media (min-width: 992px) {
+  .tasks-goals-hero-button-wrap {
+    margin-top: 173px;
+  }
+}
+
+.measure-ships-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .tasks-goals-hero-title {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 992px) {
+  .tasks-goals-hero-title {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tasks-goals-hero-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 576px) {
+  .tasks-goals-hero-title {
+    font-size: 28px;
+  }
+  .tasks-goals-hero-section {
+    background-position: center 220px;
+    background-size: 200%;
+    min-height: 400px;
+  }
+  .tasks-goals-hero-button-wrap {
+    margin-top: 100px;
+  }
+}

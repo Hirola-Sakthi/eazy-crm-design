@@ -1,0 +1,279 @@
+/* TactileSwitchBoard.css - CRM Global Theme */
+
+.global-switchboard-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  position: relative;
+  overflow: visible;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-switchboard-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.global-switchboard-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-switchboard-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE GRID */
+.global-switchboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  perspective: 2000px;
+  z-index: 1;
+}
+
+/* THE SCENE */
+.global-switch-card-scene {
+  height: 480px;
+  cursor: pointer;
+  perspective: 2000px;
+}
+
+.global-switch-card-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.global-switch-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+/* FRONT FACE APPEARANCE */
+.global-switch-face.global-front {
+  background: #ffffff;
+  padding: 48px;
+  z-index: 2;
+}
+
+.global-switch-icon-box {
+  width: 80px;
+  height: 80px;
+  background: rgba(19, 56, 190, 0.03);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.global-switch-face.global-front h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.global-switch-face.global-front p {
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.global-switch-flick-hint {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1338be;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.global-switch-card-scene:hover .global-switch-flick-hint {
+  opacity: 1;
+}
+
+/* DECORATIVE PLUGS */
+.global-card-plug {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #f1f5f9;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.global-card-plug.global-top-left {
+  top: 20px;
+  left: 20px;
+}
+.global-card-plug.global-top-right {
+  top: 20px;
+  right: 20px;
+}
+.global-card-plug.global-bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+.global-card-plug.global-bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+/* BACK FACE APPEARANCE */
+.global-switch-face.global-back {
+  background: linear-gradient(145deg, #1338be, #0f172a);
+  padding: 40px;
+  transform: rotateY(180deg);
+  color: white;
+  z-index: 1;
+}
+
+.global-switch-tech-overlay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.global-tech-header {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center align for a Specs focus */
+  gap: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 24px;
+}
+
+.global-tech-header h4 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.global-tech-specs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+.global-tech-specs-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.global-text-secondary {
+  color: #f1e2de;
+} /* CRM Rose */
+
+.global-tech-footer {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.global-api-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.global-tech-footer code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  color: #1338be; /* Explicit brand code color */
+  background: #ffffff; /* Clean white background */
+  padding: 12px 18px;
+  border-radius: 12px;
+  width: 100%;
+  display: block;
+  text-align: center;
+  word-break: break-all;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* CIRCUIT DECOR */
+.global-circuit-decor {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image:
+    radial-gradient(circle at 20px 20px, white 2px, transparent 0),
+    linear-gradient(90deg, white 1px, transparent 0),
+    linear-gradient(0deg, white 1px, transparent 0);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .global-switchboard-grid {
+    gap: 24px;
+  }
+  .global-switch-face {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .global-switchboard-container {
+    padding: 80px 15px;
+  }
+  .global-switchboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .global-switch-card-scene {
+    height: 440px;
+  }
+  .global-switch-face {
+    border-radius: 28px;
+  }
+  .global-switchboard-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-switch-face.global-front h3 {
+    font-size: 24px;
+  }
+}

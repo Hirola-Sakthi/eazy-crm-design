@@ -1,0 +1,282 @@
+/* MeetingFeatureShowcase.css — Premium Feature Block — Exact Match Edition */
+
+.mf-showcase {
+  position: relative;
+  padding: 140px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mf-container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 5;
+}
+
+.mf-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.mf-reverse .mf-layout {
+  direction: rtl;
+}
+
+.mf-reverse .mf-col-content {
+  direction: ltr;
+}
+
+/* ── Variants ── */
+.mf-premium-blue {
+  background: linear-gradient(135deg, rgb(19, 56, 190) 0%, rgb(42, 42, 114) 100%);
+  color: #ffffff;
+}
+
+.mf-white {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ── Background Decorative Blobs ── */
+.mf-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.mf-premium-blue .mf-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: rgb(99, 102, 241);
+  top: -150px;
+  left: -100px;
+}
+
+.mf-premium-blue .mf-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: rgb(19, 56, 190);
+  bottom: -100px;
+  right: -50px;
+}
+
+.mf-white .mf-blob {
+  opacity: 0.1;
+  background: rgb(19, 56, 190);
+}
+
+/* ── Image Column (Fixed Proportions & Rainbow Border) ── */
+.mf-col-img {
+  width: 100%;
+}
+
+.mf-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 4 / 3.2;
+  max-height: 500px;
+  margin: 0 auto;
+  border-radius: 32px;
+  padding: 6px; /* Space for the gradient border */
+  display: flex;
+  background: linear-gradient(135deg, rgb(19, 56, 190) 0%, rgb(42, 42, 114) 100%);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.mf-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 26px; /* Slightly smaller than outer to fit inside border */
+  background: #0f172a;
+}
+
+/* ── Content Column ── */
+.mf-col-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.mf-badge {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 24px;
+  color: #fbbf24;
+}
+
+.mf-white .mf-badge {
+  color: #1338be;
+}
+
+.mf-title {
+  font-size: clamp(38px, 4.8vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 0 0 24px;
+}
+
+.mf-description {
+  font-size: 19px;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin: 0 0 48px;
+  max-width: 540px;
+}
+
+/* ── Features List ── */
+.mf-features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mf-feature-item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.mf-feature-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mf-white .mf-feature-item:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Modernized Ticks / Icon Containers */
+.mf-icon-box {
+  width: 44px;
+  height: 44px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient effect inside icon box */
+.mf-icon-box::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+}
+
+.mf-premium-blue .mf-icon-box {
+  background: #ffffff;
+  color: #1338be;
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.mf-white .mf-icon-box {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.mf-feat-body {
+  flex: 1;
+}
+
+.mf-feat-content {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.mf-f-title {
+  font-weight: 800;
+}
+
+.mf-f-desc {
+  opacity: 0.75;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .mf-layout {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 991px) {
+  .mf-layout {
+    grid-template-columns: 1fr;
+    gap: 64px;
+    text-align: center;
+  }
+
+  .mf-showcase {
+    padding: 80px 0;
+  }
+
+  .mf-col-content {
+    align-items: center;
+  }
+
+  .mf-description {
+    margin: 0 auto 40px;
+  }
+
+  .mf-feature-item {
+    text-align: left;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .mf-reverse .mf-layout {
+    direction: ltr; /* Reset for stacking */
+  }
+}
+
+@media (max-width: 576px) {
+  .mf-container {
+    padding: 0 24px;
+  }
+
+  .mf-title {
+    font-size: 34px;
+  }
+
+  .mf-img-wrap {
+    border-radius: 20px;
+    aspect-ratio: 4 / 3.4;
+  }
+
+  .mf-main-img {
+    border-radius: 14px;
+  }
+
+  .mf-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+}

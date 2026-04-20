@@ -1,0 +1,867 @@
+ @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  /* ── Palette ── */
+  --blue-1:   #1338be;
+  --blue-2:   #2a2a72;
+  --grad:     linear-gradient(135deg, #2a2a72, #1338be);
+
+  --white:    #ffffff;
+  --black:    #000000;
+
+  --blue-lt:  #eef1ff;
+  --blue-md:  #c2cfff;
+  --blue-xs:  #f4f6ff;
+
+  --border:   #e2e8f0;
+  --border-b: rgba(19, 56, 190, .15);
+  --surface:  #f8f9ff;
+
+  --shadow-card: 0 20px 64px rgba(19,56,190,.14), 0 4px 20px rgba(0,0,0,.07);
+  --shadow-btn:  0 8px 28px rgba(19,56,190,.38);
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-mono:    'Bricolage Grotesque', sans-serif;
+  --font-body:    'Lora', Georgia, serif;
+
+  --radius: 22px;
+
+  --feat-row-h:  52px;
+  --feat-gap:     8px;
+  --feats-max-h: 266px;
+}
+
+/* ── RESET & BASE ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ── PAGE ────────────────────────────────────────────────────── */
+.pf-page {
+  background: var(--white);
+  min-height: 100vh;
+  padding: 80px 0 120px;
+}
+
+.pf-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+
+/* ── EYEBROW ─────────────────────────────────────────────────── */
+.pf-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pf-eyebrow svg {
+  -webkit-text-fill-color: initial;
+  color: var(--blue-1);
+  flex-shrink: 0;
+}
+
+/* ── HEADLINE ────────────────────────────────────────────────── */
+.pf-headline {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--black);
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.pf-headline em {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pf-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--black);
+  line-height: 1.75;
+  margin-bottom: 52px;
+  max-width: 580px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── TABS ────────────────────────────────────────────────────── */
+.pf-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 64px;
+  padding: 7px;
+  background: var(--surface);
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+}
+
+.pf-tab {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .06em;
+  padding: 11px 26px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--black);
+  transition: all .22s ease;
+  white-space: nowrap;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.pf-tab.active,
+.pf-tab:not(.active):hover {
+  background: var(--grad);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(19,56,190,.28);
+}
+
+/* ── PANEL — 55/45 split ─────────────────────────────────────── */
+.pf-panel {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 64px;
+  align-items: start;
+  animation: pf-in .36s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes pf-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── IMAGE SIDE ──────────────────────────────────────────────── */
+.pf-img-side {
+  position: relative;
+  /* Give space for the floating badge that overflows below */
+  padding-bottom: 32px;
+}
+
+.pf-img-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1.5px solid var(--border-b);
+  background: var(--blue-lt);
+  aspect-ratio: 16 / 11;
+  width: 100%;
+}
+
+.pf-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Floating badge ── */
+.pf-float-badge {
+  position: absolute;
+  bottom: 0;
+  right: 28px;
+  z-index: 5;
+  background: var(--grad);
+  border-radius: 16px;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(19,56,190,.30);
+  border: 1.5px solid rgba(255,255,255,.18);
+  max-width: calc(100% - 56px);
+}
+
+.pf-float-pulse {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.pf-float-pulse::before,
+.pf-float-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--white);
+}
+.pf-float-pulse::after {
+  animation: pulse-ring 1.8s ease-out infinite;
+  background: transparent;
+  border: 2px solid var(--white);
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: .8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.pf-float-text {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .01em;
+}
+.pf-float-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,.65);
+  margin-top: 2px;
+}
+
+/* ── CONTENT SIDE ────────────────────────────────────────────── */
+.pf-content-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Ensure the card stretches fully on all screens */
+  min-width: 0;
+}
+
+/* ── Header block ── */
+.pf-content-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 28px 24px;
+  background: var(--grad);
+  border-radius: 18px 18px 0 0;
+  border-bottom: none;
+}
+
+.pf-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.18);
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,.35);
+  width: fit-content;
+}
+.pf-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: .8;
+  flex-shrink: 0;
+}
+
+.pf-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 38px);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -.5px;
+  margin: 0;
+}
+
+.pf-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: rgba(255,255,255,.82);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ── Divider row ── */
+.pf-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 28px;
+  background: var(--white);
+  border-left: 1px solid var(--blue-md);
+  border-right: 1px solid var(--blue-md);
+  height: 42px;
+  flex-shrink: 0;
+}
+.pf-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.pf-divider-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--blue-1);
+  white-space: nowrap;
+}
+
+/* ── Feats wrap ── */
+.pf-feats-wrap {
+  background: var(--white);
+  border-left: 1px solid var(--blue-md);
+  border-right: 1px solid var(--blue-md);
+  padding: 0 28px 4px;
+  position: relative;
+}
+
+/* Scroll mode — reveal on hover/touch */
+.pf-feats-wrap--scroll {
+  max-height: var(--feats-max-h);
+  overflow-y: hidden;
+}
+.pf-feats-wrap--scroll:hover,
+.pf-feats-wrap--scroll:focus-within {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* Touch devices: always scrollable (no hover) */
+@media (hover: none) {
+  .pf-feats-wrap--scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.pf-feats-wrap--scroll::-webkit-scrollbar       { width: 3px; }
+.pf-feats-wrap--scroll::-webkit-scrollbar-track  { background: transparent; }
+.pf-feats-wrap--scroll::-webkit-scrollbar-thumb  {
+  background: var(--blue-2);
+  border-radius: 4px;
+}
+
+.pf-feats-fade {
+  position: sticky;
+  bottom: 0;
+  height: 52px;
+  background: linear-gradient(to bottom, transparent, var(--white));
+  pointer-events: none;
+  margin-top: -102px;
+}
+
+/* Hide fade on touch (scroll is already open) */
+@media (hover: none) {
+  .pf-feats-fade { display: none; }
+}
+
+/* ── Feature list ── */
+.pf-feats {
+  list-style: none;
+  padding: 4px 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--feat-gap);
+}
+
+.pf-feat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--feat-row-h);
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: border-color .18s, box-shadow .18s, transform .18s, background .18s;
+  cursor: default;
+}
+
+.pf-feat:hover {
+  border-color: var(--blue-md);
+  box-shadow: 0 2px 14px rgba(19,56,190,.09);
+  transform: translateX(4px);
+  background: var(--blue-xs);
+}
+
+/* No transform on touch to avoid layout jank */
+@media (hover: none) {
+  .pf-feat:hover { transform: none; }
+  .pf-feat:active {
+    background: var(--blue-xs);
+    border-color: var(--blue-md);
+  }
+}
+
+.pf-feat-text {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  line-height: 1.4;
+}
+
+   /* ───────────────── CTA BASE ───────────────── */
+.pf-content-side .pf-cta {
+  border-radius: 0 0 18px 18px;
+  background: var(--blue-2);
+  color: var(--white);
+
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 18px 28px;
+
+  border: 1px solid var(--blue-md);
+  border-top: none;
+
+  position: relative;
+  overflow: hidden;
+
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+
+  transition:
+    color 0.3s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ───────────────── OVERLAY ───────────────── */
+.pf-content-side .pf-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+   background: var(--blue-1);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+/* ───────────────── CONTENT ABOVE OVERLAY ───────────────── */
+.pf-content-side .pf-cta > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ───────────────── TEXT FIX ───────────────── */
+.pf-content-side .pf-cta * {
+  color: inherit;
+}
+
+/* ───────────────── ICON FIX (LUCIDE) ───────────────── */
+.pf-content-side .pf-cta-icon {
+  stroke: currentColor;         
+  color: inherit;
+  transition: stroke 0.3s ease, transform 0.25s ease;
+}
+
+/* ───────────────── HOVER STATE ───────────────── */
+.pf-content-side .pf-cta:hover::after {
+  opacity: 1;
+}
+
+.pf-content-side .pf-cta:hover {
+  color: var(--white);   
+    background: #000000;            
+  box-shadow: var(--shadow-btn);
+  transform: translateY(-2px);
+}
+
+/* Force icon update on hover (safety) */
+.pf-content-side .pf-cta:hover .pf-cta-icon {
+  stroke: #000000;
+}
+
+/* ───────────────── OPTIONAL MICRO INTERACTION ───────────────── */
+.pf-content-side .pf-cta:hover .pf-cta-icon {
+  transform: translateX(4px);
+}
+
+/* ── 1280px and below — slight container tightening ── */
+@media (max-width: 1280px) {
+  .pf-container {
+    padding: 0 40px;
+  }
+  .pf-panel {
+    gap: 48px;
+  }
+}
+
+/* ── 960px — switch to single column ── */
+@media (max-width: 960px) {
+  .pf-panel {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* On mobile, image comes first, then card — natural reading order */
+  .pf-img-side {
+    order: 1;
+    padding-bottom: 36px;
+  }
+  .pf-content-side {
+    order: 2;
+  }
+
+  .pf-float-badge {
+    bottom: 4px;
+    right: 20px;
+  }
+
+  .pf-sub {
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .pf-tabs {
+    margin-bottom: 48px;
+  }
+}
+
+/* ── 768px — tablet portrait ── */
+@media (max-width: 768px) {
+  .pf-page {
+    padding: 60px 0 100px;
+  }
+
+  .pf-container {
+    padding: 0 28px;
+  }
+
+  .pf-headline {
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+
+  .pf-sub {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .pf-tabs {
+    gap: 4px;
+    padding: 6px;
+    margin-bottom: 40px;
+    border-radius: 24px;
+    width: 100%;
+  }
+
+  .pf-tab {
+    font-size: 12px;
+    padding: 9px 18px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .pf-content-header {
+    padding: 22px 22px 20px;
+    gap: 14px;
+  }
+
+  .pf-divider-row {
+    padding: 0 22px;
+  }
+
+  .pf-feats-wrap {
+    padding: 0 22px 4px;
+  }
+
+  .pf-content-side .pf-cta {
+    padding: 16px 22px;
+    font-size: 14px;
+  }
+}
+
+/* ── 600px — large mobile ── */
+@media (max-width: 600px) {
+  .pf-page {
+    padding: 48px 0 80px;
+  }
+
+  .pf-container {
+    padding: 0 16px;
+  }
+
+  .pf-eyebrow {
+    font-size: 11px;
+    letter-spacing: .15em;
+  }
+
+  .pf-headline {
+    font-size: clamp(28px, 8vw, 40px);
+    letter-spacing: -.8px;
+    line-height: 1.15;
+  }
+
+  .pf-sub {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* Tabs: scrollable row, no wrapping */
+  .pf-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+    width: 100%;
+    border-radius: 20px;
+    padding: 5px;
+    gap: 4px;
+    margin-bottom: 32px;
+    /* Hide scrollbar but keep scroll */
+    scrollbar-width: none;
+  }
+  .pf-tabs::-webkit-scrollbar { display: none; }
+
+  .pf-tab {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    font-size: 12px;
+    padding: 9px 20px;
+  }
+
+  .pf-panel {
+    gap: 36px;
+  }
+
+  .pf-img-side {
+    padding-bottom: 40px;
+  }
+
+  .pf-float-badge {
+    right: 12px;
+    bottom: 4px;
+    padding: 9px 14px;
+    gap: 9px;
+    border-radius: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  .pf-float-text { font-size: 12px; }
+  .pf-float-sub  { font-size: 9px; }
+
+  .pf-content-header {
+    padding: 18px 16px 16px;
+    gap: 12px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .pf-badge-pill {
+    font-size: 10px;
+    padding: 4px 12px;
+  }
+
+  .pf-card-title {
+    font-size: clamp(20px, 5.5vw, 28px);
+    letter-spacing: -.3px;
+  }
+
+  .pf-desc {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .pf-divider-row {
+    padding: 0 16px;
+    height: 38px;
+  }
+  .pf-divider-label {
+    font-size: 9px;
+    letter-spacing: .12em;
+  }
+
+  .pf-feats-wrap {
+    padding: 0 16px 4px;
+  }
+
+  /* On small screens: always show all feats (no hover trick needed) */
+  .pf-feats-wrap--scroll {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .pf-feat {
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  .pf-feat-text {
+    font-size: 13px;
+  }
+
+  .pf-content-side .pf-cta {
+    padding: 14px 16px;
+    font-size: 13px;
+    border-radius: 0 0 14px 14px;
+  }
+}
+
+/* ── 480px — standard mobile ── */
+@media (max-width: 480px) {
+  .pf-container {
+    padding: 0 12px;
+  }
+
+  .pf-page {
+    padding: 40px 0 72px;
+  }
+
+  .pf-headline {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+
+  .pf-tabs {
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+
+  .pf-tab {
+    padding: 8px 16px;
+    font-size: 11.5px;
+  }
+
+  .pf-panel {
+    gap: 28px;
+  }
+
+  .pf-float-badge {
+    padding: 8px 12px;
+    right: 10px;
+    gap: 8px;
+  }
+  .pf-float-pulse {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* ── 360px — small/budget mobile ── */
+@media (max-width: 360px) {
+  .pf-container {
+    padding: 0 10px;
+  }
+
+  .pf-headline {
+    font-size: 24px;
+    letter-spacing: -.5px;
+  }
+
+  .pf-sub {
+    font-size: 13px;
+  }
+
+  .pf-tab {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .pf-card-title {
+    font-size: 20px;
+  }
+
+  .pf-desc {
+    font-size: 13px;
+  }
+
+  .pf-feat-text {
+    font-size: 12px;
+  }
+
+  .pf-content-header,
+  .pf-divider-row,
+  .pf-feats-wrap {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pf-content-side .pf-cta {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
+
+/* ── LANDSCAPE MOBILE (short + wide screens) ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .pf-page {
+    padding: 32px 0 60px;
+  }
+
+  .pf-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .pf-img-side { order: 1; }
+  .pf-content-side { order: 2; }
+
+  .pf-headline {
+    font-size: clamp(22px, 3.5vw, 36px);
+    margin-bottom: 10px;
+  }
+
+  .pf-sub {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .pf-tabs {
+    margin-bottom: 24px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .pf-tabs::-webkit-scrollbar { display: none; }
+
+  .pf-feats-wrap--scroll {
+    max-height: 200px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── PRINT / reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .pf-panel { animation: none; }
+  .pf-float-pulse::after { animation: none; }
+  .pf-feat { transition: none; }
+  .pf-content-side .pf-cta { transition: none; }
+}

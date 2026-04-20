@@ -1,0 +1,129 @@
+
+.cpq-section-two {
+  background: #ffffff;
+  padding: 50px 20px;
+}
+
+.cpq-section-two__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cpq-section-two__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+
+.cpq-section-two__slider {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0b1c2d;
+  box-shadow: 0 40px 80px rgba(0, 40, 120, 0.15);
+}
+
+.cpq-section-two__swiper img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+}
+
+.cpq-section-two .swiper-pagination {
+  bottom: 18px !important;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cpq-section-two .swiper-pagination-bullet {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  transition: all 0.4s ease;
+}
+
+.cpq-section-two .swiper-pagination-bullet-active {
+  width: 44px;
+  background: #ffffff;
+}
+
+.cpq-section-two__title {
+  font-size: 50px;
+  font-weight: 700;
+  color: #0b1c2d;
+  margin-bottom: 16px;
+}
+
+.cpq-section-two__description {
+  font-size: 16px;
+  color: #5f6f86;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.cpq-section-two__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cpq-section-two__card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #dfdddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.35s ease;
+   box-shadow: 
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 4px 12px rgba(16, 24, 40, 0.06);
+}
+
+.cpq-section-two__card h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #0b1c2d;
+}
+
+.cpq-section-two__card p {
+  font-size: 14px;
+  color: #6b7c93;
+}
+
+
+@media (max-width: 992px) {
+  .cpq-section-two__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cpq-section-two__swiper img {
+    height: 380px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cpq-section-two {
+    padding: 70px 16px;
+  }
+
+  .cpq-section-two__title {
+    font-size: 32px;
+  }
+
+  .cpq-section-two__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cpq-section-two__swiper img {
+    height: 300px;
+  }
+}

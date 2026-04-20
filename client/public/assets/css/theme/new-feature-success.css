@@ -1,0 +1,114 @@
+/* FULL WIDTH SECTION */
+.globe-section {
+  width: 100%;
+  padding: 120px 0;
+ 
+  text-align: center;
+  overflow: hidden;
+}
+
+/* HEADER */
+.globe-header {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.globe-header h2 {
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+
+.globe-header p {
+  color: #6b8f8d;
+}
+
+/* CONTAINER - FULL WIDTH */
+.globe-container {
+  width: 1220px;
+  height: 650px;
+  position: relative;
+  perspective: 1500px;
+  padding-bottom: 200px;
+}
+
+/* ORBIT */
+.orbit {
+  width: 100%x;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* CARD - BIGGER */
+.globe-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 300px;
+  min-height: 220px;
+  padding: 30px;
+
+  border-radius: 24px;
+  background: #ffffff;
+
+  border: 1px solid rgba(31, 81, 76, 0.12);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* HOVER */
+.globe-card:hover {
+  transform: scale(1.12) !important;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.18);
+}
+
+/* ICON */
+.feat-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  margin-bottom: 16px;
+}
+
+/* TEXT */
+.globe-card h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.globe-card p {
+  font-size: 14px;
+  color: #6b8f8d;
+}
+
+/* ARROW */
+.arrow {
+  margin-top: 14px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.globe-card:hover .arrow {
+  opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .globe-container {
+    height: 500px;
+  }
+
+  .globe-card {
+    width: 240px;
+  }
+}

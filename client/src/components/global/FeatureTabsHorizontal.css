@@ -1,0 +1,250 @@
+/* FeatureTabsHorizontal.css */
+
+.global-fth-section {
+  padding: 3rem 1.5rem;
+  background-color: #ffffff;
+  overflow: clip; /* Important for scroll trigger resets */
+}
+
+.global-fth-container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* ── Section Header ── */
+.global-fth-header {
+  max-width: 70rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.global-fth-header-title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.global-fth-header-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #475569;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Tabs Bar ── */
+.global-fth-tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
+  overflow-x: auto;
+  padding: 0.5rem;
+  scrollbar-width: none;
+}
+
+.global-fth-tabs-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.global-fth-tabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  background: #f1f5f9;
+  padding: 0.5rem;
+  border-radius: 100px;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.global-fth-tab-btn {
+  position: relative;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+  cursor: pointer;
+  z-index: 1;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.global-fth-tab-btn.active {
+  color: white;
+}
+
+.global-fth-tab-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  border-radius: 100px;
+  z-index: -1;
+}
+
+/* ── Content View Window (The Carousel) ── */
+.global-fth-view-window {
+  width: 100%;
+  overflow: hidden; /* Clips the track */
+}
+
+.global-fth-track {
+  display: flex;
+  width: 100%;
+}
+
+.global-fth-slide {
+  min-width: 100%; /* Each slide takes 100% of container width */
+  padding: 10px; /* Gives some spacing for shadow to breathe */
+  box-sizing: border-box;
+}
+
+.global-fth-content-card {
+  display: flex;
+  gap: 4rem;
+  align-items: stretch;
+  padding: 3rem;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08); /* Premium shadow */
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+/* Background Variations */
+.global-fth-content-card.bg-yellow { background: #fefce8; border-color: #fef08a; }
+.global-fth-content-card.bg-purple { background: #faf5ff; border-color: #f3e8ff; }
+.global-fth-content-card.bg-pink   { background: #fdf2f8; border-color: #fce7f3; }
+.global-fth-content-card.bg-green  { background: #f0fdf4; border-color: #dcfce7; }
+
+.global-fth-col-img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-fth-img-wrap {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.global-fth-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.global-fth-col-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.global-fth-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #f0f7ff;
+  color: #1338be;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.global-fth-row-title {
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.global-fth-row-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.global-fth-capabilities {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.global-fth-cap-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.global-fth-cap-dot {
+  margin-top: 0.5rem;
+  width: 10px;
+  height: 10px;
+  background: #1338be;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.global-fth-cap-body {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.global-fth-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 10px 20px rgba(19, 56, 190, 0.2);
+  transition: box-shadow 0.3s ease;
+}
+
+.global-fth-btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.global-fth-btn:hover .global-fth-btn-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+  .global-fth-content-card {
+    flex-direction: column;
+    padding: 2.5rem;
+    gap: 2.5rem;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .global-fth-section {
+    padding: 3rem 1rem;
+  }
+}

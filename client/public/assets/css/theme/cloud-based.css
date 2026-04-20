@@ -1,0 +1,194 @@
+.cloud-based-section {
+  background-color: #fff;
+  padding: 60px 20px 40px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cloud-based-title {
+  font-size: 50px;
+  color: #111;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+  max-width: 650px;
+  margin: 20px auto 20px auto;
+  font-weight: 500;
+}
+
+.cloud-based-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cloud-based-guarantee-subtitle{
+    font-size: 16px;
+  line-height: 1.7;
+  color: #1338fe;
+  max-width: 700px;
+  margin: 0 auto;  
+}
+
+.cloud-based-features-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.cloud-based-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cloud-based-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.cloud-based-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.cloud-based-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.cloud-based-secondary-btn .cloud-based-circle-border {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 2px solid #010101;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+}
+
+.cloud-based-secondary-btn .cloud-based-circle-border img {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.cloud-based-image img {
+  max-width: 65%;
+  height: 700px;
+  display: inline-block;
+}
+
+.cloud-based-top-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.cloud-based-top-icon img {
+  width: 35px;   
+  height: auto;
+}
+
+
+@media (max-width: 1200px) {
+  .cloud-based-title {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 992px) {
+  .cloud-based-title {
+    font-size: 42px;
+  }
+  .cloud-based-image img {
+    max-width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cloud-based-title {
+    font-size: 36px;
+  }
+  .cloud-based-features-list {
+    gap: 20px;
+  }
+  .cloud-based-primary-btn,
+  .cloud-based-secondary-btn {
+    width: 32%;
+    justify-content: center;
+  }
+  .cloud-based-image img {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 576px) {
+  .cloud-based-title {
+    font-size: 28px;
+  }
+  .cloud-based-feature-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cloud-based-feature-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .cloud-based-feature-icon span img {
+    width: 14px;
+    height: 14px;
+  }
+  .cloud-based-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .cloud-based-image img {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .cloud-based-primary-btn,
+  .cloud-based-secondary-btn {
+    width: 66%;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .cloud-based-image img{
+    height: 275px;
+  }
+}

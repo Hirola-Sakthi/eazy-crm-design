@@ -1,0 +1,235 @@
+
+.zuno-verticalfeature {
+  padding: 50px 20px;
+  background: #ffff;
+}
+
+.zuno-verticalfeature__header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.zuno-verticalfeature__title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.zuno-verticalfeature__title span {
+  color: #2563eb;
+}
+
+.zuno-verticalfeature__desc {
+  margin-top: 16px;
+  font-size: 18px;
+  color: #475569;
+}
+
+.zuno-verticalfeature__tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 60px;
+  overflow-x: auto;
+}
+
+.zuno-verticalfeature__tabs {
+  display: flex;
+  background: rgba(37, 99, 235, 0.05);
+  padding: 6px;
+  border-radius: 9999px;
+  gap: 4px;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.zuno-verticalfeature__tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.zuno-verticalfeature__tab-text {
+  position: relative;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.zuno-verticalfeature__tab--active .zuno-verticalfeature__tab-text {
+  color: #ffffff;
+}
+
+.zuno-verticalfeature__tab-active-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(230deg, #1338fe, #2a2a72);
+  border-radius: 9999px;
+  z-index: 1;
+}
+
+.zuno-verticalfeature__content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.zuno-verticalfeature__image img {
+  width: 100%;
+  height: 500px;
+  max-width: 560px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+  margin: 0 auto;
+  display: block;
+}
+
+.zuno-verticalfeature__details-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.zuno-verticalfeature__details-desc {
+  margin: 16px 0 30px;
+  color: #475569;
+  font-size: 16px;
+}
+
+.zuno-verticalfeature__features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.zuno-verticalfeature__feature-card {
+  background: #ffffff;
+  padding: 16px 18px;
+  border-radius: 14px;
+  box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px,
+    rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+
+.zuno-verticalfeature__feature-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.zuno-verticalfeature__feature-desc {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+@media (max-width: 1199px) {
+  .zuno-verticalfeature {
+    padding: 50px 20px;
+  }
+
+  .zuno-verticalfeature__image img {
+    height: 440px;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 991px) {
+  .zuno-verticalfeature {
+    padding: 50px 16px;
+  }
+
+  .zuno-verticalfeature__title {
+    font-size: 36px;
+  }
+
+  .zuno-verticalfeature__desc {
+    font-size: 16px;
+  }
+
+  .zuno-verticalfeature__content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .zuno-verticalfeature__image img {
+    height: 380px;
+    max-width: 480px;
+  }
+
+  .zuno-verticalfeature__details-title {
+    font-size: 26px;
+  }
+
+  .zuno-verticalfeature__features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .zuno-verticalfeature {
+    padding: 50px 14px;
+  }
+
+  .zuno-verticalfeature__title {
+    font-size: 30px;
+  }
+
+  .zuno-verticalfeature__tabs-wrapper {
+    justify-content: flex-start;
+    padding-bottom: 10px;
+  }
+
+  .zuno-verticalfeature__tab {
+    padding: 8px 18px;
+  }
+
+  .zuno-verticalfeature__tab-text {
+    font-size: 14px;
+  }
+
+  .zuno-verticalfeature__image img {
+    height: 300px;
+    max-width: 100%;
+  }
+
+  .zuno-verticalfeature__details-title {
+    font-size: 22px;
+  }
+
+  .zuno-verticalfeature__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .zuno-verticalfeature__title {
+    font-size: 26px;
+  }
+
+  .zuno-verticalfeature__desc {
+    font-size: 15px;
+  }
+
+  .zuno-verticalfeature__image img {
+    height: 240px;
+    border-radius: 16px;
+  }
+
+  .zuno-verticalfeature__feature-card {
+    padding: 14px;
+  }
+
+  .zuno-verticalfeature__feature-title {
+    font-size: 14px;
+  }
+
+  .zuno-verticalfeature__feature-desc {
+    font-size: 13px;
+  }
+}

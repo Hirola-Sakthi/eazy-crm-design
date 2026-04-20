@@ -1,0 +1,338 @@
+ /* InventoryHero1.css — Premium Hero with Infinite Logo Scroll */
+
+.IMHero1-section {
+  position: relative;
+  padding: 120px 0 80px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  text-align: center;
+}
+
+/* ── Variants ── */
+.IMHero1-gradient {
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+  color: #ffffff;
+}
+
+.IMHero1-premium-blue {
+  background: linear-gradient(
+    135deg,
+    rgb(19, 56, 190) 0%,
+    rgb(42, 42, 114) 100%
+  );
+  color: #ffffff;
+}
+
+.IMHero1-white {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* ── Background Decorative Blobs ── */
+.IMHero1-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.IMHero1-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: rgb(99, 102, 241);
+  top: -150px;
+  left: -100px;
+}
+
+.IMHero1-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: rgb(19, 56, 190);
+  bottom: -100px;
+  right: -50px;
+}
+
+.IMHero1-white .IMHero1-blob {
+  opacity: 0.08;
+}
+
+/* ── Container ── */
+.IMHero1-container {
+  position: relative;
+  z-index: 5;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 480px;
+}
+
+.IMHero1-slide-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+}
+
+/* ── Hero Content ── */
+.IMHero1-title {
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.IMHero1-white .IMHero1-title {
+  color: #0f172a;
+}
+
+.IMHero1-highlight {
+  display: inline-block;
+  background: #ffffff;
+  color: #1338be;
+  padding: 2px 12px;
+  border-radius: 12px;
+  transform: rotate(-1deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  margin: 0 4px;
+}
+
+.IMHero1-white .IMHero1-highlight {
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(19, 56, 190, 0.2);
+}
+
+.IMHero1-desc {
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 720px;
+  margin: 0;
+}
+
+.IMHero1-white .IMHero1-desc {
+  color: #475569;
+}
+
+/* ── Actions ── */
+.IMHero1-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.IMHero1-btn {
+  padding: 18px 42px;
+  background: #ffffff;
+  color: #1338be;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.IMHero1-white .IMHero1-btn {
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: #ffffff;
+}
+
+.IMHero1-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Dots indicator ── */
+.IMHero1-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.IMHero1-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.IMHero1-white .IMHero1-dot {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.IMHero1-dot:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.IMHero1-dot.active {
+  background: #ffffff;
+  transform: scale(1.3);
+}
+
+.IMHero1-white .IMHero1-dot.active {
+  background: #1338be;
+}
+
+.IMHero1-spots {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.IMHero1-white .IMHero1-spots {
+  color: #64748b;
+}
+
+/* ── Logo Carousel ── */
+.IMHero1-logo-section {
+  width: 100%;
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.IMHero1-white .IMHero1-logo-section {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+.IMHero1-logo-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.IMHero1-white .IMHero1-logo-label {
+  color: #94a3b8;
+}
+
+.IMHero1-carousel-outer {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.IMHero1-carousel-track {
+  display: flex;
+  gap: 60px;
+  width: fit-content;
+  animation: IMHero1-infinite-scroll 30s linear infinite;
+  padding: 10px 0;
+}
+
+.IMHero1-carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.IMHero1-logo-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.IMHero1-logo-item:hover {
+  opacity: 1;
+  transform: scale(1.25);
+  z-index: 10;
+}
+
+.IMHero1-logo-img {
+  height: clamp(30px, 4vw, 45px);
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.IMHero1-white .IMHero1-logo-img {
+  filter: none;
+}
+
+.IMHero1-white .IMHero1-logo-item {
+  opacity: 1;
+}
+
+.IMHero1-white .IMHero1-logo-img:hover {
+  filter: none;
+}
+
+@keyframes IMHero1-infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 30px));
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .IMHero1-section {
+    padding: 80px 0 60px;
+    min-height: auto;
+  }
+
+  .IMHero1-container {
+    gap: 32px;
+  }
+
+  .IMHero1-btn {
+    width: 100%;
+    padding: 16px 32px;
+  }
+
+  .IMHero1-carousel-track {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .IMHero1-title {
+    font-size: 34px;
+  }
+
+  .IMHero1-logo-img {
+    height: 28px;
+  }
+}

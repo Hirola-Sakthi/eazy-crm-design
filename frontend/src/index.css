@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #666d80;
+  --color-primary-dark: #0d0d12;
+  --color-secondary-dark: #818898;
+  --color-danger: #df1c41;
+  --color-light-bg: #eceff3;
+  --color-light-text: #eceff3;
+  --color-dark-bg: #0d0d12;
+  --color-dark-text: #818898;
+}
+
+
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom gradient utilities */
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+}
+
+.bg-secondary-gradient {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+}
+
+.bg-custom-gradient {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+}
+
+.bg-custom-gradient2 {
+  background: linear-gradient(135deg, #4a4aa3e2 30%, #1338be 100%);
+}
+
+.bg-custom-gradient3 {
+  background: linear-gradient(175deg, #2a2a72 15%, #1338be 100%);
+}

@@ -1,0 +1,174 @@
+/* CarouselFaq.css */
+.global-carousel-faq-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  padding: 4rem 1rem;
+}
+
+.global-carousel-main {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-carousel-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 4rem 3rem;
+  box-shadow: 0 30px 60px -12px rgba(19, 56, 190, 0.08), 0 18px 36px -18px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(19, 56, 190, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Design Elements */
+.global-carousel-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at 100% 0%, rgba(19, 56, 190, 0.03) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.global-carousel-quote-box {
+  width: 72px;
+  height: 72px;
+  background: rgba(19, 56, 190, 0.06);
+  color: rgb(19, 56, 190);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.global-carousel-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.global-carousel-question {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.global-carousel-answer {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+  max-width: 600px;
+}
+
+/* Navigation Buttons */
+.global-carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  color: #475569;
+  z-index: 10;
+}
+
+.global-carousel-nav-btn:hover {
+  background: rgb(19, 56, 190);
+  color: #ffffff;
+  border-color: rgb(19, 56, 190);
+  box-shadow: 0 10px 25px rgba(19, 56, 190, 0.25);
+}
+
+.global-carousel-nav-btn.global-prev {
+  left: -28px;
+}
+
+.global-carousel-nav-btn.global-next {
+  right: -28px;
+}
+
+.global-carousel-nav-btn:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+/* Pagination */
+.global-carousel-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2.5rem;
+}
+
+.global-pagination-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(19, 56, 190, 0.15);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.global-dot-active {
+  width: 32px;
+  border-radius: 6px;
+  background: rgb(19, 56, 190);
+  box-shadow: 0 4px 12px rgba(19, 56, 190, 0.2);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .global-carousel-nav-btn.global-prev { left: 0px; }
+  .global-carousel-nav-btn.global-next { right: 0px; }
+}
+
+@media (max-width: 768px) {
+  .global-carousel-card {
+    padding: 3rem 1.5rem;
+  }
+  
+  .global-carousel-question {
+    font-size: 1.4rem;
+  }
+  
+  .global-carousel-answer {
+    font-size: 1rem;
+  }
+  
+  .global-carousel-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .global-carousel-quote-box {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 2rem;
+  }
+}

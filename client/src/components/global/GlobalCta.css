@@ -1,0 +1,345 @@
+/* GlobalCta.css — Premium reusable CTA section */
+
+/* ── Base Section ── */
+.gcta-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* ── Variants ── */
+.gcta-light {
+  background: #ffffff;
+}
+
+.gcta-dark {
+  background: #0f172a;
+}
+
+.gcta-gradient {
+  background: linear-gradient(135deg, rgb(19, 56, 190) 0%, rgb(42, 42, 114) 100%);
+}
+
+.gcta-glass {
+  background: rgba(248, 250, 252, 0.9);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Decorative Blobs ── */
+.gcta-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.12;
+}
+
+.gcta-light .gcta-blob,
+.gcta-glass .gcta-blob {
+  opacity: 0.08;
+}
+
+.gcta-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: rgb(19, 56, 190);
+  top: -120px;
+  left: -100px;
+}
+
+.gcta-blob-2 {
+  width: 400px;
+  height: 400px;
+  background: rgb(99, 102, 241);
+  bottom: -100px;
+  right: -80px;
+}
+
+.gcta-dark .gcta-blob-1 { opacity: 0.18; }
+.gcta-dark .gcta-blob-2 { opacity: 0.14; }
+.gcta-gradient .gcta-blob-1 { background: #ffffff; opacity: 0.06; }
+.gcta-gradient .gcta-blob-2 { background: #ffffff; opacity: 0.04; }
+
+/* ── Container ── */
+.gcta-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Inner wrapper ── */
+.gcta-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.gcta-align-center {
+  align-items: center;
+  text-align: center;
+}
+
+.gcta-align-left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* ── Badge ── */
+.gcta-badge-wrap {
+  display: flex;
+}
+
+.gcta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gcta-light .gcta-badge,
+.gcta-glass .gcta-badge {
+  background: rgba(19, 56, 190, 0.08);
+  color: rgb(19, 56, 190);
+  border: 1px solid rgba(19, 56, 190, 0.15);
+}
+
+.gcta-dark .gcta-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.gcta-gradient .gcta-badge {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ── Title ── */
+.gcta-title {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 800px;
+}
+
+.gcta-light .gcta-title,
+.gcta-glass .gcta-title {
+  color: #0f172a;
+}
+
+.gcta-dark .gcta-title,
+.gcta-gradient .gcta-title {
+  color: #ffffff;
+}
+
+/* Highlighted word in title - base spacing & overrides */
+.gcta-highlight {
+  line-height: normal;
+}
+
+.gcta-dark .gcta-highlight,
+.gcta-gradient .gcta-highlight {
+  background: #ffffff !important;
+  color: #1338be !important;
+  border-radius: 8px; /* Standardize for these variants */
+}
+
+/* ── Description ── */
+.gcta-desc {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.65;
+  margin: 0;
+  max-width: 680px;
+}
+
+.gcta-light .gcta-desc,
+.gcta-glass .gcta-desc {
+  color: #475569;
+}
+
+.gcta-dark .gcta-desc,
+.gcta-gradient .gcta-desc {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ── Stats ── */
+.gcta-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  padding: 24px 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  width: 100%;
+  max-width: 700px;
+}
+
+.gcta-align-left .gcta-stats {
+  justify-content: flex-start;
+}
+
+.gcta-dark .gcta-stats,
+.gcta-gradient .gcta-stats {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.gcta-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gcta-stat-value {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gcta-light .gcta-stat-value,
+.gcta-glass .gcta-stat-value {
+  color: rgb(19, 56, 190);
+}
+
+.gcta-dark .gcta-stat-value,
+.gcta-gradient .gcta-stat-value {
+  color: #ffffff;
+}
+
+.gcta-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.gcta-light .gcta-stat-label,
+.gcta-glass .gcta-stat-label {
+  color: #94a3b8;
+}
+
+.gcta-dark .gcta-stat-label,
+.gcta-gradient .gcta-stat-label {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Actions (Buttons) ── */
+.gcta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.gcta-align-center .gcta-actions {
+  justify-content: center;
+}
+
+/* Shared button base */
+.gcta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 30px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+/* Primary Button */
+.gcta-btn-primary {
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(19, 56, 190, 0.3);
+}
+
+.gcta-btn-primary:hover {
+  color: #ffffff !important;
+  opacity: 0.95;
+}
+
+.gcta-dark .gcta-btn-primary,
+.gcta-gradient .gcta-btn-primary {
+  background: #ffffff !important;
+  color: #1338be !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary Button */
+.gcta-btn-secondary {
+  background: transparent;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+.gcta-btn-secondary:hover {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.35);
+}
+
+.gcta-dark .gcta-btn-secondary,
+.gcta-gradient .gcta-btn-secondary {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.gcta-dark .gcta-btn-secondary:hover,
+.gcta-gradient .gcta-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .gcta-section {
+    padding: 72px 0;
+  }
+
+  .gcta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gcta-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 24px;
+  }
+
+  .gcta-stats {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gcta-section {
+    padding: 56px 0;
+  }
+
+  .gcta-stats {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .gcta-align-left .gcta-stats {
+    align-items: flex-start;
+  }
+}

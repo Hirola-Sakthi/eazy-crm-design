@@ -1,0 +1,52 @@
+.spending-smarter-section {
+  width: 100%;
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+.spending-smarter-group {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  animation: scrollWave 20s linear infinite;
+}
+
+.spending-smarter-list {
+  flex-shrink: 0;
+}
+
+.spending-smarter-wrapper {
+  width: 100px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.spending-smarter-bg {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spending-smarter-img {
+  width: 40%;
+  height: 40%;
+  object-fit: contain;
+}
+
+@keyframes scrollWave {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

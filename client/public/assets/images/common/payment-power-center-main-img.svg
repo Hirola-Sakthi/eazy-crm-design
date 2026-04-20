@@ -1,0 +1,41 @@
+<svg class="svg-contiant-links" width="100%" height="266" viewBox="0 0 586 266" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g class="visible-paths">
+    <path d="M584 129H70.7782C61.9417 129 54.7783 121.837 54.7783 113V66C54.7783 57.1634 47.6148 50 38.7783 50H2" stroke="#E4E7EB" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M584 129H70.7782C61.9417 129 54.7783 136.163 54.7783 145V192C54.7783 200.837 47.6148 208 38.7783 208H2" stroke="#E4E7EB" stroke-width="3" stroke-linecap="round"></path>
+  </g>
+  <g class="mask-bottom">
+    <mask id="mask0_7_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="127" width="586" height="83">
+      <path d="M584 129H70.7782C61.9417 129 54.7783 136.163 54.7783 145V192C54.7783 200.837 47.6148 208 38.7783 208H2" stroke="#E4E7EB" stroke-width="3" stroke-linecap="round"></path>
+    </mask>
+    <g mask="url(#mask0_7_2)">
+      <circle cx="0" cy="208" r="18" fill="#8247ff" fill-opacity="0.79" data-svg-origin="-23.612071990966797 208" transform="matrix(1,0,0,1,-662.122,-961.33781)" style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle>
+    </g>
+  </g>
+  <g class="mask-top">
+    <mask id="mask1_7_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="48" width="586" height="83">
+      <path d="M584 129H70.7782C61.9417 129 54.7783 121.837 54.7783 113V66C54.7783 57.1634 47.6148 50 38.7783 50H2" stroke="#E4E7EB" stroke-width="3" stroke-linecap="round"></path>
+    </mask>
+    <g mask="url(#mask1_7_2)">
+      <circle cx="0" cy="50" r="18" fill="#8247ff" fill-opacity="0.79" data-svg-origin="-23.612071990966797 50" transform="matrix(1,0,0,1,-662.122,-803.33789)" style="translate: none; rotate: none; scale: none; transform-origin: 0px 0px;"></circle>
+    </g>
+  </g>
+  <g class="logo-contiant">
+    <g filter="url(#filter0_d_7_2)">
+      <rect x="214" y="50" width="158" height="158" rx="26" fill="#1F2933"></rect>
+    </g>
+    <path class="d-none" d="M337.013 174.332V175.103H335.52V179H334.589V175.103H333.097V174.332H337.013ZM342.071 179L341.902 176.254C341.902 175.895 341.902 175.451 341.902 174.945H341.775C341.648 175.356 341.51 175.905 341.373 176.338L340.537 178.926H339.658L338.812 176.275C338.727 175.905 338.59 175.356 338.484 174.945H338.431C338.431 175.378 338.431 175.821 338.431 176.254L338.262 179H337.362L337.711 174.332H339.108L339.912 176.613C340.018 176.972 340.102 177.321 340.219 177.796C340.335 177.373 340.441 176.972 340.547 176.634L341.351 174.332H342.695L343.055 179H342.071Z" fill="white"></path>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M292.989 178.982C320.598 178.982 342.98 156.6 342.98 128.991C342.98 101.382 320.598 79 292.989 79C265.379 79 242.998 101.382 242.998 128.991C242.998 156.6 265.379 178.982 292.989 178.982ZM272.91 149.194C284.975 161.26 304.538 161.26 316.604 149.194L294.731 127.321C302.195 134.68 314.212 134.647 321.636 127.223L294.632 100.22C287.208 107.644 287.176 119.66 294.534 127.125L272.91 105.5C260.844 117.566 260.844 137.128 272.91 149.194Z" fill="white"></path>
+    <defs>
+      <filter id="filter0_d_7_2" x="160" y="0" width="266" height="266" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
+        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"></feColorMatrix>
+        <feOffset dy="4"></feOffset>
+        <feGaussianBlur stdDeviation="27"></feGaussianBlur>
+        <feComposite in2="hardAlpha" operator="out"></feComposite>
+        <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"></feColorMatrix>
+        <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_7_2"></feBlend>
+        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_7_2" result="shape"></feBlend>
+      </filter>
+    </defs>
+  </g>
+</svg>

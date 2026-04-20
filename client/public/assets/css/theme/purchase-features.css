@@ -1,0 +1,204 @@
+ /* ═══════════════════════════════════════════════════════════════
+   PurchaseFeatures.css
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── KEYFRAMES ─────────────────────────────────────────────────── */
+@keyframes purchase-feature-shimmer {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ─── SECTION ──────────────────────────────────────────────────── */
+.purchase-feature-section {
+  position: relative;
+  padding: 50px 24px 60px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.purchase-feature-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(19,56,190,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.purchase-feature-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── ROWS ─────────────────────────────────────────────────────── */
+.purchase-feature-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+}
+
+.purchase-feature-row {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.purchase-feature-row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* ─── IMAGE SIDE ───────────────────────────────────────────────── */
+.purchase-feature-image {
+  flex: 1;
+  position: relative;
+}
+
+.purchase-feature-image-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 380px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(19,56,190,0.1), 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.purchase-feature-image-frame img {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.purchase-feature-image-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: purchase-feature-shimmer 4s ease-in-out infinite;
+}
+
+/* ─── CONTENT SIDE ─────────────────────────────────────────────── */
+.purchase-feature-content {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.purchase-feature-content h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #1338be;
+  text-shadow: 0 2px 10px rgba(19,56,190,0.15);
+}
+
+.purchase-feature-content p {
+  font-size: 0.97rem;
+  color: #000000;
+  line-height: 1.78;
+  margin-bottom: 24px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── BULLETS ──────────────────────────────────────────────────── */
+.purchase-feature-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+}
+
+.purchase-feature-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: #000000;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.5;
+}
+
+.purchase-feature-bullet-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+}
+
+/* ─── CTA BUTTON ───────────────────────────────────────────────── */
+.purchase-feature-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 6px 20px rgba(19,56,190,0.24);
+  transition: box-shadow 0.25s ease;
+}
+
+.purchase-feature-learn-btn:hover {
+  box-shadow: 0 10px 32px rgba(19,56,190,0.38);
+}
+
+.purchase-feature-btn-arrow {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.purchase-feature-learn-btn:hover .purchase-feature-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .purchase-feature-row,
+  .purchase-feature-row-reverse {
+    flex-direction: column;
+    gap: 36px;
+  }
+  .purchase-feature-content {
+    text-align: left;
+  }
+  .purchase-feature-image-frame {
+    height: 300px;
+  }
+  .purchase-feature-rows {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .purchase-feature-section {
+    padding: 50px 18px;
+  }
+  .purchase-feature-bullets {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .purchase-feature-image-frame {
+    height: 240px;
+  }
+  .purchase-feature-bullets {
+    grid-template-columns: 1fr;
+  }
+}

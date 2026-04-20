@@ -1,0 +1,179 @@
+/* PulseNetwork.css - CRM Global Theme */
+
+.global-pulse-network-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  background-image: radial-gradient(circle at center, rgba(19, 56, 190, 0.03) 0%, transparent 70%);
+  position: relative;
+  overflow: visible;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-pulse-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.global-pulse-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-pulse-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE NETWORK CANVAS */
+.global-pulse-network-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.global-pulse-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.global-pulse-line {
+  transition: stroke 0.4s ease, stroke-width 0.4s ease;
+}
+
+.global-pulse-line.active {
+  filter: drop-shadow(0 0 5px rgba(19, 56, 190, 0.5));
+}
+
+.global-pulse-nodes {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  padding: 40px;
+}
+
+/* THE NODES */
+.global-pulse-node {
+  position: relative;
+  cursor: pointer;
+}
+
+.global-pulse-node-core {
+  width: 90px;
+  height: 90px;
+  background: #ffffff;
+  backdrop-filter: blur(12px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(19, 56, 190, 0.15);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  z-index: 20;
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.global-pulse-node.active .global-pulse-node-core {
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 
+    0 20px 40px rgba(19, 56, 190, 0.3),
+    0 0 80px rgba(19, 56, 190, 0.15);
+}
+
+.global-pulse-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-pulse-icon.global-text-white { color: #fff; }
+.global-pulse-icon.global-text-slate-500 { color: #64748b; }
+
+/* THE RINGS */
+.global-pulse-ring {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(19, 56, 190, 0.3);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* THE TOOLTIP */
+.global-pulse-tooltip {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  width: 240px;
+  background: white;
+  padding: 16px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.15),
+    0 0 20px rgba(19, 56, 190, 0.1);
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  color: #0f172a;
+  z-index: 100;
+}
+
+.global-pulse-tooltip h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: rgb(19, 56, 190);
+  margin-bottom: 6px;
+}
+
+.global-pulse-tooltip p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .global-pulse-nodes { gap: 40px; }
+  .global-pulse-node-core { width: 80px; height: 80px; }
+}
+
+@media (max-width: 768px) {
+  .global-pulse-container { padding: 80px 15px; }
+  .global-pulse-nodes { gap: 20px; padding: 20px; }
+  .global-pulse-node-core { width: 70px; height: 70px; }
+  .global-pulse-tooltip { 
+    top: auto;
+    bottom: -130px; /* On mobile, tooltips appear below to avoid occlusion */
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-pulse-title { font-size: 32px; }
+  .global-pulse-node-core { width: 64px; height: 64px; }
+}

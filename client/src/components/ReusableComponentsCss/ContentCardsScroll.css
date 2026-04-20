@@ -1,0 +1,157 @@
+.content-cards-scroll {
+  padding: 50px 20px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.content-cards-scroll__container {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.content-cards-scroll__left h2 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 18px;
+}
+
+.content-cards-scroll__left .highlight {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #e0f2fe;
+  color: #0284c7;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.content-cards-scroll__left p {
+  color: #475569;
+  max-width: 440px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.content-cards-scroll__left img {
+  width: 100%;
+  max-width: 420px;
+  height: 300px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.content-cards-scroll__scroll {
+  height: 620px;
+  overflow: hidden;
+  position: relative;
+}
+
+.content-cards-scroll__scroll::before,
+.content-cards-scroll__scroll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  z-index: 2;
+}
+
+.content-cards-scroll__scroll::before {
+  top: 0;
+  background: linear-gradient(to bottom, #fff, transparent);
+}
+
+.content-cards-scroll__scroll::after {
+  bottom: 0;
+  background: linear-gradient(to top, #fff, transparent);
+}
+
+.content-cards-scroll__scroll-track {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.content-cards-scroll-scroll-up {
+  animation: scrollUp 20s linear infinite;
+}
+
+.content-cards-scroll-scroll-down {
+  animation: scrollDown 20s linear infinite;
+}
+
+@keyframes scrollUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes scrollDown {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.content-cards-scroll-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+  box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 3px 0px;
+}
+
+.content-cards-scroll-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(230deg, #1338fe, #2a2a72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.content-cards-scroll-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #020617;
+  margin-bottom: 6px;
+}
+
+.content-cards-scroll-card p {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.content-cards-scroll-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+}
+
+.cpq-card:hover::before {
+  opacity: 1;
+}
+
+@media (max-width: 1024px) {
+  .content-cards-scroll__container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .content-cards-scroll__scroll {
+    height: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-cards-scroll__left h2 {
+    font-size: 30px;
+  }
+}

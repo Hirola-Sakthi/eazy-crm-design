@@ -1,0 +1,104 @@
+.config-template-engine {
+  padding: 50px 20px;
+  background: #ffffff;
+}
+
+.config-template-engine__container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.config-template-engine__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.config-template-engine__header h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+.config-template-engine__header p {
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.config-template-engine__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 50px;
+}
+
+.config-template-engine__item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.config-template-engine__icon {
+  min-width: 46px;
+  height: 46px;
+  border-radius: 12px;
+ background: linear-gradient(135deg, #1338be, #2a2a72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.config-template-engine__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.config-template-engine__content h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.config-template-engine__content h4 span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 8px;
+  margin-right: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+ background: linear-gradient(135deg, #1338be, #2a2a72);
+}
+
+.config-template-engine__content p {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .config-template-engine__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+}
+
+@media (max-width: 640px) {
+  .config-template-engine {
+    padding: 50px 16px;
+  }
+
+  .config-template-engine__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .config-template-engine__item {
+    gap: 14px;
+  }
+}

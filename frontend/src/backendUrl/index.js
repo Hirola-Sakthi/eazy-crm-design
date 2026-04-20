@@ -1,0 +1,1 @@
+export const backendUrl = "https://cms-eazy.onrender.com";

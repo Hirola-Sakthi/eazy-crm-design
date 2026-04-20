@@ -1,0 +1,86 @@
+.encrypted-section {
+  padding: 6rem 1.5rem;
+  background: #ffffff;
+}
+
+.encrypted-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.encrypted-title {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 600;
+  margin-bottom: 4.5rem;
+  color: #0f172a;
+}
+
+.encrypted-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.encrypted-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.encrypted-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.encrypted-card-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.encrypted-card-image img {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+}
+
+.encrypted-card-content {
+  text-align: center;
+}
+
+.encrypted-card-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.encrypted-card-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 260px;
+}
+
+@media (max-width: 1024px) {
+  .encrypted-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .encrypted-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .encrypted-title {
+    font-size: 34px;
+  }
+}

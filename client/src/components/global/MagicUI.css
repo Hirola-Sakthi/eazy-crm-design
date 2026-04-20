@@ -1,0 +1,64 @@
+/* Magic UI Global Animations */
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+
+.global-animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.global-animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+/* Orbiting Circles */
+@keyframes orbit {
+  0% {
+    transform: rotate(calc(var(--angle) * 1deg))
+      translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+  }
+  100% {
+    transform: rotate(calc(var(--angle) * 1deg + 360deg))
+      translateY(calc(var(--radius) * 1px))
+      rotate(calc((var(--angle) * -1deg) - 360deg));
+  }
+}
+
+.global-animate-orbit {
+  animation: orbit calc(var(--duration) * 1s) linear infinite;
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0% { background-position: calc(-1 * var(--shimmer-width)) 0; }
+  100% { background-position: var(--shimmer-width) 0; }
+}
+
+.global-animate-shimmer {
+  animation: shimmer 8s infinite linear;
+}
+
+/* Retro Grid (Fallback) */
+@keyframes retro-grid-fallback-scroll {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.global-animate-retro-grid {
+  animation: retro-grid-fallback-scroll 15s linear infinite;
+}

@@ -1,0 +1,152 @@
+.unity-section {
+  padding: 6rem 1.5rem;
+  background: #ffffff;
+}
+
+.unity-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.unity-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 5rem;
+}
+
+
+.unity-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #111;
+  margin: 0.75rem 0;
+}
+
+.unity-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+}
+
+.unity-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.unity-timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: #e5e7eb;
+  transform: translateX(-50%);
+}
+
+.unity-row {
+  display: grid;
+  grid-template-columns: 1fr 90px 1fr;
+  align-items: center;
+}
+
+.unity-timeline-center {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.unity-timeline-number {
+  width: 36px;
+  height: 36px;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 50%;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.unity-card {
+  background: #ffffff;
+  padding: 1.75rem;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  max-width: 420px;
+}
+
+.unity-card.left {
+  justify-self: end;
+}
+
+.unity-card.right {
+  justify-self: start;
+}
+
+.unity-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.unity-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.unity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 0.65rem;
+}
+
+.unity-icon-wrap {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.unity-image {
+  display: flex;
+  justify-content: start;
+}
+
+.unity-image-2 {
+  display: flex;
+  justify-content: end;
+}
+
+.unity-image img {
+  width: 350px;
+  max-width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+.unity-image-2 img {
+  width: 350px;
+  max-width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 767px) {
+  .unity-section {
+    display: none;
+  }
+
+}
+

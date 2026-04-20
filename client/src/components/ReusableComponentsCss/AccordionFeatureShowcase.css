@@ -1,0 +1,223 @@
+/* AccordionFeatureShowcase.css — Interactive Feature Board */
+
+.afs-section {
+  position: relative;
+  padding: 50px 0;
+  overflow: hidden;
+  margin-top: -50px;
+}
+
+.afs-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ── Header ── */
+.afs-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.afs-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.afs-desc {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* ── Grid ── */
+.afs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.afs-reverse .afs-grid {
+  direction: rtl;
+}
+
+.afs-reverse .afs-col-accordion {
+  direction: ltr;
+}
+
+.afs-col-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Accordion Item ── */
+.afs-item {
+  cursor: pointer;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  transition: all 0.3s ease;
+}
+
+.afs-item:last-child {
+  border-bottom: none;
+}
+
+.afs-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.afs-item-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #64748b;
+  transition: color 0.3s ease;
+}
+
+.afs-active .afs-item-title {
+  color: #1338be; /* Target Primary Blue */
+}
+
+.afs-icon {
+  color: #94a3b8;
+}
+
+.afs-active .afs-icon {
+  color: #1338be;
+}
+
+.afs-item-content {
+  overflow: hidden;
+}
+
+.afs-content-inner {
+  padding: 16px 0 0;
+}
+
+.afs-item-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* ── Image Column ── */
+.afs-col-image {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.afs-img-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4 / 1;
+  background: rgba(19, 56, 190, 0.03);
+  border-radius: 32px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -20px rgba(15, 23, 42, 0.1);
+}
+
+.afs-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+}
+
+/* ── Mobile Injected Image ── */
+.afs-mobile-img {
+  display: none;
+  margin-top: 24px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(19, 56, 190, 0.03);
+  padding: 20px;
+}
+
+.afs-mobile-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ── Premium Blue Theme ── */
+.afs-premium-blue {
+  background: linear-gradient(135deg, rgb(19, 56, 190) 0%, rgb(42, 42, 114) 100%);
+  color: #ffffff;
+}
+
+.afs-premium-blue .afs-title {
+  color: #ffffff;
+}
+
+.afs-premium-blue .afs-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.afs-premium-blue .afs-item {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.afs-premium-blue .afs-item-title {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.afs-premium-blue .afs-item-description {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.afs-premium-blue .afs-active .afs-item-title,
+.afs-premium-blue .afs-active .afs-icon {
+  color: #fbbf24; /* Accent Gold */
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .afs-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .afs-header {
+    margin-bottom: 50px;
+  }
+
+  .afs-col-image {
+    display: none; /* Hide side image on mobile */
+  }
+
+  .afs-mobile-img {
+    display: block; /* Show image inside accordion on mobile */
+  }
+
+  .afs-item-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .afs-section {
+    padding: 50px 0;
+  }
+  .afs-container {
+    padding: 0 24px;
+  }
+  .afs-title {
+    font-size: 32px;
+  }
+}

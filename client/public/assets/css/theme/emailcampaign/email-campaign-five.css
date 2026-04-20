@@ -1,0 +1,97 @@
+.email-campaign-five {
+  padding: 50px 20px;
+}
+
+.email-campaign-five__container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.email-campaign-five__offer-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.email-campaign-five__offer-images {
+  position: relative;
+}
+
+.email-campaign-five__image {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.email-campaign-five__image img {
+  width: 100%;
+  display: block;
+}
+
+.email-campaign-five__image-two {
+  width: 75%;
+  margin: 30px 0 0 auto;
+}
+
+.email-campaign-five__image-three {
+  width: 65%;
+  margin-top: 30px;
+}
+
+.email-campaign-five__offer-content h2 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: #111;
+  margin-top: 10px;
+}
+
+.email-campaign-five__offer-content p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.email-campaign-five__primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+@media (max-width: 992px) {
+  .email-campaign-five__offer-row {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .email-campaign-five__offer-content h2 {
+    font-size: 34px;
+  }
+
+  .email-campaign-five__image {
+    width: 100%;
+    margin: 0 0 20px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .email-campaign-five__offer-content h2 {
+    font-size: 28px;
+  }
+
+  .email-campaign-five__primary-btn {
+    width: 75%;
+    text-align: center;
+  }
+}

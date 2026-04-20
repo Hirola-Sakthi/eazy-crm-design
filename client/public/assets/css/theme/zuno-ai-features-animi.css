@@ -1,0 +1,513 @@
+ 
+ 
+
+/* ─── Section ───────────────────────────────────────────────────────── */
+.zf-section {
+  width: 100%;
+  min-height: 920px;
+  background: #ffffff;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  padding-top: 52px;
+  padding-bottom: 60px;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────── */
+.zf-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 40px;
+  padding: 0 24px;
+}
+
+/* ─── Badge ─────────────────────────────────────────────────────────── */
+.zf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(19, 56, 190, 0.07);
+  border: 1px solid rgba(19, 56, 190, 0.22);
+  color: #1338be;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+}
+
+.zf-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  animation: zf-pulse 2s ease-in-out infinite;
+}
+
+@keyframes zf-pulse {
+  0%, 100% { opacity: 1;    transform: scale(1);    }
+  50%       { opacity: 0.4; transform: scale(0.72); }
+}
+
+/* ─── Heading ───────────────────────────────────────────────────────── */
+.zf-h2 {
+  font-family: 'Syne', serif;
+  font-size: clamp(30px, 5vw, 50px);
+  font-weight: 800;
+  color: #1338be;
+  margin: 0 0 14px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.zf-em {
+  font-style: normal;
+  background: linear-gradient(135deg, #2a2a72, #1338be 55%, #4a7aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Subtext & hint ────────────────────────────────────────────────── */
+.zf-sub {
+  font-size: 15px;
+  color: #111111;
+  font-weight: 300;
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.zf-hint {
+  font-size: 12px;
+  color: #aab0bc;
+  margin-top: 10px;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Carousel stage ────────────────────────────────────────────────── */
+/*
+ * IMPORTANT: overflow must be visible so cards are not clipped.
+ * No perspective here — we use pure 2D (left/top/scale) via JS.
+ */
+.zf-stage {
+  width: 100%;
+  height: 640px;
+  position: relative;
+  overflow: visible;
+}
+
+/* ─── Card ──────────────────────────────────────────────────────────── */
+/*
+ * Position, transform, opacity, z-index are all set by JS each frame.
+ * Only box-shadow and border-color transition in CSS.
+ */
+.zf-card {
+  position: absolute;
+  width: 340px;                           /* must match CARD_W in JSX */
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(19, 56, 190, 0.12);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+  will-change: transform, opacity, left, top;
+  transition:
+    box-shadow   0.35s ease,
+    border-color 0.35s ease;
+}
+
+.zf-card--active,
+.zf-card:hover {
+  border-color: rgba(19, 56, 190, 0.35);
+  box-shadow:
+    0  4px 12px rgba(19, 56, 190, 0.08),
+    0 16px 48px rgba(19, 56, 190, 0.16);
+}
+
+/* ─── Card top colour bar ───────────────────────────────────────────── */
+.zf-bar {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+}
+
+/* ─── Card body padding ─────────────────────────────────────────────── */
+.zf-body {
+  padding: 20px 22px 18px;
+}
+
+/* ─── Card top row (icon + tag) ─────────────────────────────────────── */
+.zf-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+/* ─── Icon ──────────────────────────────────────────────────────────── */
+.zf-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.zf-card--active .zf-icon,
+.zf-card:hover   .zf-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* ─── Tag badge ─────────────────────────────────────────────────────── */
+.zf-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(19, 56, 190, 0.08);
+  border: 1px solid rgba(19, 56, 190, 0.2);
+  color: #1338be;
+  margin-top: 4px;
+}
+
+/* ─── Pills ─────────────────────────────────────────────────────────── */
+.zf-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 11px;
+}
+
+.zf-pill {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  color: #444444;
+  background: #f5f5f5;
+}
+
+/* ─── Card title ────────────────────────────────────────────────────── */
+.zf-card-title {
+  font-family: 'Syne', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1338be;
+  margin: 0 0 7px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+/* ─── Card intro text ───────────────────────────────────────────────── */
+.zf-card-intro {
+  font-size: 12px;
+  color: #111111;
+  line-height: 1.68;
+  margin: 0 0 11px;
+}
+
+/* ─── Bullet list ───────────────────────────────────────────────────── */
+.zf-blist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.zf-blist li {
+  font-size: 11.5px;
+  color: #222222;
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+}
+
+.zf-blist li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #1338be;
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.zf-bold {
+  font-weight: 600;
+  color: #000000;
+}
+
+/* ─── Card footer ───────────────────────────────────────────────────── */
+.zf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid rgba(19, 56, 190, 0.10);
+}
+
+.zf-fl {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* ─── Footer icon circle ────────────────────────────────────────────── */
+.zf-ficon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(19, 56, 190, 0.22);
+  background: rgba(19, 56, 190, 0.06);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.zf-card--active .zf-ficon,
+.zf-card:hover   .zf-ficon {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  border-color: transparent;
+}
+
+/* ─── Learn more text ───────────────────────────────────────────────── */
+.zf-learn {
+  font-size: 12px;
+  font-weight: 500;
+  color: #888888;
+  transition: color 0.3s ease;
+}
+
+.zf-card--active .zf-learn,
+.zf-card:hover   .zf-learn {
+  color: #1338be;
+}
+
+/* ─── Arrow button ──────────────────────────────────────────────────── */
+.zf-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #999999;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zf-card--active .zf-arrow,
+.zf-card:hover   .zf-arrow {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* ─── Modal overlay ─────────────────────────────────────────────────── */
+.zf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.40);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: zf-fade 0.2s ease;
+}
+
+@keyframes zf-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Modal box ─────────────────────────────────────────────────────── */
+.zf-modal {
+  background: #ffffff;
+  border: 1px solid rgba(19, 56, 190, 0.15);
+  border-radius: 22px;
+  padding: 36px 28px 28px;
+  width: 460px;
+  max-width: 92vw;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  text-align: left;
+  box-shadow:
+    0  4px 24px rgba(19, 56, 190, 0.10),
+    0 24px 80px rgba(0,  0,   0,  0.14);
+  animation: zf-pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zf-pop {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* top colour bar inside modal */
+.zf-mbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+}
+
+/* ─── Modal close button ────────────────────────────────────────────── */
+.zf-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: transparent;
+  color: #999999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.zf-close:hover {
+  background: #f3f4f6;
+  color: #111111;
+}
+
+/* ─── Modal icon ────────────────────────────────────────────────────── */
+.zf-micon {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 12px;
+}
+
+/* ─── Modal tag ─────────────────────────────────────────────────────── */
+.zf-mtag {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 10px;
+  background: rgba(19, 56, 190, 0.08);
+  border: 1px solid rgba(19, 56, 190, 0.2);
+  color: #1338be;
+}
+
+/* ─── Modal title ───────────────────────────────────────────────────── */
+.zf-mtitle {
+  font-family: 'Syne', serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #1338be;
+  margin-bottom: 9px;
+  letter-spacing: -0.4px;
+}
+
+/* ─── Modal intro ───────────────────────────────────────────────────── */
+.zf-mintro {
+  font-size: 13.5px;
+  color: #111111;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* ─── Modal bullet list ─────────────────────────────────────────────── */
+.zf-mblist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zf-mblist li {
+  font-size: 13px;
+  color: #222222;
+  line-height: 1.55;
+  padding-left: 16px;
+  position: relative;
+}
+
+.zf-mblist li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #1338be;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* ─── Modal CTA button ──────────────────────────────────────────────── */
+.zf-cta {
+  width: 100%;
+  padding: 13px 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #ffffff;
+  font-family: 'Syne', serif;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.zf-cta:hover  { opacity: 0.88; transform: translateY(-1px); }
+.zf-cta:active { transform: translateY(0); }
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .zf-stage {
+    height: 580px;
+  }
+
+  .zf-card {
+    width: 280px; /* update CARD_W in JSX to match if changed */
+  }
+
+  .zf-body {
+    padding: 16px 16px 14px;
+  }
+
+  .zf-h2 {
+    letter-spacing: -1px;
+  }
+}

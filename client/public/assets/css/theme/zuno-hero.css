@@ -1,0 +1,311 @@
+ @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap");
+
+/* ── Section ───────────────────────────────────────────── */
+.zh {
+  position: relative;
+  background: #fff;
+  font-family: "Manrope", sans-serif;
+  padding: 72px 48px 80px;
+  overflow: hidden;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+ }
+
+/* ── Background grid ───────────────────────────────────── */
+.zh__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(19, 56, 190, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 56, 190, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+/* ── Ambient orbs ──────────────────────────────────────── */
+.zh__orb {
+  position: absolute;
+  top: -100px;
+  right: -60px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(19, 56, 190, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.zh__orb2 {
+  position: absolute;
+  bottom: -80px;
+  left: 30%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(19, 56, 190, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Inner layout ──────────────────────────────────────── */
+.zh__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 40px;
+  align-items: center;
+    margin-top: 50px;
+
+}
+
+/* ── Left column ───────────────────────────────────────── */
+.zh__left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Badge ─────────────────────────────────────────────── */
+.zh__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(19, 56, 190, 0.22);
+  background: rgba(19, 56, 190, 0.05);
+  color: #1338be;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  width: fit-content;
+
+  /* GSAP initial state */
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.zh__badge-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1338be;
+  flex-shrink: 0;
+  animation: zh-pulse 2s ease-in-out infinite;
+}
+
+@keyframes zh-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.65); }
+}
+
+/* ── Headings ──────────────────────────────────────────── */
+.zh__h1 {
+  font-family: "Instrument Serif", serif;
+  font-size: clamp(42px, 5.5vw, 66px);
+  font-weight: 400;
+  line-height: 1.06;
+  color: #0a0a0f;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+
+  /* GSAP initial state */
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.zh__h1--sub {
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.zh__h1 em {
+  font-style: italic;
+  color: #1338be;
+}
+
+/* ── Rule ──────────────────────────────────────────────── */
+.zh__rule {
+  width: 0; /* GSAP animates to 52px */
+  height: 2px;
+  background: linear-gradient(90deg, #1338be, #2a2a72);
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+/* ── Body copy ─────────────────────────────────────────── */
+.zh__body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #1a1a2e;
+  max-width: 580px;
+  margin-bottom: 48px;
+
+  /* GSAP initial state */
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.zh__body strong {
+  font-weight: 600;
+  color: #1338be;
+}
+
+/* ── CTA row ───────────────────────────────────────────── */
+.zh__cta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  /* GSAP initial state */
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Primary button */
+.zh__btn-p {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 13px 26px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.zh__btn-p:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.zh__btn-p:active {
+  transform: scale(0.98);
+}
+
+/* Ghost button */
+.zh__btn-g {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #0a0a0f;
+  font-family: "Manrope", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 13px 0;
+  border: none;
+  border-bottom: 1.5px solid #0a0a0f;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.zh__btn-g:hover {
+  color: #1338be;
+  border-color: #1338be;
+}
+
+/* ── Right column ──────────────────────────────────────── */
+.zh__right {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 440px;
+}
+
+/* ── Mascot wrapper ────────────────────────────────────── */
+.zh__mascot-wrap {
+  position: relative;
+  width: 340px;
+  height: 440px;
+
+  /* GSAP initial state */
+  opacity: 0;
+}
+
+/* Ground glow */
+.zh__mascot-glow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 50px;
+  background: radial-gradient(ellipse, rgba(19, 56, 190, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(8px);
+
+  /* GSAP initial state */
+  opacity: 0;
+}
+
+/* Mascot image */
+.zh__mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 20px 40px rgba(19, 56, 190, 0.12));
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .zh__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .zh__right {
+    order: -1;
+    height: 360px;
+  }
+
+  .zh__mascot-wrap {
+    width: 260px;
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .zh {
+    padding: 52px 20px 64px;
+  }
+
+  .zh__body {
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .zh__cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .zh__right {
+    height: 300px;
+  }
+
+  .zh__mascot-wrap {
+    width: 220px;
+    height: 300px;
+  }
+}

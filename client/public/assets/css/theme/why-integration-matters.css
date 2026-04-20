@@ -1,0 +1,236 @@
+ /* ── Why Integrations Matter Section ───── */
+.wim-section {
+  padding: 6rem 1.5rem;
+  background: #ffffff;
+}
+
+.wim-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.wim-header {
+  margin-bottom: 2rem;
+}
+
+.wim-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+}
+
+.wim-headline {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+.wim-headline-accent {
+  color: #1338be;
+}
+
+.wim-lead {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0;
+  max-width: 620px;
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.wim-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 0 0 2rem;
+}
+
+/* ── Benefits List ───────────────────────────────────────── */
+.wim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Row ─────────────────────────────────────────────────── */
+.wim-row {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background 0.2s ease;
+  cursor: default;
+}
+
+.wim-row:last-child {
+  border-bottom: none;
+}
+
+.wim-row:hover {
+  background: #f8fafc;
+}
+
+/* ── Number badge ────────────────────────────────────────── */
+.wim-num {
+  width: 56px;
+  min-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1338be;
+  letter-spacing: 0.04em;
+  background: #f0f6ff;
+  border-right: 1px solid #e2e8f0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wim-row:hover .wim-num {
+  background: #1338be;
+  color: #ffffff;
+}
+
+/* ── Icon wrap ───────────────────────────────────────────── */
+.wim-icon-wrap {
+  width: 64px;
+  min-width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #e2e8f0;
+}
+
+.wim-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #dbeafe;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1338be;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wim-row:hover .wim-icon {
+  background: #1338be;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.wim-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Body ────────────────────────────────────────────────── */
+.wim-body {
+  flex: 1;
+  padding: 18px 20px;
+}
+
+.wim-item-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.wim-item-sub {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ── Arrow ───────────────────────────────────────────────── */
+.wim-arrow {
+  width: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #cbd5e1;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wim-row:hover .wim-arrow {
+  color: #1338be;
+  transform: translateX(3px);
+}
+
+/* ── Bottom Banner ───────────────────────────────────────── */
+.wim-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  border: 1.5px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.wim-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1338be;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.wim-banner-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #1e3a8a;
+  margin: 0;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .wim-headline {
+    font-size: 28px;
+  }
+
+  .wim-num {
+    width: 44px;
+    min-width: 44px;
+    font-size: 12px;
+  }
+
+  .wim-icon-wrap {
+    width: 52px;
+    min-width: 52px;
+  }
+
+  .wim-arrow {
+    width: 36px;
+    min-width: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wim-headline {
+    font-size: 24px;
+  }
+
+  .wim-num {
+    display: none;
+  }
+
+  .wim-body {
+    padding: 14px 16px;
+  }
+}

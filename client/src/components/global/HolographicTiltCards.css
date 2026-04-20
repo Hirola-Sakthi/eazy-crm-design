@@ -1,0 +1,188 @@
+/* HolographicTiltCards.css - CRM Global Theme */
+
+.global-holographic-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(19, 56, 190, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(42, 42, 114, 0.02) 0%, transparent 50%);
+  position: relative;
+  overflow: visible;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-holographic-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.global-holographic-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-holographic-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE GRID */
+.global-holographic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  perspective: 2000px; /* Essential for 3D depth */
+  z-index: 1;
+}
+
+/* THE CARD */
+.global-holographic-card {
+  background: #ffffff;
+  border-radius: 36px;
+  padding: 48px 40px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+}
+
+.global-holographic-card:hover {
+  border-color: rgba(19, 56, 190, 0.2);
+  box-shadow: 0 30px 60px -12px rgba(19, 56, 190, 0.15);
+}
+
+/* LIGHTING EFFECTS */
+.global-card-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 36px;
+  transition: opacity 0.3s ease;
+}
+
+.global-card-holographic-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s ease;
+}
+
+/* CONTENT */
+.global-holographic-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: center;
+}
+
+.global-holographic-icon-box {
+  background: rgba(19, 56, 190, 0.03);
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  border: 1px solid rgba(19, 56, 190, 0.05);
+}
+
+.global-holographic-card:hover .global-holographic-icon-box {
+  background: white;
+  border-color: rgba(19, 56, 190, 0.2);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.global-icon-blue {
+  color: rgb(19, 56, 190);
+}
+
+.global-holographic-card h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.global-holographic-card p {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* TAGS */
+.global-holographic-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.global-holographic-tag {
+  background: #f1e2de; /* CRM Secondary Brand Color */
+  color: rgb(19, 56, 190);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* CORNER DECORATIONS */
+.global-card-corner {
+  position: absolute;
+  width: 10px; height: 10px;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.global-holographic-card:hover .global-card-corner { opacity: 0.8; }
+
+.global-card-corner.global-tl { top: 15px; left: 15px; border-right: 0; border-bottom: 0; }
+.global-card-corner.global-tr { top: 15px; right: 15px; border-left: 0; border-bottom: 0; }
+.global-card-corner.global-bl { bottom: 15px; left: 15px; border-right: 0; border-top: 0; }
+.global-card-corner.global-br { bottom: 15px; right: 15px; border-left: 0; border-top: 0; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .global-holographic-grid { gap: 24px; }
+  .global-holographic-card { padding: 40px 32px; }
+}
+
+@media (max-width: 768px) {
+  .global-holographic-container { padding: 80px 15px; }
+  .global-holographic-grid { grid-template-columns: 1fr; }
+  .global-holographic-card { border-radius: 28px; }
+  .global-holographic-title { font-size: 32px; }
+}
+
+@media (max-width: 480px) {
+  .global-holographic-card h3 { font-size: 22px; }
+}

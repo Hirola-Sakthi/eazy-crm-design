@@ -1,0 +1,328 @@
+
+:root {
+  --paragraph-font:  'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --title-font:      'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Core palette */
+  --black:           #080b14;
+  --heading:         #0a0d1a;
+  --raisin-black:    #151820;
+  --eerie-black:     #0f1523;
+  --ghost-white:     #f7f9ff;
+  --azureish-white:  #dde6ff;
+  --white:           #ffffff;
+  --alice-blue:      #eef3ff;
+  --primary:         #1338be;
+  --independence:    #4b5563;
+  --diamond:         #c0d4ff;
+  --metal-saurus:    #6b7280;
+  --light-bg:        #f4f7ff;
+  --blue-cryola:     #2558f5;
+  --text-dark:       #080b14;
+  --primary-linear--powder-blue: #0d2b9e;
+  --primary-linear--crayola:     #1338be;
+  --primary-linear--light-blue:  #3b6fff;
+  --black-70:        rgba(8, 11, 20, 0.7);
+  --white-80:        rgba(255, 255, 255, 0.8);
+
+  --fs-small:   0.875rem;
+  --fs-regular: 1rem;
+  --fs-medium:  1.125rem;
+  --fs-large:   1.25rem;
+  --fs-caption: 0.75rem;
+  --fs-h1:      4rem;
+  --fs-h2:      3.25rem;
+  --fs-h3:      2.5rem;
+  --fs-h4:      2rem;
+  --fs-h5:      1.625rem;
+  --fs-h6:      1.375rem;
+  --fs-large-title:       6.25rem;
+  --fs-medium-title:      2.25rem;
+  --fs-extra-large-title: 8.875rem;
+  --fs-display-title:     13.5rem;
+
+  --lh-100: 100%;
+  --lh-110: 110%;
+  --lh-120: 120%;
+  --lh-130: 130%;
+  --lh-140: 140%;
+  --lh-150: 150%;
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extrabold:800;
+
+  --radius-xs:     0.625rem;
+  --radius-sm:     0.875rem;
+  --radius-md:     1.125rem;
+  --radius-lg:     1.5rem;
+  --radius-xl:     2rem;
+  --radius-xxl:    2.5rem;
+  --radius-3xl:    3.75rem;
+  --radius-circle: 12.5rem;
+  --radius-button: 6.25rem;
+
+  --award-item-height: 22rem;
+}
+
+/* ── Section ── */
+.section.awards {
+  display: block;
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+  position: relative;
+  overflow: clip;
+  font-family: var(--paragraph-font);
+  color: var(--heading);
+  font-size: var(--fs-small);
+  line-height: var(--lh-120);
+  font-weight: var(--fw-regular);
+  background: var(--white);
+}
+
+.section-border-top,
+.section-border-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.07);
+  pointer-events: none;
+}
+
+.section-border-top    { top: 0; }
+.section-border-bottom { bottom: 0; }
+
+/* ── Container ── */
+.awards .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* ── VH Wrap ── */
+.awards-vh-wrap { width: 100%; }
+
+/* ── Awards Grid ── */
+.awards-grid-wrap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  width: 100%;
+}
+
+/* ── Award Item Wrap ── */
+.award-item-wrap {
+  width: 100%;
+  height: var(--award-item-height);
+  position: relative;
+  will-change: transform, width, height;
+  transform-style: preserve-3d;
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0) scale3d(0.97, 0.97, 1);
+  transition:
+    opacity  0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    height   0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease;
+}
+
+.award-item-wrap.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+/* Staggered delays */
+.award-item-wrap._01 { transition-delay: 0s; }
+.award-item-wrap._02 { transition-delay: 0.08s; }
+.award-item-wrap._03 { transition-delay: 0.16s; }
+.award-item-wrap._04 { transition-delay: 0.24s; }
+.award-item-wrap._05 { transition-delay: 0.32s; }
+.award-item-wrap._06 { transition-delay: 0.40s; }
+
+/* Remove right border on last column */
+.award-item-wrap._03,
+.award-item-wrap._06 { border-right: none; }
+
+/* Remove bottom border on last row */
+.award-item-wrap._04,
+.award-item-wrap._05,
+.award-item-wrap._06 { border-bottom: none; }
+
+/* ── Hover expansion ── */
+.award-item-wrap:hover {
+  height: calc(var(--award-item-height) + 2.25rem);
+  z-index: 2;
+  box-shadow: 0 16px 56px rgba(19, 56, 190, 0.1);
+}
+
+/* ── Single Award Wrap ── */
+.single-award-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  background: var(--white);
+  transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.award-item-wrap:hover .single-award-wrap {
+  background: var(--alice-blue);
+}
+
+/* ── Award Contents ── */
+.award-contents-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blue accent line on hover */
+.award-contents-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0%;
+  background: linear-gradient(
+    180deg,
+    var(--primary-linear--light-blue),
+    var(--primary-linear--crayola),
+    var(--primary-linear--powder-blue)
+  );
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.award-item-wrap:hover .award-contents-wrap::before {
+  height: 100%;
+}
+
+/* ── Award Infos ── */
+.award-infos-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ── Award Name ── */
+.award-name {
+  font-family: var(--title-font);
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-120);
+  color: var(--eerie-black);
+  margin: 0;
+  letter-spacing: -0.03em;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.award-item-wrap:hover .award-name {
+  color: var(--primary);
+}
+
+/* ── Award Info ── */
+.award-info {
+  font-family: var(--paragraph-font);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-140);
+  color: var(--metal-saurus);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.award-item-wrap:hover .award-info {
+  color: var(--blue-cryola);
+}
+
+/* ── Award Logo Wrap ── */
+.award-logo-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity   0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(0) scale(1);
+  opacity: 0.55;
+}
+
+.award-item-wrap:hover .award-logo-wrap {
+  transform: translateY(-6px) scale(1.08);
+  opacity: 1;
+}
+
+/* ── Award Logo Image ── */
+.award-logo {
+  height: 5rem;
+  width: auto;
+  max-width: 8rem;
+  object-fit: contain;
+  display: block;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .awards-grid-wrap { grid-template-columns: repeat(2, 1fr); }
+
+  .award-item-wrap {
+    border-right: 1px solid rgba(0, 0, 0, 0.07);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .award-item-wrap._02,
+  .award-item-wrap._04,
+  .award-item-wrap._06 { border-right: none; }
+
+  .award-item-wrap._05,
+  .award-item-wrap._06 { border-bottom: none; }
+
+  .award-item-wrap._03 {
+    border-right: 1px solid rgba(0, 0, 0, 0.07);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+  .award-item-wrap._04 { border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+}
+
+@media (max-width: 768px) {
+  .section.awards { padding-top: 4rem; padding-bottom: 4rem; }
+  .awards .container { padding: 0 1.25rem; }
+  .awards-grid-wrap { grid-template-columns: repeat(2, 1fr); }
+  :root { --award-item-height: 16rem; }
+  .award-contents-wrap { padding: 1.5rem 1.25rem; }
+  .award-name { font-size: var(--fs-h6); }
+  .award-logo { height: 3.5rem; }
+}
+
+@media (max-width: 480px) {
+  .awards-grid-wrap { grid-template-columns: 1fr; }
+  .award-item-wrap { border-right: none !important; border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important; }
+  .award-item-wrap._06 { border-bottom: none !important; }
+  :root { --award-item-height: 14rem; }
+
+  .award-contents-wrap {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .award-logo-wrap { justify-content: flex-end; }
+  .award-logo { height: 3rem; }
+}

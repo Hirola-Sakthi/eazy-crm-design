@@ -1,0 +1,388 @@
+
+/* GlobalSliderFeature.css
+   Unique prefix: gsf-
+   Drop into src/components/global/ alongside GlobalSliderFeature.jsx
+   Import inside the component: import "./GlobalSliderFeature.css";
+*/
+
+/* ── Section ─────────────────────────────────────────────────── */
+.gsf-section {
+  padding: 6rem 1.5rem;
+}
+
+/* ── Container ───────────────────────────────────────────────── */
+.gsf-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 56px;
+}
+
+/* Single-column (image-only / content-only) */
+.gsf-container--single {
+  max-width: 800px;
+}
+
+/* ── Slider Column (40%) ─────────────────────────────────────── */
+.gsf-slider-col {
+  flex: 0 0 40%;
+  width: 40%;
+  display: flex;
+  align-items: stretch;
+}
+
+.gsf-slider {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  background: #f1f5f9;
+  position: relative;
+}
+
+.gsf-slider-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  min-height: 420px;
+}
+
+/* ── Fade transitions ────────────────────────────────────────── */
+.gsf-fade-in {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.gsf-fade-out {
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.gsf-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* ── Slide badge ─────────────────────────────────────────────── */
+.gsf-slide-badge {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e8f0;
+  border-radius: 100px;
+  padding: 7px 16px 7px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.gsf-slide-badge-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: #1338be;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.gsf-slide-badge-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ── Dot indicators ──────────────────────────────────────────── */
+.gsf-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 0 18px;
+  background: #ffffff;
+}
+
+.gsf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.gsf-dot--active {
+  width: 26px;
+  border-radius: 4px;
+  background: #1338be;
+}
+
+.gsf-dot:hover {
+  background: #94a3b8;
+}
+
+/* ── Content Column (60%) ────────────────────────────────────── */
+.gsf-content-col {
+  flex: 0 0 calc(60% - 56px);
+  width: calc(60% - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.gsf-content-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gsf-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+  margin: 0;
+  max-width: 500px;
+}
+
+.gsf-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #000000;
+  margin: 0;
+}
+
+/* ── Cards grid ──────────────────────────────────────────────── */
+.gsf-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* minimal → single column, larger */
+.gsf-cards--minimal {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* number-card → single column */
+.gsf-cards--number-card {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* ── Base card ───────────────────────────────────────────────── */
+.gsf-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.gsf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+  border-color: #bfdbfe;
+  background: #f0f7ff;
+}
+
+.gsf-card--active {
+  background: #fff;
+  border-color: #1338be;
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ── Card title & desc ───────────────────────────────────────── */
+.gsf-card-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.gsf-card-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #000000;
+  margin: 0;
+}
+
+.gsf-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── icon-text variant ───────────────────────────────────────── */
+.gsf-card--icon-text {
+  align-items: flex-start;
+}
+
+.gsf-card-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #dbeafe;
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #070e49;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.gsf-card--active .gsf-card-icon {
+  background: #1338be;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.gsf-card-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── image-card variant ──────────────────────────────────────── */
+.gsf-card--image-card {
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.gsf-card-thumb {
+  width: 100%;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.gsf-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── number-card variant ─────────────────────────────────────── */
+.gsf-card--number-card {
+  align-items: center;
+  gap: 18px;
+}
+
+.gsf-card-number {
+  flex-shrink: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #e2e8f0;
+  line-height: 1;
+  transition: color 0.25s ease;
+  min-width: 40px;
+}
+
+.gsf-card--active .gsf-card-number {
+  color: #1338be;
+}
+
+/* ── badge-card variant ──────────────────────────────────────── */
+.gsf-card--badge-card {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gsf-card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(19, 56, 190, 0.08);
+  color: #1338be;
+}
+
+.gsf-card--active .gsf-card-tag {
+  background: #1338be;
+  color: #ffffff;
+}
+
+/* ── minimal variant ─────────────────────────────────────────── */
+.gsf-card--minimal {
+  border-left: 3px solid #e2e8f0;
+  border-radius: 0 10px 10px 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  background: transparent;
+  padding: 10px 16px;
+}
+
+.gsf-card--minimal:hover {
+  border-left-color: #1338be;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.gsf-card--minimal.gsf-card--active {
+  border-left-color: #1338be;
+  background: #f0f7ff;
+  box-shadow: none;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .gsf-container { gap: 36px; }
+  .gsf-title { font-size: 30px; }
+  .gsf-slider-track { min-height: 340px; }
+}
+
+@media (max-width: 768px) {
+  .gsf-container {
+    flex-direction: column;
+  }
+  .gsf-slider-col,
+  .gsf-content-col {
+    flex: unset;
+    width: 100%;
+  }
+  .gsf-slider-track { min-height: 260px; }
+  .gsf-title { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .gsf-cards,
+  .gsf-cards--image-card {
+    grid-template-columns: 1fr;
+  }
+  .gsf-title { font-size: 24px; }
+}

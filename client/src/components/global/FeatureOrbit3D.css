@@ -1,0 +1,287 @@
+/* FeatureOrbit3D.css - CRM Global Theme */
+
+.global-orbit-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  background-image: radial-gradient(circle at center, rgba(19, 56, 190, 0.03) 0%, transparent 70%);
+  position: relative;
+  overflow: visible; /* Labels need to pop out */
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-orbit-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 2;
+}
+
+.global-orbit-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-orbit-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE 3D SCENE */
+.global-orbit-scene {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  perspective-origin: center;
+  z-index: 1;
+}
+
+.global-orbit-wrapper {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* THE INDIVIDUAL ICON CARDS */
+.global-orbit-item {
+  cursor: pointer;
+  z-index: 5;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-orbit-icon-glass {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.04),
+    0 2px 8px rgba(19, 56, 190, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(19, 56, 190, 0.15);
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  color: #64748b;
+}
+
+.global-orbit-item:hover .global-orbit-icon-glass {
+  border-color: rgb(19, 56, 190);
+  background: white;
+  transform: translateZ(40px) rotateY(-10deg);
+  box-shadow: 0 25px 50px -12px rgba(19, 56, 190, 0.2);
+  color: rgb(19, 56, 190);
+}
+
+.global-orbit-item.global-selected .global-orbit-icon-glass {
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-color: #fff;
+  color: #fff;
+  box-shadow: 
+    0 0 40px rgba(19, 56, 190, 0.4),
+    0 0 80px rgba(19, 56, 190, 0.2);
+}
+
+.global-orbit-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%; height: 100%;
+  background: radial-gradient(circle, rgba(19, 56, 190, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.global-orbit-item:hover .global-orbit-glow {
+  opacity: 1;
+}
+
+/* CENTRAL HUB DECORATION */
+.global-orbit-center-hub {
+  position: absolute;
+  transform: translateZ(-100px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.global-hub-core {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(19, 56, 190, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.global-hub-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotateX(80deg);
+  width: 440px;
+  height: 440px;
+  border: 1px dashed rgba(19, 56, 190, 0.2);
+  border-radius: 50%;
+}
+
+.global-hub-ring-outer {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotateX(-80deg);
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(19, 56, 190, 0.05);
+  border-radius: 50%;
+}
+
+/* DETAIL MODAL CARD */
+.global-orbit-detail-card {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 380px;
+  background: white;
+  padding: 32px;
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 
+    0 30px 60px -10px rgba(0, 0, 0, 0.2),
+    0 10px 20px -10px rgba(19, 56, 190, 0.1);
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  z-index: 500;
+}
+
+.global-orbit-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f8f9fc;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.global-orbit-close-btn:hover {
+  background: #e2e8f0;
+  color: #111827;
+}
+
+.global-orbit-detail-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(19, 56, 190, 0.06);
+  color: rgb(19, 56, 190);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.global-orbit-detail-card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.global-orbit-detail-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+.global-orbit-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.global-orbit-tag {
+  background: #f1e2de; /* CRM Secondary Brand Color */
+  color: rgb(19, 56, 190);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+}
+
+.global-orbit-explore-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgb(19, 56, 190);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(19, 56, 190, 0.2);
+}
+
+.global-orbit-explore-btn:hover {
+  background: rgb(42, 42, 114);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(19, 56, 190, 0.3);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .global-orbit-container { padding: 60px 10px; min-height: 700px;}
+  .global-orbit-scene { height: 450px; }
+  .global-orbit-wrapper { width: 300px; height: 300px; }
+  
+  .global-orbit-item { width: 64px; height: 64px; }
+  .global-orbit-icon-glass { width: 64px; height: 64px; border-radius: 16px; }
+  
+  .global-orbit-detail-card {
+    width: 90%;
+    bottom: -100px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-orbit-title { font-size: 32px; }
+}
+
+/* Dynamic Animation Pause on Details */
+.global-orbit-scene.global-showing-details .global-orbit-wrapper {
+  animation-play-state: paused;
+}

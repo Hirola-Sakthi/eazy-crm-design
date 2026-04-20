@@ -1,0 +1,300 @@
+/* =============================================
+   CustomerAIFeatures — Vertical Slides Layout
+   Colors: bg-white, black text, blue #1338fe → #2a2a72
+   ============================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap");
+
+/* --- CSS Variables --- */
+:root {
+  --zcai-bg: #ffffff;
+  --zcai-text: #000000;
+  --zcai-text-muted: #333333;
+  --zcai-text-hint: #888888;
+  --zcai-blue: #1338fe;
+  --zcai-blue-dark: #2a2a72;
+  --zcai-gradient: linear-gradient(135deg, #1338fe 0%, #2a2a72 100%);
+  --zcai-border: #e0e0e0;
+  --zcai-surface: #f5f6ff;
+  --zcai-radius: 12px;
+  --zcai-radius-sm: 8px;
+  --zcai-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--zcai-bg);
+  color: var(--zcai-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   SECTION WRAPPER
+   ============================================ */
+.zuno-customer-ai-features {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  background: var(--zcai-bg);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.zuno-customer-ai-features__slides {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border: 1px solid #1338be;
+  border-radius: var(--zcai-radius);
+  overflow: hidden;
+  align-items: start;
+}
+.zuno-customer-ai-features__header {
+  max-width: 900px;
+  padding: 0 24px;
+  margin-bottom: 64px;
+  margin-left: 200px;
+}
+
+.zuno-customer-ai-features__badge span {
+  display: inline-block;
+  background: linear-gradient(90deg, #2b3db8, #3b4fd1);
+  color: #fff;
+
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+
+  padding: 10px 20px;
+  border-radius: 14px;
+
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 30px rgba(59, 79, 209, 0.25);
+
+  margin-bottom: 18px;
+}
+
+/* Title */
+.zuno-customer-ai-features__title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+/* Subtitle */
+.zuno-customer-ai-features__subtitle {
+  font-size: 1.05rem;
+  color: #0f172a;
+  line-height: 1.8;
+  max-width: 680px;
+}
+
+/*   SLIDES LAYOUT   */
+
+/*  LEFT NAV */
+.zuno-customer-ai-features__nav {
+  border-right: 1px solid var(--zcai-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 80px;
+}
+
+.zuno-customer-ai-features__nav-counter {
+  font-size: 0.72rem;
+  font-family: "Syne", sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--zcai-text-hint);
+  padding: 14px 20px 8px;
+}
+
+.zuno-customer-ai-features__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+  width: 100%;
+  transition:
+    background var(--zcai-transition),
+    border-color var(--zcai-transition);
+}
+
+.zuno-customer-ai-features__nav-item:hover {
+  background: var(--zcai-surface);
+}
+
+.zuno-customer-ai-features__nav-item--active {
+  border-left-color: var(--zcai-blue);
+  background: var(--zcai-surface);
+}
+
+/* Icon chip */
+.zuno-customer-ai-features__nav-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--zcai-radius-sm);
+  border: 1px solid var(--zcai-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--zcai-text-muted);
+  transition:
+    background var(--zcai-transition),
+    border-color var(--zcai-transition),
+    color var(--zcai-transition);
+}
+
+.zuno-customer-ai-features__nav-item--active
+  .zuno-customer-ai-features__nav-icon {
+  background:  linear-gradient(135deg, #1338be, #2a2a72);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Label */
+.zuno-customer-ai-features__nav-label {
+  font-size: 0.88rem;
+  color: var(--zcai-text-muted);
+  line-height: 1.35;
+  transition: color var(--zcai-transition);
+}
+
+.zuno-customer-ai-features__nav-item--active
+  .zuno-customer-ai-features__nav-label {
+  color: var(--zcai-text);
+  font-weight: 500;
+}
+
+/* ============================================
+   RIGHT CONTENT PANEL
+   ============================================ */
+.zuno-customer-ai-features__panel {
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: zcai-fadein 0.3s ease;
+}
+
+@keyframes zcai-fadein {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zuno-customer-ai-features__panel-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border-radius: var(--zcai-radius);
+  overflow: hidden;
+  background: var(--zcai-surface);
+}
+
+.zuno-customer-ai-features__panel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zuno-customer-ai-features__panel-title {
+  font-family: "Syne", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color:  #1338be;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.zuno-customer-ai-features__panel-body {
+  font-size: 0.97rem;
+  color: var(--zcai-text-muted);
+  line-height: 1.8;
+  max-width: 640px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .zuno-customer-ai-features__slides {
+    grid-template-columns: 1fr;
+  }
+
+  .zuno-customer-ai-features__nav {
+    border-right: none;
+    border-bottom: 1px solid var(--zcai-border);
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .zuno-customer-ai-features__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zuno-customer-ai-features__nav-counter {
+    display: none;
+  }
+
+  .zuno-customer-ai-features__nav-item {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .zuno-customer-ai-features__nav-item--active {
+    border-bottom-color: var(--zcai-blue);
+    border-left-color: transparent;
+  }
+
+  .zuno-customer-ai-features__nav-label {
+    font-size: 0.78rem;
+  }
+
+  .zuno-customer-ai-features__panel {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .zuno-customer-ai-features {
+    padding: 48px 20px;
+  }
+
+  .zuno-customer-ai-features__panel-title {
+    font-size: 1.2rem;
+  }
+}

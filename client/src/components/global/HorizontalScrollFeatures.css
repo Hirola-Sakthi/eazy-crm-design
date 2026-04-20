@@ -1,0 +1,95 @@
+/* HorizontalScrollFeatures.css */
+.global-horizontal-scroll-section {
+  height: 300vh; /* Control our scroll length */
+  background: #f8f9fc;
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+
+.global-sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh; /* Fixed height for viewport */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.global-horizontal-track {
+  display: flex;
+  position: absolute;
+  will-change: transform;
+  padding: 0 10vw; /* Start with an offset */
+}
+
+.global-horizontal-card {
+  min-width: 380px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+  transition: all 0.4s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.global-horiz-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  background: rgba(19, 56, 190, 0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(19, 56, 190);
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(19, 56, 190, 0.15);
+}
+
+.global-horizontal-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  border-color: transparent;
+  box-shadow: 0 30px 60px rgba(19, 56, 190, 0.25);
+}
+
+.global-horizontal-card:hover .global-horiz-icon-wrapper {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-color: transparent;
+}
+
+.global-horiz-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+  letter-spacing: -0.01em;
+}
+
+.global-horizontal-card:hover .global-horiz-title {
+  color: #fff;
+}
+
+.global-horiz-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.global-horizontal-card:hover .global-horiz-description {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .global-horizontal-card {
+    min-width: 300px;
+    padding: 28px 24px;
+  }
+}

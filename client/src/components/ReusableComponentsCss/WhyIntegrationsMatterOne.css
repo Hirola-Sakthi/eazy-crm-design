@@ -1,0 +1,221 @@
+/* WhyIntegrationsMatter1.css — prefix: wim1- */
+
+.wim1-section {
+  padding: 100px 6%;
+  background: #ffffff;
+}
+
+.wim1-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wim1-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #000;
+  max-width: 680px;
+  margin: 0 auto;
+  margin-bottom: 16px;
+}
+
+.wim1-subtitle {
+  font-size: 1.05rem;
+  color: #5f6f85;
+  max-width: 720px;
+  margin: 0 auto 70px;
+  line-height: 1.7;
+}
+
+/* ── Grid layouts ────────────────────────────────────────────── */
+
+/* split: left cards | image | right cards */
+.wim1-grid--split {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* all-left: all cards | image */
+.wim1-grid--all-left {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* all-right: image | all cards */
+.wim1-grid--all-right {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* image-only */
+.wim1-grid--image-only {
+  display: flex;
+  justify-content: center;
+}
+
+.wim1-grid--image-only .wim1-image-wrapper {
+  max-width: 700px;
+  width: 100%;
+}
+
+/* cards-only: auto responsive grid */
+.wim1-grid--cards-only {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  text-align: left;
+}
+
+/* ── Card column ─────────────────────────────────────────────── */
+.wim1-column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Card ────────────────────────────────────────────────────── */
+.wim1-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px 24px;
+  text-align: left;
+  border: 1px solid #e6edff;
+  transition: all 0.35s ease;
+  box-shadow:
+    rgba(14, 63, 126, 0.04) 0px 0px 0px 1px,
+    rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px,
+    rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px,
+    rgba(42, 51, 70, 0.04) 0px 6px 6px -3px,
+    rgba(14, 63, 126, 0.04) 0px 12px 12px -6px,
+    rgba(14, 63, 126, 0.04) 0px 24px 24px -12px;
+}
+
+.wim1-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(19, 56, 254, 0.12);
+}
+
+.wim1-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #ffffff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.wim1-card h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.wim1-card p {
+  font-size: 0.95rem;
+  color: #000;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Image wrapper ───────────────────────────────────────────── */
+.wim1-image-wrapper {
+  background: #eef3ff;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow:
+    rgba(9, 30, 66, 0.25) 0px 4px 8px -2px,
+    rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;
+}
+
+.wim1-image-wrapper img {
+  width: 100%;
+  height: 500px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .wim1-section {
+    padding: 80px 6%;
+  }
+  .wim1-subtitle {
+    margin-bottom: 50px;
+  }
+  .wim1-grid--split,
+  .wim1-grid--all-left,
+  .wim1-grid--all-right {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .wim1-image-wrapper img {
+    height: 380px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wim1-section {
+    padding: 70px 5%;
+  }
+  .wim1-title {
+    font-size: 2.1rem;
+  }
+  .wim1-subtitle {
+    font-size: 1rem;
+    margin-bottom: 40px;
+  }
+  .wim1-card {
+    padding: 22px 20px;
+  }
+  .wim1-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .wim1-image-wrapper img {
+    height: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wim1-section {
+    padding: 60px 4%;
+  }
+  .wim1-title {
+    font-size: 1.85rem;
+  }
+  .wim1-subtitle {
+    font-size: 0.95rem;
+  }
+  .wim1-card h4 {
+    font-size: 1.05rem;
+  }
+  .wim1-card p {
+    font-size: 0.9rem;
+  }
+  .wim1-image-wrapper img {
+    height: 260px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wim1-title {
+    font-size: 1.7rem;
+  }
+  .wim1-subtitle {
+    font-size: 0.9rem;
+  }
+  .wim1-image-wrapper img {
+    height: 220px;
+  }
+}

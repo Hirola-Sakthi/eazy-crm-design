@@ -1,0 +1,102 @@
+.cpq-configuration-rules {
+  padding: 50px 20px;
+  background: #ffffff;
+}
+
+.cpq-configuration-rules-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cpq-configuration-rules-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #6b6bff;
+}
+
+.cpq-configuration-rules-header-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.cpq-configuration-rules-title {
+  font-size: 45px;
+  font-weight: 600;
+  line-height: 1.2;
+  max-width: 720px;
+}
+
+.cpq-configuration-rules-desc {
+  max-width: 640px;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cpq-configuration-rules-cards {
+  margin-top: 50px;
+  padding: 40px;
+  border-radius: 16px;
+  /* background: linear-gradient(135deg, #f9f9ff, #fef6ff); */
+  background: rgba(37, 99, 235, 0.05);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.cpq-configuration-rules-card h4 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.cpq-configuration-rules-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.cpq-configuration-rules-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* .cpq-configuration-rules-dot.blue { background: #3b82f6; }
+.cpq-configuration-rules-dot.teal { background: #06b6d4; }
+.cpq-configuration-rules-dot.red { background: #ef4444; }
+.cpq-configuration-rules-dot.orange { background: #f59e0b; }
+.cpq-configuration-rules-dot.green { background: #10b981; }
+.cpq-configuration-rules-dot.purple { background: #8b5cf6; } */
+.cpq-configuration-rules-dot.blue { background: #2a2a72; }
+.cpq-configuration-rules-dot.teal { background: #2a2a72; }
+.cpq-configuration-rules-dot.red { background: #2a2a72; }
+.cpq-configuration-rules-dot.orange { background: #2a2a72; }
+.cpq-configuration-rules-dot.green { background: #2a2a72; }
+.cpq-configuration-rules-dot.purple { background: #2a2a72; }
+
+@media (max-width: 992px) {
+  .cpq-configuration-rules-header-row {
+    flex-direction: column;
+  }
+
+  .cpq-configuration-rules-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .cpq-configuration-rules-cards {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .cpq-configuration-rules-title {
+    font-size: 28px;
+  }
+}

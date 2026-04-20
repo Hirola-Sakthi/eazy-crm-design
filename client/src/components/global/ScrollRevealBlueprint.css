@@ -1,0 +1,223 @@
+/* ScrollRevealBlueprint.css - CRM Global Theme */
+
+.global-blueprint-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  position: relative;
+  overflow: visible;
+  min-height: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Background Grid Pattern */
+.global-blueprint-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(19, 56, 190, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 56, 190, 0.03) 1px, transparent 1px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.global-blueprint-header {
+  text-align: center;
+  margin-bottom: 120px;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.global-blueprint-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-blueprint-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE FEATURES STACK */
+.global-blueprint-features {
+  position: relative;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 160px; /* Large gap for clear scroll reveal */
+}
+
+.global-blueprint-feature {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  width: 100%;
+}
+
+.global-blueprint-feature.left { flex-direction: row; }
+.global-blueprint-feature.right { flex-direction: row-reverse; }
+
+/* THE VISUAL SIDE */
+.global-blueprint-visual-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.global-blueprint-svg-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.global-blueprint-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.global-blueprint-icon-box {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 20px 40px -10px rgba(19, 56, 190, 0.1),
+    0 0 1px 1px rgba(19, 56, 190, 0.05);
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  z-index: 5;
+}
+
+.global-blueprint-icon-box .global-text-blue {
+  color: rgb(19, 56, 190);
+}
+
+/* DECORATIVE RULERS */
+.global-blueprint-ruler {
+  position: absolute;
+  background: rgba(19, 56, 190, 0.1);
+}
+
+.global-blueprint-ruler.global-x {
+  bottom: -20px; left: 0; right: 0;
+  height: 1px;
+}
+.global-blueprint-ruler.global-x::before, .global-blueprint-ruler.global-x::after {
+  content: '';
+  position: absolute;
+  top: -5px; width: 1px; height: 11px;
+  background: rgba(19, 56, 190, 0.2);
+}
+.global-blueprint-ruler.global-x::before { left: 0; }
+.global-blueprint-ruler.global-x::after { right: 0; }
+
+.global-blueprint-ruler.global-y {
+  right: -20px; top: 0; bottom: 0;
+  width: 1px;
+}
+.global-blueprint-ruler.global-y::before, .global-blueprint-ruler.global-y::after {
+  content: '';
+  position: absolute;
+  left: -5px; width: 11px; height: 1px;
+  background: rgba(19, 56, 190, 0.2);
+}
+.global-blueprint-ruler.global-y::before { top: 0; }
+.global-blueprint-ruler.global-y::after { bottom: 0; }
+
+/* THE CONTENT SIDE */
+.global-blueprint-content {
+  flex: 1;
+}
+
+.global-blueprint-index {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(19, 56, 190, 0.4);
+  letter-spacing: 0.2em;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.global-blueprint-content h3 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.global-blueprint-content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #64748b;
+  margin-bottom: 32px;
+  max-width: 480px;
+}
+
+/* TAGS */
+.global-blueprint-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.global-blueprint-tag {
+  background: #f1e2de; /* CRM Secondary Brand Color */
+  color: rgb(19, 56, 190);
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .global-blueprint-feature { gap: 40px; }
+  .global-blueprint-svg-container { width: 200px; height: 200px; }
+}
+
+@media (max-width: 768px) {
+  .global-blueprint-container { padding: 80px 15px; }
+  .global-blueprint-features { gap: 100px; }
+  .global-blueprint-feature, .global-blueprint-feature.right, .global-blueprint-feature.left { 
+    flex-direction: column; 
+    text-align: center;
+  }
+  .global-blueprint-visual-wrapper {
+    order: 1;
+  }
+  .global-blueprint-content {
+    order: 2;
+  }
+  .global-blueprint-content p { margin: 0 auto 32px; }
+  .global-blueprint-tags { justify-content: center; }
+  
+  .global-blueprint-svg-container { margin-bottom: 40px; }
+}
+
+@media (max-width: 480px) {
+  .global-blueprint-title { font-size: 32px; }
+  .global-blueprint-content h3 { font-size: 26px; }
+}

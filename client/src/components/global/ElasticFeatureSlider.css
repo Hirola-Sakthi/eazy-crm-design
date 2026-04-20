@@ -1,0 +1,287 @@
+/* ElasticFeatureSlider.css - CRM Global Theme */
+
+.global-elastic-slider-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  position: relative;
+  overflow: hidden;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-elastic-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.global-elastic-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-elastic-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE SLIDER MAIN */
+.global-elastic-slider-main {
+  position: relative;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  perspective: 2000px;
+}
+
+/* NAVIGATION BUTTONS */
+.global-elastic-nav-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1338be;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 10px 20px -10px rgba(0,0,0,0.1);
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.global-elastic-nav-btn:hover {
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: white;
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 15px 30px rgba(19, 56, 190, 0.2);
+  border-color: transparent;
+}
+
+.global-elastic-viewport {
+  flex: 1;
+  overflow: visible;
+  position: relative;
+  min-height: 440px;
+}
+
+.global-elastic-slide {
+  position: absolute;
+  width: 100%;
+  top: 0; left: 0;
+  transform-style: preserve-3d;
+}
+
+/* THE CARD */
+.global-elastic-card-outer {
+  background: #ffffff;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.4s ease;
+}
+
+.global-elastic-card-inner {
+  display: flex;
+  align-items: stretch;
+  padding: 60px;
+  gap: 60px;
+  min-height: 380px;
+}
+
+.global-elastic-card-visual {
+  flex: 0 0 340px;
+  width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #f8faff, #ffffff);
+  border-radius: 32px;
+  padding: 40px;
+  overflow: hidden;
+}
+
+/* When showing an image: flush fill, no background, no padding */
+.global-elastic-card-visual.global-has-image {
+  padding: 0;
+  background: none;
+  align-items: stretch;
+  position: relative;
+}
+
+.global-elastic-icon-reveal {
+  color: #1338be;
+}
+
+/* Image variant */
+.global-elastic-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 32px;
+  display: block;
+  transition: transform 0.5s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.global-elastic-card-outer:hover .global-elastic-card-img {
+  transform: scale(1.04);
+}
+
+/* Gradient overlay on image — themed to app primary blue */
+.global-elastic-card-visual.global-has-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background: linear-gradient(
+    160deg,
+    rgba(19, 56, 190, 0.08) 0%,
+    rgba(19, 56, 190, 0.18) 60%,
+    rgba(19, 56, 190, 0.32) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.global-elastic-card-info {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.global-elastic-slide-count {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(19, 56, 190, 0.4);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.global-elastic-card-info h3 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.global-elastic-card-info p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #64748b;
+  margin-bottom: 32px;
+}
+
+.global-elastic-card-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.global-elastic-pill {
+  background: #f1e2de; /* CRM Secondary Brand Color */
+  color: #1338be;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* PROGRESS BAR */
+.global-elastic-progress-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1338be, #2a2a72);
+  transform-origin: left;
+}
+
+/* PAGINATION DOTS */
+.global-elastic-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 60px;
+}
+
+.global-elastic-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(19, 56, 190, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.global-elastic-dot.active {
+  width: 40px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-radius: 99px;
+  box-shadow: 0 10px 20px rgba(19, 56, 190, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .global-elastic-card-inner { padding: 40px; gap: 40px; min-height: 320px; }
+  .global-elastic-card-visual { flex: 0 0 260px; width: 260px; }
+  .global-elastic-card-info h3 { font-size: 28px; }
+}
+
+@media (max-width: 768px) {
+  .global-elastic-slider-container { padding: 60px 10px; }
+  .global-elastic-slider-main { gap: 10px; }
+  .global-elastic-nav-btn { width: 40px; height: 40px; }
+  .global-elastic-nav-btn svg { width: 20px; height: 20px; }
+  .global-elastic-viewport { min-height: 520px; }
+  .global-elastic-card-inner { 
+    flex-direction: column; 
+    text-align: center;
+    padding: 24px;
+    gap: 24px;
+    min-height: unset;
+  }
+  .global-elastic-card-visual {
+    flex: none;
+    width: 100%;
+    max-width: 280px;
+    height: 200px;
+    margin: 0 auto;
+  }
+  .global-elastic-card-info { text-align: center; }
+  .global-elastic-card-tags { justify-content: center; }
+  .global-elastic-title { font-size: 28px; }
+}
+
+@media (max-width: 480px) {
+  .global-elastic-slider-main { gap: 4px; }
+  .global-elastic-nav-btn { width: 36px; height: 36px; }
+  .global-elastic-viewport { min-height: 500px; }
+  .global-elastic-card-inner { padding: 20px 16px; }
+  .global-elastic-card-visual { height: 180px; }
+  .global-elastic-card-info h3 { font-size: 20px; }
+  .global-elastic-card-info p { font-size: 15px; margin-bottom: 20px;}
+}

@@ -1,0 +1,464 @@
+ /* ── CSS Variables ───────────────────────────────────── */
+:root {
+  --vb-gradient: linear-gradient(135deg, #2a2a72, #1338be);
+  --vb-accent: #1338be;
+  --vb-accent-dark: #2a2a72;
+  --vb-black: #0d0d0d;
+  --vb-gray: #475569;
+  --vb-light-gray: #f8f9fc;
+  --vb-border: #e4e8f0;
+  --vb-white: #ffffff;
+  --vb-radius: 20px;
+  --vb-radius-sm: 12px;
+  --vb-shadow: 0 20px 60px rgba(19, 56, 190, 0.08);
+}
+
+/* ── Section Base ────────────────────────────────────── */
+.vb-section {
+  display: flow-root;
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+  padding: 0 0 100px;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO BLOCK
+══════════════════════════════════════════════════════ */
+.vb-hero-wrapper {
+  background: #ffffff;
+  padding: 72px 20px 80px;
+  text-align: center;
+}
+
+.vb-hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.vb-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1338be;
+  margin-bottom: 16px;
+}
+
+.vb-hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.08;
+  color: #1338be;
+  margin: 0 0 20px;
+}
+
+.vb-hero-desc {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0 0 28px;
+}
+
+/* ══════════════════════════════════════════════════════
+   FEATURE BLOCKS
+══════════════════════════════════════════════════════ */
+.vb-features-wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 80px 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.vb-feat-block {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  padding: 64px 0;
+  border-bottom: 1px solid var(--vb-border);
+  background: #ffffff;
+}
+
+.vb-feat-block:last-child {
+  border-bottom: none;
+}
+
+.vb-feat-block--reversed {
+  flex-direction: row-reverse;
+}
+
+/* ── Feature Image ───────────────────────────────────── */
+.vb-feat-visual {
+  width: 46%;
+  flex-shrink: 0;
+}
+
+.vb-feat-img-frame {
+  position: relative;
+  border-radius: var(--vb-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--vb-shadow);
+  contain: layout paint;
+}
+
+.vb-feat-img {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  border-radius: var(--vb-radius-sm);
+}
+
+.vb-feat-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(42, 42, 114, 0.14) 0%,
+    rgba(19, 56, 190, 0.22) 100%
+  );
+  border-radius: var(--vb-radius-sm);
+  pointer-events: none;
+}
+
+.vb-feat-icon-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--vb-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(19, 56, 190, 0.4);
+}
+
+/* ── Feature Content ─────────────────────────────────── */
+.vb-feat-content {
+  flex: 1;
+}
+
+.vb-feat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--vb-accent);
+  background: #eef1ff;
+  border: 1px solid #c7d2fe;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.vb-feat-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  color: var(--vb-black);
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.vb-feat-desc {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #000000;
+  margin: 0 0 24px;
+}
+
+.vb-feat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vb-feat-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #000000;
+  line-height: 1.55;
+  padding: 10px 14px;
+  background: var(--vb-light-gray);
+  border-radius: 8px;
+  border-left: 3px solid var(--vb-accent);
+  transition: background 0.18s ease;
+}
+
+.vb-feat-list-item:hover {
+  background: #eef1ff;
+}
+
+.vb-arrow-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--vb-accent);
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════ */
+
+/* ── Large Desktop: 1280px+ ──────────────────────────── */
+@media (min-width: 1280px) {
+  .vb-features-wrapper {
+    padding: 0 0 80px;
+  }
+
+  .vb-feat-block {
+    gap: 80px;
+    padding: 72px 0;
+  }
+}
+
+/* ── Desktop / Laptop: 1025px – 1279px ───────────────── */
+@media (max-width: 1279px) and (min-width: 1025px) {
+  .vb-features-wrapper {
+    padding: 0 24px 80px;
+  }
+
+  .vb-feat-block {
+    gap: 56px;
+    padding: 64px 0;
+  }
+
+  .vb-feat-visual {
+    width: 44%;
+  }
+
+  .vb-feat-title {
+    font-size: 28px;
+  }
+}
+
+/* ── Small Laptop / Large Tablet: 769px – 1024px ─────── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .vb-hero-wrapper {
+    padding: 56px 24px 64px;
+  }
+
+  .vb-hero-title {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .vb-hero-desc {
+    font-size: 15px;
+  }
+
+  .vb-features-wrapper {
+    padding: 0 24px 72px;
+  }
+
+  .vb-feat-block {
+    gap: 40px;
+    padding: 52px 0;
+  }
+
+  .vb-feat-visual {
+    width: 44%;
+  }
+
+  .vb-feat-title {
+    font-size: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  .vb-feat-desc {
+    font-size: 14.5px;
+  }
+
+  .vb-feat-list-item {
+    font-size: 13.5px;
+    padding: 9px 12px;
+  }
+}
+
+/* ── Tablet Portrait: 481px – 768px ──────────────────── */
+@media (max-width: 768px) {
+  .vb-hero-wrapper {
+    padding: 48px 20px 56px;
+  }
+
+  .vb-hero-title {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  .vb-hero-desc {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .vb-features-wrapper {
+    padding: 0 20px 64px;
+  }
+
+  .vb-feat-block,
+  .vb-feat-block--reversed {
+    flex-direction: column !important;
+    gap: 24px;
+    padding: 44px 0;
+  }
+
+  .vb-feat-visual {
+    width: 100%;
+  }
+
+  .vb-feat-img {
+    min-height: 260px;
+  }
+
+  .vb-feat-title {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+  }
+
+  .vb-feat-desc {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+
+  .vb-feat-tag {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .vb-feat-list-item {
+    font-size: 13.5px;
+    padding: 9px 12px;
+  }
+}
+
+/* ── Large Mobile: 421px – 480px ─────────────────────── */
+@media (max-width: 480px) {
+  .vb-hero-wrapper {
+    padding: 40px 16px 48px;
+  }
+
+  .vb-hero-title {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .vb-hero-desc {
+    font-size: 14px;
+    line-height: 1.68;
+  }
+
+  .vb-features-wrapper {
+    padding: 0 16px 56px;
+  }
+
+  .vb-feat-block,
+  .vb-feat-block--reversed {
+    gap: 20px;
+    padding: 36px 0;
+  }
+
+  .vb-feat-img {
+    min-height: 220px;
+  }
+
+  .vb-feat-icon-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .vb-feat-title {
+    font-size: 20px;
+  }
+
+  .vb-feat-desc {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .vb-feat-list-item {
+    font-size: 13px;
+    padding: 8px 11px;
+    gap: 8px;
+  }
+
+  .vb-feat-tag {
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+  }
+}
+
+/* ── Small Mobile: ≤ 420px ───────────────────────────── */
+@media (max-width: 420px) {
+  .vb-hero-wrapper {
+    padding: 36px 14px 44px;
+  }
+
+  .vb-hero-title {
+    font-size: 23px;
+    letter-spacing: -0.3px;
+  }
+
+  .vb-hero-desc {
+    font-size: 13.5px;
+  }
+
+  .vb-features-wrapper {
+    padding: 0 14px 48px;
+  }
+
+  .vb-feat-block,
+  .vb-feat-block--reversed {
+    gap: 16px;
+    padding: 32px 0;
+  }
+
+  .vb-feat-img {
+    min-height: 190px;
+  }
+
+  .vb-feat-title {
+    font-size: 18px;
+  }
+
+  .vb-feat-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .vb-feat-list {
+    gap: 8px;
+  }
+
+  .vb-feat-list-item {
+    font-size: 12.5px;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .vb-feat-icon-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    bottom: 10px;
+    left: 10px;
+  }
+}

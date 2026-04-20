@@ -1,0 +1,104 @@
+.cpq-product-bundles {
+  padding: 50px 20px;
+  background: #ffffff;
+}
+
+.cpq-product-bundles__wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 120px;
+  align-items: flex-start;
+}
+
+.cpq-product-bundles__left {
+  position: sticky;
+  top: 120px;
+  align-self: flex-start;
+}
+
+.cpq-product-bundles__left h2 {
+  font-size: clamp(2.8rem, 5vw, 3rem);
+  font-weight: 900;
+  color: #000;
+  letter-spacing: -0.04em;
+}
+
+.cpq-product-bundles__lead {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.cpq-product-bundles__desc {
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #4b5563;
+  max-width: 480px;
+}
+
+.cpq-product-bundles__right {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.cpq-product-bundles__point {
+  display: flex;
+  gap: 16px;
+}
+
+.cpq-product-bundles__index {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffff;
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+ background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-radius: 6px;
+}
+
+.cpq-product-bundles__point h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 6px;
+}
+
+.cpq-product-bundles__point p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #4b5563;
+  max-width: 440px;
+}
+
+@media (max-width: 1024px) {
+  .cpq-product-bundles__wrapper {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+
+  .cpq-product-bundles__left {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .cpq-product-bundles {
+    padding: 50px 16px;
+  }
+
+  .cpq-product-bundles__right {
+    gap: 32px;
+  }
+  .cpq-product-bundles__left h2{
+    font-size: 28px;
+  }
+}

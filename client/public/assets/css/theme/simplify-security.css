@@ -1,0 +1,124 @@
+.simplify-security {
+  color: #000;
+  background-color: #fff;
+  padding: 6rem 1.5rem;
+}
+
+.simplify-security-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.simplify-security-content {
+  max-width: 70rem;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.simplify-security-title {
+  font-size: 45px;
+  font-weight: 700;
+  color: #111;
+}
+
+.simplify-security-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.simplify-security-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.simplify-security-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.simplify-security-row-image {
+  width: 100%;
+  height: 100%;
+}
+
+.simplify-security-row-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+}
+
+.simplify-security-row-card {
+  background-color: #dce4ff;
+  border-radius: 12px;
+  padding: 2.5rem 4.5rem;
+}
+
+.simplify-security-row-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.simplify-security-row-card p {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 1.2rem;
+}
+
+.simplify-security-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.simplify-security-link:hover {
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .simplify-security-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .simplify-security-row-image img {
+    margin: 0 auto;
+  }
+
+  .simplify-security-link {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .simplify-security {
+    padding: 3rem 1rem;
+  }
+
+  .simplify-security-row-image img {
+    max-height: 260px;
+  }
+
+  .simplify-security-row-card {
+    padding: 1.5rem;
+  }
+}
+@media (max-width: 400px) {
+  .simplify-security-title {
+    font-size: 24px;
+  }
+
+  .simplify-security-desc {
+    font-size: 14px;
+  }
+}

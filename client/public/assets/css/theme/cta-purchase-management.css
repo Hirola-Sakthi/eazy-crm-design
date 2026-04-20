@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Lora:wght@400;500&display=swap');
+
+:root {
+  --grad:         linear-gradient(135deg, #2a2a72, #1338be);
+  --grad-h:       linear-gradient(135deg, #1338be, #2a2a72);
+  --blue-1:       #1338be;
+  --blue-2:       #2a2a72;
+  --blue-lt:      #eef1ff;
+  --shadow-btn:   0 8px 28px rgba(19, 56, 190, 0.45);
+  --dur:          0.6s;
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui:      cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body:    'Lora', Georgia, serif;
+}
+
+.hero-cta-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.hero-cta-section {
+  font-family: var(--font-display);
+  background: var(--grad);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 3.5rem;
+  width: 80%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* ── Ripple rings ── */
+.hero-cta-rings {
+  position: absolute;
+  right: -265px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 520px;
+  height: 520px;
+  pointer-events: none;
+}
+
+.hero-cta-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: block;
+}
+
+.hero-cta-ring:nth-child(1) { width: 110px; height: 110px; background: rgba(255,255,255,0.18); }
+.hero-cta-ring:nth-child(2) { width: 210px; height: 210px; background: rgba(255,255,255,0.11); }
+.hero-cta-ring:nth-child(3) { width: 320px; height: 320px; background: rgba(255,255,255,0.07); }
+.hero-cta-ring:nth-child(4) { width: 420px; height: 420px; background: rgba(255,255,255,0.04); }
+.hero-cta-ring:nth-child(5) { width: 520px; height: 520px; background: rgba(255,255,255,0.02); }
+
+/* ── Inner ── */
+.hero-cta-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+
+.hero-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+  width: 50%;
+  max-width: 800px;
+  text-align: left;
+}
+
+.hero-cta-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin: 0 0 3rem;
+  max-width: 350px;
+  text-align: center;
+  margin-right: 220px;
+}
+
+.hero-cta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+    margin-right: 200px;
+
+}
+
+/* ── Shared button base ── */
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px 0 8px;
+  height: 50px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow 0.25s var(--ease-ui);
+}
+
+.hero-cta-btn:hover  { transform: translateY(-2px); }
+.hero-cta-btn:active { transform: translateY(0); }
+
+/* ── Primary ── */
+.hero-cta-btn--primary {
+  background: #ffffff;
+  color: #1338be;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero-cta-btn--primary:hover {
+  background: #eef1ff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Ghost ── */
+.hero-cta-btn--ghost {
+  background: #0f1a4e;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.hero-cta-btn--ghost:hover {
+  background: #162060;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+}
+
+/* ── Button icon ── */
+.hero-cta-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.hero-cta-btn--primary .hero-cta-btn-icon {
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #ffffff;
+}
+
+.hero-cta-btn--ghost .hero-cta-btn-icon {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero-cta-section {
+    width: 92%;
+    padding: 3rem 2rem;
+  }
+
+  .hero-cta-content {
+    margin-left: 15%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-cta-wrapper {
+    padding: 2rem 1rem;
+  }
+
+  .hero-cta-section {
+    width: 100%;
+    padding: 2.5rem 1.5rem;
+    border-radius: 18px;
+  }
+
+  .hero-cta-content {
+    margin-left: 0;
+  }
+
+  .hero-cta-subtitle,
+  .hero-cta-actions {
+    padding-left: 0;
+  }
+
+  .hero-cta-rings {
+    right: -160px;
+    opacity: 0.45;
+  }
+
+  .hero-cta-title {
+    font-size: 1.45rem;
+  }
+
+  .hero-cta-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-cta-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

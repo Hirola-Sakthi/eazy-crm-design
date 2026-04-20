@@ -1,0 +1,139 @@
+.cpq-deal-controls {
+  padding: 50px 20px;
+  background: #ffff;
+}
+
+.cpq-deal-controls-container {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.cpq-deal-controls.reverse {
+  flex-direction: row-reverse;
+}
+
+.cpq-deal-controls-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.cpq-deal-controls-card {
+  background: #fff;
+  padding: 32px 28px;
+  border-radius: 14px;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 25px 50px -12px;
+  transition: all 0.35s ease;
+  position: relative;
+}
+
+.cpq-deal-controls-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.12);
+}
+
+.cpq-deal-controls-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1338fe, #2a2a72);
+  color: #ffff;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.cpq-deal-controls-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.cpq-deal-controls-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.cpq-deal-controls-card p {
+  font-size: 14.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.cpq-deal-controls-arrow {
+  position: absolute;
+  bottom: 22px;
+  right: 24px;
+  font-size: 18px;
+  color: #d19a2a;
+}
+
+.cpq-deal-controls-content {
+  max-width: 520px;
+}
+
+.cpq-deal-controls-tag {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d19a2a;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.cpq-deal-controls-content h2 {
+  font-size: 45px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.cpq-deal-controls-content p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.cpq-deal-controls-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 2px;
+  font-weight: 600;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cpq-deal-controls-btn span {
+  margin-left: 6px;
+}
+
+@media (max-width: 1024px) {
+  .cpq-deal-controls-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cpq-deal-controls-content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .cpq-deal-controls-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cpq-deal-controls-content h2 {
+    font-size: 28px;
+  }
+}

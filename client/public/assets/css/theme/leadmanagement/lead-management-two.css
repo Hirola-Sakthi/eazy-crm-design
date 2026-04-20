@@ -1,0 +1,217 @@
+.lead-management-two-section {
+  width: 100%;
+  padding: 50px 20px 90px;
+  background: #ffffff;
+}
+
+.lead-management-two-container {
+  max-width: 1280px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.lead-management-two-left,
+.lead-management-two-right {
+  position: relative;
+  min-height: 420px;
+}
+
+.lead-management-two-center {
+  text-align: center;
+}
+
+.lead-management-two-center h2 {
+  font-size: 50px;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -1.7px;
+}
+
+.lead-management-two-center .highlight {
+  background: #e5e7eb;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.lead-management-two-center p {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 30px;
+  letter-spacing: -0.2px;
+}
+
+.lead-management-two-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 auto;
+}
+
+.lead-management-two-bg-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.lead-management-two-bg-item p {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  text-align: center;
+}
+
+.lead-management-two-bg-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.lead-management-two-bg-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.lead-management-two-bg-cirle-1 { background: #e9eaf8; }
+.lead-management-two-bg-cirle-2 { background: #d7f4ec; }
+.lead-management-two-bg-cirle-3 { background: #faedf4; }
+.lead-management-two-bg-cirle-4 { background: #fdefeb; }
+.lead-management-two-bg-cirle-5 { background: #ffedde; }
+.lead-management-two-bg-cirle-6 { background: #e5eef8; }
+
+
+.lead-management-two-icon-blue   { color: #1d4ed8; }
+.lead-management-two-icon-green  { color: #059669; }
+.lead-management-two-icon-pink   { color: #db2777; }
+.lead-management-two-icon-orange { color: #ea580c; }
+.lead-management-two-icon-yellow { color: #ca8a04; }
+.lead-management-two-icon-sky    { color: #0284c7; }
+
+
+.lead-management-two-item-1 { top: 40px; left: 250px; }
+.lead-management-two-item-2 { top: 180px; right: 140px; }
+.lead-management-two-item-3 { bottom: -30px; left: 260px; }
+.lead-management-two-item-4 { top: 40px; right: 250px; }
+.lead-management-two-item-5 { top: 180px; left: 140px; }
+.lead-management-two-item-6 { bottom: -30px; right: 260px; }
+
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 992px) {
+  .lead-management-two-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .lead-management-two-left,
+  .lead-management-two-right {
+    min-height: auto;
+  }
+
+  .lead-management-two-bg-item {
+    position: relative;
+    animation: none;
+    margin-bottom: 25px;
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .lead-management-two-item-1 { left: 180px; }
+  .lead-management-two-item-2 { right: 100px; }
+  .lead-management-two-item-3 { left: 190px; }
+
+  .lead-management-two-item-4 { right: 180px; }
+  .lead-management-two-item-5 { left: 100px; }
+  .lead-management-two-item-6 { right: 190px; }
+}
+
+@media (max-width: 992px) {
+  .lead-management-two-container {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    text-align: center;
+  }
+
+  .lead-management-two-left,
+  .lead-management-two-right {
+    min-height: auto;
+  }
+
+  .lead-management-two-bg-item {
+    position: relative;
+    inset: auto;
+    animation: none;
+    margin-bottom: 25px;
+  }
+
+  .lead-management-two-bg-icon {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .lead-management-two-center h2 {
+    font-size: 36px;
+  }
+
+  .lead-management-two-center p {
+    font-size: 16px;
+  }
+
+  .lead-management-two-bg-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .lead-management-two-bg-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .lead-management-two-left, .lead-management-two-right{
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .lead-management-two-section {
+    padding: 70px 15px;
+  }
+
+  .lead-management-two-center h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+
+  .lead-management-two-btn {
+    width: 55%;
+    justify-content: center;
+  }
+
+  .lead-management-two-bg-item p {
+    font-size: 13px;
+  }
+}

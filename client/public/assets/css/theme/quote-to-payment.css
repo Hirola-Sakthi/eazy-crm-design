@@ -1,0 +1,396 @@
+ /* ============================================================
+   QuoteToPayment.css  —  ssp- namespace (Stacked Sticky Panel)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ============================================================
+   STACK WRAPPER
+   Just a vertical flex container — no scroll tricks needed.
+   The stacking is handled by position:sticky on each card.
+   ============================================================ */
+.ssp-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================
+   CARD
+   Each feature is sticky, sits 120px from top, has a solid
+   background so it covers the card beneath it as you scroll.
+   Starts invisible (translateY + opacity 0).
+   IntersectionObserver adds .ssp-card--visible to reveal it.
+   ============================================================ */
+.ssp-card {
+  position: sticky;
+  top: 120px;
+  padding: 2.5rem 0;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 40px rgba(19, 56, 190, 0.07);
+  border: 1px solid #eef1fb;
+  margin-bottom: 120px;
+
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: transform, opacity;
+}
+
+/* Revealed by IntersectionObserver */
+.ssp-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dark .ssp-card {
+  background: rgb(17 24 39);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   STEP ROW  (numbered badge + gradient line)
+   ============================================================ */
+.ssp-step {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ssp-step__badge {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  padding: 5px 10px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ssp-step__line {
+  height: 2px;
+  flex: 1;
+  background: linear-gradient(90deg, #2a2a72, #1338be);
+  margin-bottom: 12px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+.ssp-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-family: 'Syne', sans-serif;
+  color: #111827;
+}
+
+.dark .ssp-title {
+  color: #f1f5f9;
+}
+
+/* ============================================================
+   DESCRIPTION
+   ============================================================ */
+.ssp-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #374151;
+  max-width: 480px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dark .ssp-desc {
+  color: #94a3b8;
+}
+
+/* ============================================================
+   TEXT LAYOUT
+   ============================================================ */
+.ssp-text-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ssp-text-outer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 24px;
+}
+
+/* ============================================================
+   POINTS GRID
+   ============================================================ */
+.ssp-points {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ssp-points__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  cursor: default;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ssp-points__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+  border-color: #6366f1;
+}
+
+.ssp-points__num {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2a2a72;
+  background: #e8edff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ssp-points__text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2a2a72;
+  line-height: 1.4;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dark .ssp-points__card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-color: #334155;
+}
+
+.dark .ssp-points__num {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+.dark .ssp-points__text {
+  color: #e2e8f0;
+}
+
+/* ============================================================
+   CTA BUTTON
+   ============================================================ */
+.ssp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #ffffff;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  width: fit-content;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 4px 14px rgba(19, 56, 190, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ssp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.ssp-cta svg {
+  stroke: #ffffff;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   IMAGE
+   ============================================================ */
+.ssp-img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 8px 32px rgba(19, 56, 190, 0.10);
+}
+
+/* ============================================================
+   TESTIMONIAL
+   ============================================================ */
+.ssp-testimonial {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #fafafa;
+  border-left: 3px solid #6366f1;
+}
+
+.ssp-testimonial__icon {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  stroke: #6366f1;
+  opacity: 0.3;
+}
+
+.ssp-testimonial__quote {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0;
+  font-style: italic;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ssp-testimonial__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ssp-testimonial__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ssp-testimonial__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ssp-testimonial__role {
+  font-size: 12px;
+  color: #94a3b8;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dark .ssp-testimonial        { background: #1e293b; }
+.dark .ssp-testimonial__quote { color: #cbd5e1; }
+.dark .ssp-testimonial__name  { color: #f1f5f9; }
+
+/* ============================================================
+   SECTION HEADER BADGE
+   ============================================================ */
+.ssp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 999px;
+}
+
+.ssp-badge__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1338be;
+  animation: ssp-blink 2s ease-in-out infinite;
+}
+
+@keyframes ssp-blink {
+  0%, 100% { opacity: 1;    }
+  50%       { opacity: 0.25; }
+}
+
+.ssp-badge__label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #111;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ============================================================
+   ANIMATED HR DIVIDER
+   Width grows from 0 → 100% when .ssp-divider--visible is added
+   by IntersectionObserver.
+   ============================================================ */
+.ssp-divider {
+  width: 0;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0;
+  opacity: 1;
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssp-divider--visible {
+  width: 100%;
+}
+
+.dark .ssp-divider {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile ≤ 768px
+   Disable sticky stacking; show cards normally stacked.
+   ============================================================ */
+@media (max-width: 768px) {
+  .ssp-card {
+    position: relative;
+    top: auto;
+    margin-bottom: 2rem;
+    padding: 1.5rem 0;
+    /* Always visible on mobile — no observer needed */
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: none;
+  }
+
+  .ssp-points {
+    grid-template-columns: 1fr;
+  }
+
+  .ssp-title {
+    font-size: 1.4rem;
+  }
+
+  .ssp-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ssp-divider {
+    width: 100%;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — Tablet ≤ 1024px
+   ============================================================ */
+@media (max-width: 1024px) {
+  .ssp-card {
+    top: 80px;
+  }
+}

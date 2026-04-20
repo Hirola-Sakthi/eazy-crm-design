@@ -1,0 +1,166 @@
+/* BentoPopExplosion.css - CRM Global Theme */
+
+.global-bento-pop-container {
+  padding: 120px 20px;
+  background: #fdfdfd;
+  position: relative;
+  overflow: visible;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.global-bento-pop-header {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 650px;
+  z-index: 2;
+}
+
+.global-bento-pop-title {
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.global-bento-pop-subtitle {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* THE GRID */
+.global-bento-pop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  perspective: 2000px;
+  z-index: 1;
+}
+
+.global-bento-pop-card {
+  background: #ffffff;
+  border-radius: 36px;
+  padding: 40px;
+  position: relative;
+  cursor: pointer;
+  border: 1px solid rgba(19, 56, 190, 0.08);
+  transition: border-color 0.4s ease, background 0.4s ease;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04);
+}
+
+.global-bento-pop-glow {
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 50% 0%, rgba(19, 56, 190, 0.08), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.global-bento-pop-card:hover .global-bento-pop-glow {
+  opacity: 1;
+}
+
+.global-bento-pop-card.global-popped {
+  z-index: 100;
+  background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+.global-bento-pop-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.global-bento-pop-icon-wrapper {
+  margin-bottom: 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.global-bento-pop-card h3 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.global-bento-pop-desc {
+  font-size: 15px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.global-bento-pop-details {
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.global-bento-pop-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.global-bento-pop-tag {
+  background: #f1e2de; /* CRM Secondary Brand Color */
+  color: rgb(19, 56, 190);
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(19, 56, 190, 0.1);
+}
+
+.global-bento-pop-btn {
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(19, 56, 190, 0.15);
+  width: fit-content;
+}
+
+.global-bento-pop-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(19, 56, 190, 0.25);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .global-bento-pop-container { padding: 80px 15px; }
+  .global-bento-pop-grid { 
+    grid-template-columns: 1fr;
+    gap: 20px;
+    perspective: none; /* Disable 3D tilt on mobile for clarity */
+  }
+  .global-bento-pop-card { padding: 32px; border-radius: 28px; }
+  .global-bento-pop-title { font-size: 32px; }
+}
+
+@media (max-width: 480px) {
+  .global-bento-pop-card h3 { font-size: 22px; }
+}

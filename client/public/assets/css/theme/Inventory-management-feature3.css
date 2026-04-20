@@ -1,0 +1,225 @@
+ .imf3-premium-section {
+  position: relative;
+  padding: 110px 24px 100px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.imf3-premium-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(19, 56, 190, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.imf3-container {
+  max-width: 1200px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── SECTION HEADER ── */
+.imf3-section-header {
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+.imf3-section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(19, 56, 190, 0.07);
+  border: 1px solid rgba(19, 56, 190, 0.15);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1338be;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-family: 'Sora', sans-serif;
+  margin-bottom: 18px;
+}
+
+.imf3-badge-dot {
+  width: 7px;
+  height: 7px;
+  background: #1338be;
+  border-radius: 50%;
+}
+
+.imf3-section-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.8px;
+  margin-bottom: 18px;
+  font-family: 'Sora', sans-serif;
+}
+
+.imf3-section-header p {
+  font-size: 1rem;
+  color: #374151;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.78;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── ROWS ── */
+.imf3-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 90px;
+}
+
+.imf3-premium-row {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.imf3-reverse {
+  flex-direction: row-reverse;
+}
+
+/* ── IMAGE ── */
+.imf3-premium-image {
+  flex: 1;
+  position: relative;
+}
+
+.imf3-image-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  height: 380px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(19, 56, 190, 0.1), 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.imf3-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── CONTENT ── */
+.imf3-premium-content {
+  flex: 1;
+  padding: 8px 0;
+}
+
+.imf3-premium-content h3 {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #1338be;
+}
+
+.imf3-premium-content p {
+  font-size: 0.97rem;
+  color: #000000;
+  line-height: 1.78;
+  margin-bottom: 24px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── FEATURE POINTS ── */
+.imf3-feature-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imf3-point-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #1f2937;
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+.imf3-point-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── BUTTON ── */
+.imf3-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2a2a72, #1338be);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: 0 6px 20px rgba(19, 56, 190, 0.24);
+  transition: box-shadow 0.2s ease;
+}
+
+.imf3-learn-btn:hover {
+  box-shadow: 0 10px 32px rgba(19, 56, 190, 0.38);
+}
+
+.imf3-btn-arrow {
+  display: inline-block;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .imf3-premium-row,
+  .imf3-reverse {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .imf3-premium-content {
+    text-align: left;
+  }
+
+  .imf3-image-frame {
+    height: 300px;
+  }
+
+  .imf3-rows {
+    gap: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .imf3-premium-section {
+    padding: 80px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .imf3-section-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .imf3-image-frame {
+    height: 240px;
+  }
+}

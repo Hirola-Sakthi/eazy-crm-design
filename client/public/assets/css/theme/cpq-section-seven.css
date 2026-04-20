@@ -1,0 +1,117 @@
+.cpq-section-seven {
+  padding: 50px 20px;
+  background: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cpq-section-seven__title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.cpq-section-seven__desc {
+  font-size: 16px;
+  max-width: 700px;
+  margin: 0 auto 60px;
+  color: #555;
+}
+
+.cpq-section-seven__velocity-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cpq-section-seven__velocity-row {
+  white-space: nowrap;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.1;
+ background: linear-gradient(135deg, #1338be, #2a2a72);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #1338fe;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+.cpq-section-seven__reverse {
+  margin-top: 20px;
+}
+
+.cpq-section-seven__fade-left,
+.cpq-section-seven__fade-right {
+  position: absolute;
+  top: 0;
+  width: 20%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cpq-section-seven__fade-left {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, transparent);
+}
+
+.cpq-section-seven__fade-right {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, transparent);
+}
+
+@media (max-width: 768px) {
+  .cpq-section-seven__title {
+    font-size: 32px;
+  }
+  .cpq-section-seven__desc {
+    font-size: 15px;
+    max-width: 90%;
+    margin-bottom: 40px;
+  }
+  .cpq-section-seven__velocity-row {
+    font-size: 42px;
+  }
+  .cpq-section-seven__fade-left,
+  .cpq-section-seven__fade-right {
+    width: 25%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cpq-section-seven__title {
+    font-size: 26px;
+  }
+  .cpq-section-seven__desc {
+    font-size: 14px;
+    max-width: 95%;
+    margin-bottom: 30px;
+  }
+  .cpq-section-seven__velocity-row {
+    font-size: 32px;
+  }
+  .cpq-section-seven__fade-left,
+  .cpq-section-seven__fade-right {
+    width: 30%;
+  }
+}
+
+@media (max-width: 360px) {
+  .cpq-section-seven__title {
+    font-size: 22px;
+  }
+  .cpq-section-seven__desc {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .cpq-section-seven__velocity-row {
+    font-size: 28px;
+  }
+  .cpq-section-seven__fade-left,
+  .cpq-section-seven__fade-right {
+    width: 35%;
+  }
+}

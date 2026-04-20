@@ -1,0 +1,247 @@
+.business-operations-section {
+  width: 100%;
+  padding: 80px 20px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.business-operations-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.business-operations-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.business-operations-title {
+  font-size: 55px;
+  color: #111;
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.business-operations-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #444;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+.business-operations-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border-radius: 14px;
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+.business-operations-item:hover {
+  background: #ffffff;
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+}
+
+.business-operations-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s ease;
+  flex-shrink: 0;
+}
+
+.business-operations-icon {
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  transition: color 0.35s ease;
+}
+
+.business-operations-item:hover .icon-wrapper {
+  background: #2563eb;
+}
+
+.business-operations-item:hover .business-operations-icon {
+  color: #ffffff;
+}
+
+.business-operations-content h4 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.business-operations-content p {
+  margin: 0;
+  font-size: 20px;
+  color: #555;
+}
+
+.business-operations-right {
+  flex: 1;
+}
+
+.business-operations-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.business-operations-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+@media (min-width: 1400px) {
+  .business-operations-container {
+    max-width: 1300px;
+  }
+
+  .business-operations-title {
+    font-size: 58px;
+  }
+}
+
+@media (max-width: 1399px) {
+  .business-operations-title {
+    font-size: 48px;
+  }
+
+  .business-operations-desc {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .business-operations-container {
+    gap: 40px;
+  }
+
+  .business-operations-title {
+    font-size: 42px;
+  }
+
+  .business-operations-content h4 {
+    font-size: 22px;
+  }
+
+  .business-operations-content p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 992px) {
+  .business-operations-section {
+    padding: 60px 16px;
+  }
+
+  .business-operations-container {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .business-operations-left,
+  .business-operations-right {
+    width: 100%;
+  }
+
+  .business-operations-title {
+    font-size: 36px;
+    margin-top: 0;
+  }
+
+  .business-operations-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .business-operations-title {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .business-operations-item {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .business-operations-icon-wrapper {
+    width: 42px;
+    height: 42px;
+  }
+
+  .business-operations-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .business-operations-content h4 {
+    font-size: 20px;
+  }
+
+  .business-operations-content p {
+    font-size: 16px;
+  }
+
+  .business-operations-btn-primary {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 5px;
+    gap: 8px;
+  }
+
+  .business-operations-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .business-operations-section {
+    padding: 50px 14px;
+  }
+
+  .business-operations-title {
+    font-size: 28px;
+    margin-top: 20px;
+  }
+
+  .business-operations-desc {
+    font-size: 15px;
+  }
+
+  .business-operations-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .business-operations-icon-wrapper {
+    margin-bottom: 10px;
+  }
+}

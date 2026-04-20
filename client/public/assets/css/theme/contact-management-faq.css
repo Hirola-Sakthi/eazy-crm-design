@@ -1,0 +1,106 @@
+    .contact-management-faq {
+    padding: 50px 20px;
+    background:  #ffffff;
+    }
+
+    .contact-management-faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    }
+
+    .contact-management-faq-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #0f172a;
+    }
+
+    .contact-management-faq-description {
+    font-size: 18px;
+    color: #475569;
+    max-width: 650px;
+    margin: 0 auto 50px;
+    }
+
+    .contact-management-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    }
+
+    .contact-management-faq-item {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    }
+
+    .contact-management-faq-question {
+    width: 100%;
+    padding: 20px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    }
+
+    .contact-management-faq-question:hover {
+    background: none;
+    }
+
+    .contact-management-faq-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    background: #e6e6e6;            
+    border-radius: 50%;             
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    }
+    .contact-management-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    text-align: left;
+    }
+
+    .contact-management-faq-answer p {
+    padding: 0 24px 20px;
+    font-size: 16px;
+    color: #475569;
+    line-height: 1.6;
+    }
+
+    .contact-management-faq-item.active .contact-management-faq-answer {
+    max-height: 200px;
+    }
+
+    @media (max-width: 768px) {
+    .contact-management-faq-title {
+        font-size: 28px;
+    }
+
+    .contact-management-faq-description {
+        font-size: 16px;
+    }
+
+    .contact-management-faq-question {
+        font-size: 16px;
+        padding: 18px;
+    }
+
+    .contact-management-faq-answer p {
+        font-size: 15px;
+    }
+    }

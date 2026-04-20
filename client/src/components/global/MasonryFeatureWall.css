@@ -1,0 +1,79 @@
+/* MasonryFeatureWall.css */
+.global-masonry-wall-container {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.global-masonry-grid {
+  column-count: 3;
+  column-gap: 24px;
+  width: 100%;
+}
+
+.global-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  display: inline-block; /* Crucial for some column layouts */
+  width: 100%;
+}
+
+.global-masonry-item:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(19, 56, 190, 0.2);
+  box-shadow: 0 20px 40px rgba(19, 56, 190, 0.1);
+}
+
+.global-masonry-media-wrap {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #f1f5f9;
+}
+
+.global-masonry-media-wrap img, 
+.global-masonry-media-wrap video {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.global-masonry-item:hover .global-masonry-media-wrap img {
+  transform: scale(1.08);
+}
+
+.global-masonry-content-wrap {
+  padding: 24px;
+}
+
+.global-masonry-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.global-masonry-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Responsive constraints */
+@media (max-width: 1100px) {
+  .global-masonry-grid { column-count: 2; }
+}
+
+@media (max-width: 640px) {
+  .global-masonry-grid { column-count: 1; }
+  .global-masonry-wall-container { padding-top: 2rem; }
+  .global-masonry-item { margin-bottom: 16px; }
+}

@@ -1,0 +1,76 @@
+/* SpotlightFeatures.css */
+.global-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.global-spotlight-card {
+  position: relative;
+  background: white;
+  padding: 40px 32px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.global-spotlight-card:hover {
+  border-color: rgba(19, 56, 190, 0.3);
+  box-shadow: 0 15px 40px rgba(19, 56, 190, 0.1);
+}
+
+.global-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.global-spotlight-card:hover .global-spotlight-layer {
+  opacity: 1;
+}
+
+.global-spotlight-content {
+  position: relative;
+  z-index: 10;
+}
+
+.global-spotlight-icon-wrap {
+  width: 52px;
+  height: 52px;
+  background: rgba(19, 56, 190, 0.08); /* Brand Secondary matching */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(19, 56, 190); /* Brand Primary */
+  margin-bottom: 24px;
+}
+
+.global-spotlight-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.global-spotlight-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* Responsive constraints */
+@media (max-width: 640px) {
+  .global-spotlight-card {
+    padding: 30px 24px;
+  }
+}

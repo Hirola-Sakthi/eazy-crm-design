@@ -1,0 +1,216 @@
+/* MultiDeviceShowcase.css — Staggered Device Showcase */
+
+.mds-section {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.mds-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 5;
+}
+
+/* ── Header ── */
+.mds-header {
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.mds-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(19, 56, 190, 0.08);
+  color: #1338be;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.mds-title {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+}
+
+.mds-highlight {
+  display: inline-block;
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: #ffffff;
+  padding: 0 16px;
+  border-radius: 12px;
+  transform: rotate(-1deg);
+  margin: 0 4px;
+}
+
+.mds-description {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: #64748b;
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.mds-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.mds-btn-primary {
+  padding: 16px 42px;
+  background: linear-gradient(135deg, rgb(19, 56, 190), rgb(42, 42, 114));
+  color: #ffffff;
+  border-radius: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(19, 56, 190, 0.2);
+  transition: all 0.3s ease;
+}
+
+.mds-btn-secondary {
+  padding: 16px 42px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid rgba(15, 23, 42, 0.1);
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* ── Device Showcase ── */
+.mds-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+.mds-desktop-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 30px 100px rgba(15, 23, 42, 0.15);
+  border: 8px solid #0f172a;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mds-desktop-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Common Phone Styles */
+.mds-phone-frame {
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 9 / 19.5;
+  background: #ffffff;
+  border: 6px solid #0f172a;
+  border-radius: 36px;
+  box-shadow: 0 40px 80px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.mds-phone-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Position Phone 1 (Left) */
+.mds-phone-1 {
+  left: -8%;
+  bottom: -15%;
+  transform: rotate(-4deg);
+}
+
+/* Position Phone 2 (Right) */
+.mds-phone-2 {
+  right: -8%;
+  top: 15%;
+  transform: rotate(4deg);
+}
+
+/* ── Variants ── */
+.mds-premium-blue {
+  background: linear-gradient(135deg, rgb(19, 56, 190) 0%, rgb(42, 42, 114) 100%);
+  color: #ffffff;
+}
+
+.mds-premium-blue .mds-title,
+.mds-premium-blue .mds-description {
+  color: #ffffff;
+}
+
+.mds-premium-blue .mds-badge {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mds-premium-blue .mds-highlight {
+  background: #ffffff;
+  color: #1338be;
+}
+
+.mds-premium-blue .mds-btn-primary {
+  background: #ffffff;
+  color: #1338be;
+}
+
+.mds-premium-blue .mds-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.mds-soft-gradient {
+  background: #f8fafc;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .mds-showcase { max-width: 800px; }
+  .mds-phone-frame { width: 25%; }
+}
+
+@media (max-width: 768px) {
+  .mds-section { padding: 60px 0; }
+  .mds-header { margin-bottom: 40px; }
+  .mds-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+  }
+  .mds-desktop-frame {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .mds-phone-frame {
+    position: static;
+    width: 80%;
+    max-width: 280px;
+    transform: none !important;
+  }
+  .mds-actions { flex-direction: column; width: 100%; }
+}

@@ -1,0 +1,168 @@
+.account-management-one-section {
+  position: relative;
+  padding: 50px 20px;
+  background: #ffffff;
+  overflow: hidden;
+  margin-top: 90px;
+}
+
+.account-management-one-content {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.account-management-one-title {
+  font-size: 47px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.account-management-one-description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 28px;
+}
+
+.account-management-one-center-image {
+  width: 64px;
+  margin: 0 auto 24px;
+  display: block;
+}
+
+.account-management-one-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.account-management-one-btn-primary,
+.account-management-one-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.account-management-one-btn-primary {
+  background: linear-gradient(135deg, #1338be, #2a2a72);
+  color: #fff;
+  border: none;
+}
+
+.account-management-one-btn-outline {
+  background: transparent;
+  color: #000;
+  border: none;
+}
+
+.account-management-one-image {
+  position: absolute;
+  width: 600px;
+  max-width: 100%;
+  transition: all 0.3s ease;
+}
+
+.account-management-one-left-image {
+  top: 55%;
+  left: -220px;
+}
+
+.account-management-one-right-image {
+  top: 10%;
+  right: -250px;
+}
+
+@media (max-width: 1024px) {
+  .account-management-one-title {
+    font-size: 38px;
+  }
+
+  .account-management-one-description {
+    font-size: 16px;
+  }
+
+  .account-management-one-image {
+    width: 420px;
+  }
+
+  .account-management-one-left-image {
+    left: -160px;
+    top: 55%;
+  }
+
+  .account-management-one-right-image {
+    right: -170px;
+    top: 75px;
+  }
+}
+
+@media (max-width: 768px) {
+  .account-management-one-section {
+    padding: 50px 16px;
+    margin-top: 10px;
+  }
+
+  .account-management-one-title {
+    font-size: 30px;
+    max-width: 450px;
+    margin: 15px auto;
+  }
+
+  .account-management-one-description {
+    font-size: 15px;
+  }
+
+  .account-management-one-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .account-management-one-btn-primary,
+  .account-management-one-btn-outline {
+    width: 50%;
+  }
+
+  .account-management-one-image {
+    width: 280px;
+    opacity: 0.25;
+  }
+
+  .account-management-one-left-image {
+    left: -120px;
+    top: 45%;
+  }
+
+  .account-management-one-right-image {
+    right: -120px;
+    top: 5%;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-management-one-title {
+    font-size: 26px;
+  }
+
+  .account-management-one-description {
+    font-size: 14px;
+  }
+
+  .account-management-one-image {
+    display: none;
+  }
+    .account-management-one-btn-primary,
+  .account-management-one-btn-outline {
+    width: 86%;
+  }
+}

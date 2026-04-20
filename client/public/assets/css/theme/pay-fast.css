@@ -1,0 +1,225 @@
+
+
+.pay-fast-section {
+  width: 100%;
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.pay-fast-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.pay-fast-first-colmn-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.pay-fast-first-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pay-fast-mini-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #4f46e5;
+}
+
+.pay-fast-title {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.pay-fast-desc {
+  font-size: 18px;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+.pay-fast-column-bottom {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.pay-fast-column-bottom img {
+  width: 160px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.pay-fast-bottom-content {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.pay-fast-bottom-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.pay-fast-bottom-item .icon {
+  color: #1338fe;
+}
+
+.pay-fast-second-colmn-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.pay-fast-image-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.pay-fast-banner-image {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+.pay-fast-card {
+  position: absolute;
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  z-index: 2;
+}
+
+.pay-fast-card h4 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pay-fast-card p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.card-one {
+  top: 12%;
+  right: -40px;
+}
+
+.card-two {
+  bottom: 14%;
+  left: -40px;
+}
+
+@media (min-width: 1400px) {
+  .pay-fast-title {
+    font-size: 48px;
+  }
+
+  .pay-fast-desc {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pay-fast-first-colmn-wrapper {
+    gap: 40px;
+  }
+
+  .pay-fast-title {
+    font-size: 38px;
+  }
+
+  .pay-fast-desc {
+    font-size: 17px;
+  }
+
+  .card-one {
+    right: -20px;
+  }
+
+  .card-two {
+    left: -20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .pay-fast-section {
+    padding: 80px 0;
+  }
+
+  .pay-fast-first-colmn-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pay-fast-desc {
+    max-width: 100%;
+  }
+
+  .pay-fast-column-bottom,
+  .pay-fast-bottom-content {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pay-fast-second-colmn-wrapper {
+    margin-top: 60px;
+  }
+
+  .pay-fast-card {
+    position: relative;
+    inset: unset;
+    margin: 12px auto;
+    display: none;
+  }
+    .pay-fast-minititle {
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .pay-fast-section {
+    padding: 60px 0;
+  }
+
+  .pay-fast-title {
+    font-size: 30px;
+  }
+
+  .pay-fast-desc {
+    font-size: 16px;
+  }
+
+  .pay-fast-column-bottom img {
+    width: 140px;
+  }
+
+  .pay-fast-bottom-item {
+    font-size: 14px;
+  }
+
+  .pay-fast-card h4 {
+    font-size: 20px;
+  }
+
+  .pay-fast-card p {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,281 @@
+ @import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap");
+
+/* ─────────────────────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────────────────────── */
+:root {
+  --blue-primary:  #1338fe;
+  --blue-dark:     #2a2a72;
+  --blue-soft:     rgba(19, 56, 254, 0.07);
+  --blue-border:   rgba(19, 56, 254, 0.18);
+  --text-heading:  #0a0a14;
+  --text-body:     #5c5c72;
+  --bg:            #ffffff;
+  --grad-text:     linear-gradient(230deg, #1338fe 0%, #2a2a72 100%);
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────────────────────────────────────────────────────────
+   SECTION
+───────────────────────────────────────────────────────── */
+.wce-section {
+  position: relative;
+  padding: 80px 20px 64px;
+  background: #ffffff;
+  text-align: center;
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+  isolation: isolate;
+}
+
+/*  
+   DECORATIVE ORBS
+  */
+.wce-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: wce-orbFloat 8s ease-in-out infinite;
+}
+.wce-orb--1 {
+  width: 480px; height: 480px;
+  top: -160px; left: -120px;
+   animation-delay: 0s;
+}
+.wce-orb--2 {
+  width: 360px; height: 360px;
+  bottom: -100px; right: -80px;
+  background: radial-gradient(circle, rgba(42, 42, 114, 0.07) 0%, transparent 70%);
+  animation-delay: -4s;
+}
+
+/* ─────────────────────────────────────────────────────────
+   EYEBROW
+───────────────────────────────────────────────────────── */
+.wce-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--blue-primary);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 26px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: wce-fadeUp 0.7s var(--ease-out) 0.1s forwards;
+  backdrop-filter: blur(4px);
+}
+
+.wce-eyebrow-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  animation: wce-pulse 1.8s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────────────────
+   TITLE
+───────────────────────────────────────────────────────── */
+.wce-title {
+  position: relative;
+  z-index: 1;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(34px, 5.5vw, 62px);
+  font-weight: 800;
+  line-height: 1.06;
+  color: var(--text-heading);
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: wce-fadeUp 0.8s var(--ease-out) 0.25s forwards;
+}
+
+.wce-title-pill {
+  display: inline-flex;
+  padding: 2px 14px 5px;
+  background: var(--blue-primary);
+  color: #ffffff;
+  border-radius: 10px;
+  transform: rotate(-1.5deg);
+  position: relative;
+  top: -3px;
+  box-shadow: 0 4px 20px rgba(19, 56, 254, 0.35);
+}
+
+/* ─────────────────────────────────────────────────────────
+   DESCRIPTION
+───────────────────────────────────────────────────────── */
+.wce-desc {
+  position: relative;
+  z-index: 1;
+  font-size: 15.5px;
+  line-height: 1.72;
+  max-width: 600px;
+  margin: 0 auto 52px;
+  color: var(--text-body);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: wce-fadeUp 0.8s var(--ease-out) 0.4s forwards;
+}
+
+/* ─────────────────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────────────────── */
+.wce-marquee-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0;
+  opacity: 0;
+  animation: wce-fadeUp 0.8s var(--ease-out) 0.55s forwards;
+}
+
+.wce-marquee-row {
+  white-space: nowrap;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(20px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--blue-primary);
+  will-change: transform;
+  display: inline-block;
+  letter-spacing: 0.01em;
+}
+
+.wce-fade-l,
+.wce-fade-r {
+  position: absolute;
+  top: 0;
+  width: 14%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.wce-fade-l { left:  0; background: linear-gradient(to right, var(--bg), transparent); }
+.wce-fade-r { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+
+/* ─────────────────────────────────────────────────────────
+   SPLIT STAGE — single centered row, clipped for slide-in
+───────────────────────────────────────────────────────── */
+.wce-split-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;          /* clips the slide-in from right */
+  min-height: 120px;
+  margin-top: 12px;
+  opacity: 0;
+  animation: wce-fadeUp 0.8s var(--ease-out) 0.7s forwards;
+}
+
+/* ─────────────────────────────────────────────────────────
+   ZUNO AI — premium large word
+───────────────────────────────────────────────────────── */
+.wce-zuno {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(40px, 6.5vw, 86px);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  /* shimmer gradient — animates via JS class */
+  background: linear-gradient(
+    110deg,
+    var(--blue-dark)    0%,
+    var(--blue-primary) 35%,
+    #6d8aff             55%,
+    var(--blue-primary) 70%,
+    var(--blue-dark)    100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--blue-primary);
+
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform, opacity;
+  display: inline-block;
+}
+
+/* underline accent — grows in when .line-in is added by JS */
+.wce-zuno::after {
+  content: "";
+  display: block;
+  margin: 7px auto 0;
+  width: 44%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(19, 56, 254, 0.55), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-spring);
+}
+
+.wce-zuno.line-in::after {
+  transform: scaleX(1);
+}
+
+/* ─────────────────────────────────────────────────────────
+   KEYFRAMES
+───────────────────────────────────────────────────────── */
+@keyframes wce-fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wce-pulse {
+  0%, 100% { opacity: 1;    transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.65); }
+}
+
+@keyframes wce-orbFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-24px) scale(1.04); }
+}
+
+@keyframes wce-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ─────────────────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .wce-section     { padding: 52px 16px 44px; }
+  .wce-desc        { font-size: 14.5px; max-width: 90%; margin-bottom: 40px; }
+  .wce-fade-l,
+  .wce-fade-r      { width: 18%; }
+  .wce-split-stage { min-height: 100px; }
+  .wce-orb--1      { width: 300px; height: 300px; top: -100px; left: -80px; }
+  .wce-orb--2      { width: 240px; height: 240px; }
+}
+
+@media (max-width: 480px) {
+  .wce-desc        { font-size: 14px; max-width: 95%; margin-bottom: 32px; }
+  .wce-fade-l,
+  .wce-fade-r      { width: 22%; }
+  .wce-split-stage { min-height: 88px; }
+}
+
+@media (max-width: 360px) {
+  .wce-desc        { font-size: 13px; margin-bottom: 24px; }
+}
